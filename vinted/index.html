@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Sants Mobil 359</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V03</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V04</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button></div>
 </header>
@@ -351,7 +351,7 @@ function render(){
   $('list').replaceChildren(...show.map(r=>{
     const tr=el('tr'),d=profit(r),ar=el('td','ar'),st=el('td','st '+(r.paid?'ok':'no'));
     const a=el('button');a.type='button';a.append(el('b','',r.name),el('small','','Vendido: '+day(r.date)));a.onclick=()=>open_(r);ar.append(a);
-    const sb_=el('button','',r.paid?'Recibido en cuenta: '+day(r.paid)+(r.paidTime?' ('+r.paidTime+'h)':'')+' ✅  ✏️':'Pendiente de ingreso (*4434) ⏳  ✏️');sb_.type='button';sb_.onclick=()=>r.paid?open_(r):pay_(r);st.append(sb_);
+    const sb_=el('button','',r.paid?'Recibido en cuenta\n(*4434)\n'+day(r.paid)+(r.paidTime?'\n('+r.paidTime+'h)':'')+' ✅  ✏️':'Pendiente de ingreso\n(*4434) ⏳  ✏️');sb_.type='button';sb_.style.whiteSpace='pre-line';sb_.onclick=()=>r.paid?open_(r):pay_(r);st.append(sb_);
     const be=el('td','be',signed(d));be.style.color='var(--'+(d<0?'bad':d>0?'ok':'mute')+')';
     tr.append(el('td','cd',r.code),ar,el('td','bu',eur(r.buy)),el('td','se',eur(r.sell)),be,st);return tr}));
   set('fb',eur(sum(show,r=>r.buy)));set('fs',eur(sum(show,r=>r.sell)));set('fg',signed(sum(show,profit)));
@@ -610,7 +610,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V03',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V04',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -630,7 +630,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V03',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V04',14,y);
   return doc.output('blob');
 }
 const say=t=>{$('pmsg').textContent=t;$('pmsg').hidden=!t};
