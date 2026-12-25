@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Sants Mobil 359</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V01</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V02</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button></div>
 </header>
@@ -610,7 +610,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V01',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V02',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -627,10 +627,16 @@ function report(){
       doc.setDrawColor(255);doc.setLineWidth(.45);doc.line(x+.8,y+1.9,x+1.5,y+2.7);doc.line(x+1.5,y+2.7,x+2.9,y+1)},
     body:list.map(r=>[r.code,latin(r.name),day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?(r.method==='efectivo'?'Recibido en efectivo:':r.method==='credito'?'Recibido (crédito):':'Recibido en cuenta:')+'\n'+day(r.paid)+(r.paidTime?'\n('+r.paidTime+'h)':''):'Pendiente de ingreso\n(*4434)']),
     foot:[[{content:'TOTAL ('+list.length+' ventas)',colSpan:3,styles:{halign:'left'}},eur(sum(list,r=>r.buy)),eur(sum(list,r=>r.sell)),signed(sum(list,profit)),{content:'Recibido '+eur(got)+'\nPendiente '+eur(pend),styles:{halign:'left'}}]]});
-  let y=doc.lastAutoTable.finalY+8;
-  if(y>285){doc.addPage();y=16}
+  const cobros=list.filter(r=>r.paid&&r.method!=='efectivo'&&r.method!=='credito');
+  let fy=doc.lastAutoTable.finalY+8;
+  if(fy>255){doc.addPage();fy=16}
+  doc.autoTable({startY:fy,theme:'grid',styles:{fontSize:12,fontStyle:'bold',cellPadding:3},headStyles:{fillColor:[50,75,198]},
+    columnStyles:{0:{cellWidth:122},1:{halign:'right'}},
+    head:[['RECIBIDO EN CUENTA LA CAIXA (*4434)','IMPORTE']],
+    body:[['Recibido en cuenta ('+cobros.length+' cobros)',eur(sum(cobros,r=>r.sell))],['Pendiente de ingreso',eur(pend)]],
+    didParseCell:d=>{if(d.section!=='body')return;const ok=d.row.index===0;d.cell.styles.textColor=ok?[45,118,86]:[180,50,50];d.cell.styles.fillColor=ok?[228,243,236]:[253,237,237]}});
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now(),14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V02',14,doc.lastAutoTable.finalY+7);
   return doc.output('blob');
 }
 const say=t=>{$('pmsg').textContent=t;$('pmsg').hidden=!t};
