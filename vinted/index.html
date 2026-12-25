@@ -171,10 +171,10 @@ g('gf').onsubmit=async e=>{e.preventDefault();say('Entrando…');
   sb=window.supabase.createClient(URL_,k,{auth:{storageKey:'sm359-vinted-auth'}});
   const {error}=await sb.auth.signInWithPassword({email:g('ge').value.trim(),password:g('gp').value});
   if(error){g('gk').hidden=false;say(error.message);return}
-  try{localStorage.setItem('sm359key',k);localStorage.setItem('sm359email',g('ge').value.trim())}catch(x){}
+  try{localStorage.setItem('sm359key',k);localStorage.setItem('sm359vemail',g('ge').value.trim())}catch(x){}
   g('gp').value='';say('');await enter()};
 window.smLink=async()=>{const {data}=await sb.auth.getSession();const e=data.session?.user?.email||'';return location.origin+location.pathname+'#'+new URLSearchParams({k:key(),e})};
-try{g('ge').value=localStorage.getItem('sm359email')||''}catch(x){}
+try{g('ge').value=localStorage.getItem('sm359vemail')||''}catch(x){}
 const h=new URLSearchParams(location.hash.slice(1));
 if((h.get('k')||'').startsWith('sb_publishable_')){try{localStorage.setItem('sm359key',h.get('k'))}catch(x){}g('ge').value=h.get('e')||'';history.replaceState(null,'',location.pathname)}
 if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClient(URL_,key(),{auth:{storageKey:'sm359-vinted-auth'}});sb.auth.getSession().then(({data})=>{if(data.session)enter()})}}
