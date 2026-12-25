@@ -618,8 +618,9 @@ function report(){
   doc.autoTable({startY:doc.lastAutoTable.finalY+6,styles:{fontSize:8,valign:'middle'},headStyles:{fillColor:[11,42,60]},
     footStyles:{fillColor:[238,240,245],textColor:20,halign:'right'},showFoot:'lastPage',
     columnStyles:{0:{cellWidth:14},1:{cellWidth:54},2:{cellWidth:21},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{cellWidth:33}},
-    head:[['Cód.','Artículo','Fecha venta','Compra','Venta','Beneficio','Cobrado (fecha y hora)']],
-    body:list.map(r=>[r.code,latin(r.name),day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?day(r.paid)+(r.paidTime?' '+r.paidTime:'')+(r.method==='efectivo'?' Efectivo':r.method==='credito'?' Crédito':''):'Pendiente']),
+    head:[['Cód.','Artículo','Fecha venta','Compra','Venta','Beneficio','Cobro']],
+    didParseCell:d=>{if(d.section==='body'&&d.column.index===6&&String(d.cell.raw).startsWith('Recibido')){d.cell.styles.textColor=[22,128,61];d.cell.styles.fillColor=[226,245,232];d.cell.styles.fontStyle='bold'}},
+    body:list.map(r=>[r.code,latin(r.name),day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?'Recibido'+(r.method==='efectivo'?' (Efectivo)':r.method==='credito'?' (Crédito)':'')+'\n'+day(r.paid)+(r.paidTime?'\n'+r.paidTime:''):'Pendiente']),
     foot:[[{content:'TOTAL ('+list.length+' ventas)',colSpan:3,styles:{halign:'left'}},eur(sum(list,r=>r.buy)),eur(sum(list,r=>r.sell)),signed(sum(list,profit)),{content:'Recibido '+eur(got)+'\nPendiente '+eur(pend),styles:{halign:'left'}}]]});
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
