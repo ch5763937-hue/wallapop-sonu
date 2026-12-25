@@ -617,10 +617,15 @@ function report(){
     body:[[sum(list,r=>r.buy),sum(list,r=>r.sell),sum(list,profit),got,pend].map(eur)]});
   doc.autoTable({startY:doc.lastAutoTable.finalY+6,styles:{fontSize:8,valign:'middle'},headStyles:{fillColor:[11,42,60]},
     footStyles:{fillColor:[238,240,245],textColor:20,halign:'right'},showFoot:'lastPage',
-    columnStyles:{0:{cellWidth:14},1:{cellWidth:54},2:{cellWidth:21},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{cellWidth:33}},
-    head:[['Cód.','Artículo','Fecha venta','Compra','Venta','Beneficio','Recibido en cuenta (*4434)']],
-    didParseCell:d=>{if(d.section==='body'&&d.column.index===6&&String(d.cell.raw).startsWith('Recibido')){d.cell.styles.textColor=[22,128,61];d.cell.styles.fillColor=[226,245,232];d.cell.styles.fontStyle='bold'}},
-    body:list.map(r=>[r.code,latin(r.name),day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?(r.method==='efectivo'?'Recibido en efectivo':r.method==='credito'?'Recibido (crédito)':'Recibido en cuenta\n(*4434)')+'\n'+day(r.paid)+(r.paidTime?' ('+r.paidTime+'h)':''):'Pendiente']),
+    columnStyles:{0:{cellWidth:11},1:{cellWidth:48},2:{cellWidth:20},3:{halign:'right',cellWidth:21},4:{halign:'right',cellWidth:21},5:{halign:'right',cellWidth:21},6:{cellWidth:40}},
+    head:[['Cód.','Artículo','Fecha venta','Compra','Venta','Beneficio','RECIBIDO EN CUENTA (*4434)']],
+    didParseCell:d=>{if(d.column.index!==6)return;const st=d.cell.styles;
+      if(d.section==='head'){st.fillColor=[50,75,198];st.halign='center'}
+      else if(d.section==='body'){const ok=String(d.cell.raw).startsWith('Recibido');st.textColor=ok?[45,118,86]:[180,50,50];st.fillColor=ok?[228,243,236]:[253,237,237];st.fontStyle='bold'}},
+    didDrawCell:d=>{if(d.section!=='body'||d.column.index!==6||!String(d.cell.raw).startsWith('Recibido'))return;
+      const x=d.cell.x+d.cell.width-5,y=d.cell.y+d.cell.height/2-1.8;doc.setFillColor(76,175,60);doc.roundedRect(x,y,3.6,3.6,.6,.6,'F');
+      doc.setDrawColor(255);doc.setLineWidth(.45);doc.line(x+.8,y+1.9,x+1.5,y+2.7);doc.line(x+1.5,y+2.7,x+2.9,y+1)},
+    body:list.map(r=>[r.code,latin(r.name),day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?(r.method==='efectivo'?'Recibido en efectivo:':r.method==='credito'?'Recibido (crédito):':'Recibido en cuenta:')+'\n'+day(r.paid)+(r.paidTime?'\n('+r.paidTime+'h)':''):'Pendiente de ingreso\n(*4434)']),
     foot:[[{content:'TOTAL ('+list.length+' ventas)',colSpan:3,styles:{halign:'left'}},eur(sum(list,r=>r.buy)),eur(sum(list,r=>r.sell)),signed(sum(list,profit)),{content:'Recibido '+eur(got)+'\nPendiente '+eur(pend),styles:{halign:'left'}}]]});
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
