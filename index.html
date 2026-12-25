@@ -610,13 +610,7 @@ async function lock(db){
 }
 // standard PDF fonts only cover Latin-1 and the euro sign
 const latin=t=>Array.from(String(t),c=>c<='\u00ff'||c==='€'?c:c.normalize('NFD').replace(/[^\x20-\x7e]/g,'')).join('');
-function report(){
-  const L=localStorage.getItem('wp_lang')||'es',inc=localStorage.getItem('wp_inc')==='1',rtl=L==='ur';
-  const M_={es:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December'],ur:['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر']}[L];
-  const T={
-   es:{h3:'COMPRAS, VENTAS E INTERCAMBIOS',h2:'COMPRAS Y VENTAS',u:'UNIDADES',per:'Periodo',buys:'COMPRAS',swaps:'INTERCAMBIOS',sales:'VENTAS',date:'FECHA',type:'TIPO / FECHA',desc:'DESCRIPCIÓN DEL PRODUCTO',amt:'IMPORTE',buy:'Compra',sell:'Venta',sum:'RESUMEN',tb:'Total compras (con precio)',ts:'Total ventas',gain:'Beneficio (solo ventas con precio de compra)',page:'Página',of:'de'},
-   en:{h3:'PURCHASES, SALES AND EXCHANGES',h2:'PURCHASES AND SALES',u:'UNITS',per:'Period',buys:'PURCHASES',swaps:'EXCHANGES',sales:'SALES',date:'DATE',type:'TYPE / DATE',desc:'PRODUCT',amt:'AMOUNT',buy:'Bought',sell:'Sold',sum:'SUMMARY',tb:'Total purchases (with price)',ts:'Total sales',gain:'Profit (only sales with a buy price)',page:'Page',of:'of'},
-   ur:{h3:'خرید، فروخت اور تبادلہ',h2:'خرید اور فروخت',u:'عدد',per:'مہینہ',buys:'خرید',swaps:'تبادلہ',sales:'فروخت',date:'تاریخ',type:'قسم / تاریخ',desc:'چیز',amt:'رقم',buy:'خرید',sell:'فروخت',sum:'خلاصہ',tb:'کل خرید (جہاں قیمت ہے)',ts:'کل فروخت',gain:'منافع (جہاں خرید قیمت ہے)',page:'صفحہ',of:'از'}}[L];
+function monthData(){
   const month=(document.getElementById('wpmonth')||{}).value||today().slice(0,7);
   const inMonth=d=>(d||'2026-12').slice(0,7)===month;
   const SW=['wp02','wp06','wp07','wp09'];
@@ -625,9 +619,20 @@ function report(){
   const clean=n=>String(n).replace(/\s*·\s*\d\d\/\d\d\s*$/,'');
   const more=x=>(x.imei?' · IMEI '+x.imei:'')+(x.bat?' · Bat. '+x.bat+'%':'');
   // purchases: items still in stock, plus sold items whose purchase date was recorded
-  const buys=[...items.filter(x=>x.qty>0&&inMonth(x.date)).map(x=>({x:isX(x),date:x.date||'',name:clean(x.name)+more(x),n:+x.qty,v:(+x.buy||0)*x.qty})),
-    ...rows.filter(r=>r.bdate&&inMonth(r.bdate)).map(r=>({x:r.bx??isX(r),date:r.bdate,name:clean(r.name)+more(r),n:1,v:+r.buy||0}))].sort(byDate);
-  const sales=rows.filter(r=>inMonth(r.date)).map(r=>({x:isX(r),date:r.date||'',name:clean(r.name)+more(r),n:1,v:+r.sell||0,cost:+r.buy||0})).sort(byDate);
+  const buys=[...items.filter(x=>x.qty>0&&inMonth(x.date)).map(x=>({kind:'stock',id:x.id,x:isX(x),date:x.date||'',name:clean(x.name)+more(x),n:+x.qty,v:(+x.buy||0)*x.qty})),
+    ...rows.filter(r=>r.bdate&&inMonth(r.bdate)).map(r=>({kind:'sale',id:r.id,x:r.bx??isX(r),date:r.bdate,name:clean(r.name)+more(r),n:1,v:+r.buy||0}))].sort(byDate);
+  const sales=rows.filter(r=>inMonth(r.date)).map(r=>({kind:'sale',id:r.id,x:isX(r),date:r.date||'',name:clean(r.name)+more(r),n:1,v:+r.sell||0,cost:+r.buy||0})).sort(byDate);
+  return {month,buys,sales};
+}
+function report(){
+  const L=localStorage.getItem('wp_lang')||'es',inc=localStorage.getItem('wp_inc')==='1',rtl=L==='ur';
+  const M_={es:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December'],ur:['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر']}[L];
+  const T={
+   es:{h3:'COMPRAS, VENTAS E INTERCAMBIOS',h2:'COMPRAS Y VENTAS',u:'UNIDADES',per:'Periodo',buys:'COMPRAS',swaps:'INTERCAMBIOS',sales:'VENTAS',date:'FECHA',type:'TIPO / FECHA',desc:'DESCRIPCIÓN DEL PRODUCTO',amt:'IMPORTE',buy:'Compra',sell:'Venta',sum:'RESUMEN',tb:'Total compras (con precio)',ts:'Total ventas',gain:'Beneficio (solo ventas con precio de compra)',page:'Página',of:'de'},
+   en:{h3:'PURCHASES, SALES AND EXCHANGES',h2:'PURCHASES AND SALES',u:'UNITS',per:'Period',buys:'PURCHASES',swaps:'EXCHANGES',sales:'SALES',date:'DATE',type:'TYPE / DATE',desc:'PRODUCT',amt:'AMOUNT',buy:'Bought',sell:'Sold',sum:'SUMMARY',tb:'Total purchases (with price)',ts:'Total sales',gain:'Profit (only sales with a buy price)',page:'Page',of:'of'},
+   ur:{h3:'خرید، فروخت اور تبادلہ',h2:'خرید اور فروخت',u:'عدد',per:'مہینہ',buys:'خرید',swaps:'تبادلہ',sales:'فروخت',date:'تاریخ',type:'قسم / تاریخ',desc:'چیز',amt:'رقم',buy:'خرید',sell:'فروخت',sum:'خلاصہ',tb:'کل خرید (جہاں قیمت ہے)',ts:'کل فروخت',gain:'منافع (جہاں خرید قیمت ہے)',page:'صفحہ',of:'از'}}[L];
+  const {month,buys,sales}=monthData();
+  const byDate=(x,z)=>(x.date||'9').localeCompare(z.date||'9');
   const count=a=>a.reduce((n,x)=>n+x.n,0),total=a=>a.reduce((n,x)=>n+x.v,0);
   const money=v=>v>0?'€'+v.toLocaleString('es-ES',{minimumFractionDigits:2,useGrouping:'always'}):'-';
   const full=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'-';
@@ -671,11 +676,13 @@ function report(){
     if(!swap){if(y+52>BOT){newPage();head()}g.fillStyle=tint;g.fillRect(M,y,W-2*M,50);g.fillStyle=color;font(24,1);put('TOTAL '+title,M+16,y+34,W-2*M-32);put(money(total(data)),M+10,y+34,W-2*M-20,true);y+=50}
     y+=24};
   table(T.buys,b,'#dc4c46','#fbe3e2');table(T.swaps,sw,'#8257e6','#efe8fd',true);table(T.sales,s,'#47a877','#dcf5e7');
-  if(inc){if(y+260>BOT)newPage();
-    const gain=sales.filter(x=>x.cost>0).reduce((n,x)=>n+x.v-x.cost,0);
-    box(M,y,W-2*M,58,'#0d1326');g.fillStyle='#fff';font(26,1);put(T.sum,M+20,y+39,W-2*M-40);y+=72;
-    for(const [k,v] of [[T.tb,money(total(buys))],[T.ts,money(total(sales))],[T.gain,sales.some(x=>x.cost>0)?'€'+gain.toLocaleString('es-ES',{minimumFractionDigits:2,useGrouping:'always'}):'-']]){
-      g.fillStyle='#eef2f4';g.fillRect(M,y,W-2*M,48);g.fillStyle='#111';font(24);put(k,M+16,y+33,W-2*M-32);font(24,1);put(v,M+16,y+33,W-2*M-32,true);y+=54}}
+  {const F={es:['RESUMEN FINAL','Compras','Intercambios recibidos','TOTAL COMPRADOS','Ventas','Intercambios entregados','TOTAL VENDIDOS','Beneficio (solo ventas con precio de compra)'],en:['FINAL SUMMARY','Purchases','Received in exchange','TOTAL BOUGHT','Sales','Given in exchange','TOTAL SOLD','Profit (only sales with a buy price)'],ur:['کل خلاصہ','خرید','تبادلے میں آئے','کل خریدے','فروخت','تبادلے میں دیے','کل بکے','منافع (جہاں خرید قیمت ہے)']}[L];
+    const line=(k,a)=>[k+': '+count(a),money(total(a))];
+    const list=[line(F[1],b),line(F[2],buys.filter(x=>x.x)),[...line(F[3],buys),1],line(F[4],s),line(F[5],sales.filter(x=>x.x)),[...line(F[6],sales),1]];
+    if(inc){const k=sales.filter(x=>x.cost>0);list.push([F[7],k.length?'€'+k.reduce((n,x)=>n+x.v-x.cost,0).toLocaleString('es-ES',{minimumFractionDigits:2,useGrouping:'always'}):'-',1])}
+    if(y+72+list.length*54>BOT)newPage();
+    box(M,y,W-2*M,58,'#0d1326');g.fillStyle='#fff';font(26,1);put(F[0],M+20,y+39,W-2*M-40);y+=72;
+    for(const [k,v,strong] of list){g.fillStyle=strong?'#dfe3ec':'#f4f5f8';g.fillRect(M,y,W-2*M,48);g.fillStyle='#111';font(24,strong);put(k,M+16,y+33,W-2*M-32);font(24,1);put(v,M+16,y+33,W-2*M-32,true);y+=54}}
   pages.forEach((p,i)=>{g=p.getContext('2d');g.fillStyle='#d5d9e0';g.fillRect(M,H-90,W-2*M,2);g.fillStyle='#667';font(20);
     put('SANTS MOBIL - Wallapop Sonu - Carrer de Sants 359 Local 2, 08028 Barcelona',M,H-55,W-2*M-200);put(T.page+' '+(i+1)+' '+T.of+' '+pages.length,M,H-55,W-2*M,true)});
   return pdfFromCanvases(pages);
@@ -853,43 +860,86 @@ db.collection('ventas').onSnapshot(s=>{const w=s.docs.filter(x=>isX(x.id,x.data(
 <style>
 #home .kpi,#home .box:has(#rb),#home .kpi:has(#got),#home .kpi:has(#pend),#home .box:has(#fill),#home .box:has(#ring),#home .chips:has([data-f]),.tbox th:nth-child(6),.tbox td:nth-child(6),.tbox p.meta,
 label:has(#paid),label:has(#ptm),label:has(#how),#scbox,#pay,#rcpt,.sign p+p,.hd .doc div:nth-child(4),nav.tabs [data-v="credit"],nav.tabs [data-v="wallet"]{display:none!important}
+#sd select,#dlg select,#xd select{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:10px 12px;border-radius:12px;font-size:16px}
+#sd input[type=date],#dlg input[type=date],#xd input[type=date]{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:48px;-webkit-appearance:none;appearance:none}
+#nd button{display:block;width:100%;margin:10px 0 0;padding:17px;border:0;border-radius:14px;color:#fff;font:700 17px inherit;font-family:inherit}
+#xd,#sd,#dlg{overflow-x:hidden}#xd label,#sd label,#dlg label{min-width:0}#xd input,#xd select,#sd input,#sd select,#dlg input,#dlg select{font-size:16px!important;max-width:100%;min-width:0;box-sizing:border-box}
+.xs{border:2px solid;border-radius:14px;padding:4px 10px 8px;margin-bottom:12px}.xs h3{margin:8px 0}
+.xi{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #8884;font-size:14px}.xi b{white-space:nowrap}
+#home .box:has(#q),#home .tbox,#wplist,#wpswap,#months,#home h2:has(+#months){display:none!important}
+.wt{background:var(--card,#fff);border-radius:16px;overflow:hidden;margin-bottom:14px;border:2px solid var(--c)}
+.wt h3{margin:0;padding:13px 12px;background:var(--c);color:#fff;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.wt table{min-width:0!important;width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}.wt td,.wt th{border:1px solid #8883;padding:9px 5px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.wt tr>*:nth-child(1){width:30px;text-align:center}.wt tr>*:nth-child(2){width:52px}.wt tr>*:nth-child(4){width:84px;font-size:12.5px;text-align:right;white-space:nowrap}
+.wt th{background:#eef0f5!important;color:#333!important;position:static!important}.wt tfoot td:last-child{text-align:right;white-space:nowrap}.wt tbody tr{cursor:pointer}.wt tfoot td{font-weight:700;border-width:2px 1px 1px}
+.wsum{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #8884}.wsum.st{font-weight:700;font-size:17px}
 #wpq{margin-bottom:12px}#wpq .r{display:flex;gap:8px;margin-bottom:8px}#wpq .r>*{flex:1}
 #wpq .k{background:var(--card,#fff);border:1px solid #cbd5da55;border-radius:14px;padding:12px}#wpq .k small{display:block}#wpq .k b{font-size:21px}
 #wpq button{border:0;border-radius:14px;padding:16px 6px;color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer}
 </style>
+<dialog id="nd"><h2>➕ Nuevo</h2><button type="button" data-go="wqbuy" style="background:#d2433d">+ Nueva compra</button><button type="button" data-go="wqsell" style="background:#278259">+ Nueva venta</button><button type="button" data-go="wqx" style="background:#7446d8">🔄 Intercambio</button><button type="button" data-go="" style="background:#667">Cancelar</button></dialog>
 <dialog id="xd"><form id="xform"><h2>🔄 Intercambio</h2>
-<label>Entrego (del stock)<select id="xg"></select></label>
-<label id="xgl">Artículo que entrego<input id="xgn"></label>
-<label>Valor de lo que entrego (€)<input id="xgv" type="number" inputmode="decimal" step="0.01" min="0" required></label>
-<label>Recibo (modelo)<input id="xr" required></label>
-<label>Valor de lo que recibo (€)<input id="xrv" type="number" inputmode="decimal" step="0.01" min="0" required></label>
+<div class="xs" style="border-color:#278259"><h3 style="color:#278259">⬆️ Entrego (vendido)</h3>
+<label>Elegir del stock<select id="xg"></select></label>
+<label id="xgl">Modelo que entrego<input id="xgn"></label>
+<label>Precio venta (€)<input id="xgv" type="number" inputmode="decimal" step="0.01" min="0" required></label></div>
+<div class="xs" style="border-color:#7446d8"><h3 style="color:#7446d8">⬇️ Recibo (entra al stock)</h3>
+<label>Modelo que recibo<input id="xr" required></label>
+<label>Precio compra (€)<input id="xrv" type="number" inputmode="decimal" step="0.01" min="0" required></label>
 <label>IMEI<input id="ximei" inputmode="numeric" autocomplete="off"></label>
-<div class="two"><label>Batería %<input id="xbat" type="number" inputmode="numeric" min="0" max="100"></label><label>Estado<select id="xcond"></select></label></div>
+<div class="two"><label>Batería %<input id="xbat" type="number" inputmode="numeric" min="0" max="100"></label><label>Estado<select id="xcond"></select></label></div></div>
 <label>Fecha<input id="xdt" type="date" required></label>
 <p class="meta" id="xdiff"></p><p id="xerr" role="alert" style="color:var(--bad);margin:0"></p>
-<button class="btn pri" id="xsave">Guardar</button><button type="button" class="btn" id="xcancel">Cancelar</button></form></dialog>
+<button class="btn pri" id="xsave">Guardar</button><button type="button" class="btn" id="xcancel">Cancelar</button><div id="xlist"></div></form></dialog>
 <script>
 addEventListener('DOMContentLoaded',()=>{
 const SW=['wp02','wp06','wp07','wp09'],isX=x=>/^wx/.test(x.id)||SW.includes(x.id)||/^wx/.test(x.sid||'')||SW.includes(x.sid)||/intercambio/i.test(x.name);
 const conds=[['','—'],['Precintado','Precintado'],['Semi nuevo','Semi nuevo'],['Usado','Usado']];
 for(const i of ['scond','fcond','xcond'])$(i).replaceChildren(...conds.map(([v,t])=>new Option(t,v)));
 const q=document.createElement('div');q.id='wpq';
-q.innerHTML='<div class="r"><div class="k"><small>Compras del mes</small><b id="wqc">–</b></div><div class="k"><small>Ventas del mes</small><b id="wqv">–</b></div></div><div class="r"><button type="button" id="wqbuy" style="background:#d2433d">+ Nueva compra</button><button type="button" id="wqsell" style="background:#278259">+ Nueva venta</button></div><div class="r"><button type="button" id="wqx" style="background:#7446d8">🔄 Intercambio</button></div>';
+q.innerHTML='<div class="r"><div class="k"><small>Compras del mes</small><b id="wqc">–</b><small id="wqcn"></small></div><div class="k"><small>Ventas del mes</small><b id="wqv">–</b><small id="wqvn"></small></div></div><div class="r"><button type="button" id="wqbuy" style="background:#d2433d">+ Nueva compra</button><button type="button" id="wqsell" style="background:#278259">+ Nueva venta</button></div><div class="r"><button type="button" id="wqx" style="background:#7446d8">🔄 Intercambio</button></div>';
 $('home').prepend(q);
-const tick=()=>{const m=today().slice(0,7),inM=d=>(d||'2026-12').slice(0,7)===m;
-  const c=items.filter(x=>x.qty>0&&inM(x.date)&&!isX(x)).reduce((n,x)=>n+(+x.buy||0)*x.qty,0)+rows.filter(r=>r.bdate&&inM(r.bdate)&&!(r.bx??isX(r))).reduce((n,r)=>n+(+r.buy||0),0);
-  const v=rows.filter(r=>inM(r.date)&&!isX(r)).reduce((n,r)=>n+(+r.sell||0),0);
-  for(const [i,t] of [['wqc',eur(c)],['wqv',eur(v)]])if($(i).dataset.v!==t){$(i).dataset.v=t;$(i).textContent=t}};
+const q2=document.createElement('input');q2.type='search';q2.placeholder='🔍 Buscar modelo...';q2.style.cssText='width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #cbd5da;font-size:16px;margin-bottom:12px';
+const tables=document.createElement('div'),fin=document.createElement('div');fin.className='box';
+q.after(q2,tables);$('backup').before(fin);
+const el2=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
+const cnt=a=>a.reduce((n,x)=>n+x.n,0),tot=a=>a.reduce((n,x)=>n+x.v,0);
+const openRef=d=>{if(d.kind==='stock'){const x=items.find(i=>i.id===d.id);if(x)sopen(x)}else{const x=rows.find(i=>i.id===d.id);if(x)open_(x)}};
+const table=(title,color,data,swap)=>{const box=el2('div',undefined,'wt');box.style.setProperty('--c',color);
+  const h=el2('h3');h.append(el2('span',title),el2('span',cnt(data)+' uds'));box.append(h);
+  const t=el2('table'),head=t.createTHead().insertRow();for(const x of ['#',swap?'Tipo':'Fecha','Modelo','€'])head.append(el2('th',x));
+  const body=t.createTBody(),term=q2.value.trim().toLowerCase();
+  data.forEach((d,i)=>{if(term&&!d.name.toLowerCase().includes(term))return;const tr=body.insertRow(),day_=d.date?d.date.slice(8,10)+'/'+d.date.slice(5,7):'-';
+    for(const x of [i+1,swap?d.t+' '+day_:day_,d.name+(d.n>1?' ×'+d.n:''),d.v>0?eur(d.v):'-'])tr.append(el2('td',String(x)));tr.onclick=()=>openRef(d)});
+  const f=t.createTFoot().insertRow(),c=el2('td','Total: '+cnt(data));c.colSpan=3;if(swap){c.colSpan=4;c.textContent='⬇️ '+eur(tot(data.filter(d=>d.t==='⬇️')))+'  ·  ⬆️ '+eur(tot(data.filter(d=>d.t==='⬆️')));f.append(c)}else f.append(c,el2('td',eur(tot(data))));
+  box.append(t);return box};
+let sig='';
+const tick=()=>{const m=monthData(),now_=JSON.stringify([m,q2.value,localStorage.getItem('wp_lang')]);if(now_===sig)return;sig=now_;
+  const b=m.buys.filter(x=>!x.x),s=m.sales.filter(x=>!x.x),xin=m.buys.filter(x=>x.x),xout=m.sales.filter(x=>x.x);
+  const sw=[...xin.map(x=>({...x,t:'⬇️'})),...xout.map(x=>({...x,t:'⬆️'}))].sort((a,c)=>(a.date||'9').localeCompare(c.date||'9'));
+  $('wqc').textContent=eur(tot(b));$('wqcn').textContent=cnt(b)+' uds';$('wqv').textContent=eur(tot(s));$('wqvn').textContent=cnt(s)+' uds';
+  tables.replaceChildren(table('🛒 Compras','#d2433d',b),table('💰 Ventas','#278259',s),table('🔄 Intercambios','#7446d8',sw,true));
+  fin.replaceChildren(el2('h2','📊 Resumen final'));
+  for(const [k,a,st] of [['Compras',b],['Intercambios recibidos',xin],['TOTAL COMPRADOS',m.buys,1],['Ventas',s],['Intercambios entregados',xout],['TOTAL VENDIDOS',m.sales,1]]){
+    const p=el2('div',undefined,'wsum'+(st?' st':''));p.append(el2('span',k+': '+cnt(a)),el2('span',eur(tot(a))));fin.append(p)}};
 tick();setInterval(tick,700);
 const ok=()=>{if(!ready||!col){alert('Los datos todavía se están cargando.');return false}return true};
 $('wqbuy').onclick=()=>{if(ok()){sopen(null);$('st').textContent='Nueva compra'}};
 $('wqsell').onclick=()=>{if(ok())open_(null)};
+const choose=()=>$('nd').showModal();
+$('nd').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('nd').close();if(b.dataset.go)$(b.dataset.go).click()};
+$('add').onclick=()=>{if(view==='stock')$('wqbuy').click();else choose()};
+$('new').textContent='+ Compra / Venta';$('new').onclick=choose;
 let list=[];
 const diff=()=>{const d=(+$('xgv').value||0)-(+$('xrv').value||0);$('xdiff').textContent=d>0?'Te pagan: '+eur(d):d<0?'Pagas: '+eur(-d):'Sin dinero de por medio'};
 const src=()=>list.find(x=>x.id===$('xg').value);
 $('xg').onchange=()=>{const s=src();$('xgl').hidden=!!s;$('xgn').required=!s;if(s)$('xgv').value=s.sell||'';diff()};
 $('xgv').oninput=$('xrv').oninput=diff;
-$('wqx').onclick=()=>{if(!ok())return;list=all();$('xform').reset();$('xerr').textContent='';
+const past=()=>{const box=$('xlist');box.textContent='';
+  const out=rows.filter(isX).map(r=>[r.date,r.name,r.sell]),inn=[...items.filter(x=>x.qty>0&&isX(x)).map(x=>[x.date,x.name,x.buy]),...rows.filter(r=>r.bdate&&(r.bx??isX(r))).map(r=>[r.bdate,r.name,r.buy])];
+  for(const [t,a] of [['⬆️ Entregados (vendidos)',out],['⬇️ Recibidos',inn]]){const h=document.createElement('h3');h.textContent=t;box.append(h);
+    for(const [d,n,v] of a.sort((x,y)=>(x[0]||'').localeCompare(y[0]||''))){const p=document.createElement('div');p.className='xi';const l=document.createElement('span'),m=document.createElement('b');l.textContent=(d?d.slice(8,10)+'/'+d.slice(5,7)+' · ':'')+n;m.textContent=+v>0?eur(+v):'-';p.append(l,m);box.append(p)}}};
+$('wqx').onclick=()=>{if(!ok())return;list=all();past();$('xform').reset();$('xerr').textContent='';
   $('xg').replaceChildren(new Option('✏️ Otro (escribir)',''),...list.map(x=>new Option(x.name,x.id)));$('xdt').value=today();$('xg').onchange();$('xd').showModal()};
 $('xcancel').onclick=()=>$('xd').close();
 $('xform').onsubmit=async e=>{e.preventDefault();$('xsave').disabled=true;
@@ -907,6 +957,7 @@ $('xform').onsubmit=async e=>{e.preventDefault();$('xsave').disabled=true;
 <script>
 addEventListener('DOMContentLoaded',()=>{
 const D={ // Spanish: [English, Urdu]
+'⬆️ Entrego (vendido)':['⬆️ I give (sold)','⬆️ دیا ہوا (فروخت)'],'⬇️ Recibo (entra al stock)':['⬇️ I receive (to stock)','⬇️ آیا ہوا (اسٹاک میں)'],'Elegir del stock':['Choose from stock','اسٹاک سے چنیں'],'Modelo que entrego':['Model I give','دیا ہوا ماڈل'],'Modelo que recibo':['Model I receive','آیا ہوا ماڈل'],'Precio venta (€)':['Sale price (€)','فروخت قیمت (€)'],'Precio compra (€)':['Buy price (€)','خرید قیمت (€)'],'⬆️ Entregados (vendidos)':['⬆️ Given (sold)','⬆️ دیے ہوئے'],'⬇️ Recibidos':['⬇️ Received','⬇️ آئے ہوئے'],
 'Compras del mes':['Purchases this month','اس مہینے خرید'],'Ventas del mes':['Sales this month','اس مہینے فروخت'],'+ Nueva compra':['+ New purchase','+ نئی خرید'],'+ Nueva venta':['+ New sale','+ نئی فروخت'],'Nueva compra':['New purchase','نئی خرید'],'Batería %':['Battery %','بیٹری %'],'Estado':['Condition','حالت'],'Entrego (del stock)':['I give (from stock)','دے رہا ہوں (اسٹاک سے)'],'Recibo (modelo)':['I receive (model)','لے رہا ہوں (ماڈل)'],'Valor de lo que entrego (€)':['Value I give (€)','دی گئی چیز کی قیمت (€)'],'Valor de lo que recibo (€)':['Value I receive (€)','لی گئی چیز کی قیمت (€)'],'Fecha':['Date','تاریخ'],
 'Fecha de compra':['Purchase date','خرید کی تاریخ'],'Fecha de compra (opcional)':['Purchase date (optional)','خرید کی تاریخ (اختیاری)'],
 '🖨️ Imprimir / Guardar PDF':['🖨️ Print / Save PDF','🖨️ PDF محفوظ کریں'],
