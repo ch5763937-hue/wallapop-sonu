@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Sants Mobil 359</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V01</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button></div>
 </header>
@@ -610,7 +610,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now(),14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V01',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
