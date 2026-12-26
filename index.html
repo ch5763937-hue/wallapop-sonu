@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V07</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V08</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button><button type="button" id="wapdf">📲 Enviar PDF por WhatsApp</button></div>
 </header>
@@ -745,7 +745,7 @@ function askPin(what){
     const d=$('kd');let ok=false;
     $('kt').textContent=what;$('kin').value='';$('kerr').textContent='';
     $('kform').onsubmit=async e=>{e.preventDefault();
-      try{const x=await pinRef.get(),v=x.exists?x.data():null;
+      try{let v=isWorker()?window.smUser:null;if(!v){const x=await pinRef.get();v=x.exists?x.data():null}
         if(v&&await hash(v.s+$('kin').value)===v.h){ok=true;d.close()}else{$('kerr').textContent='PIN incorrecto.';$('kin').value=''}}
       catch(err){$('kerr').textContent='No se pudo comprobar el PIN.'}};
     $('kx').onclick=()=>d.close();
@@ -754,8 +754,12 @@ function askPin(what){
 }
 const WDEF={totals:false,buy:false,stock:true,credit:true};
 const isWorker=()=>window.smRole==='worker';
+const WBASE=['buy','sell','swap','plus','search','ts','theme','lock','out'];
+const perms=u=>u&&u.p&&u.p.o?u.p.o:u&&u.p?[...WBASE,...['stock','credit'].filter(k=>u.p[k]),...(u.p.totals?['kpi']:[]),...(u.p.buy?['seebuy','tb','tx']:[])]:[];
+const can=id=>!isWorker()||perms(window.smUser).includes(id);
+let userDone;const userReady=new Promise(r=>userDone=r);
 const realAsk=askPin;
-askPin=what=>{if(isWorker()){alert('Solo el administrador puede hacer esto.');return Promise.resolve(false)}return realAsk(what)};
+askPin=what=>{if(isWorker()&&!(window.smUser&&window.smUser.h)){alert('Solo el administrador puede hacer esto.');return Promise.resolve(false)}return realAsk(what)}; // a worker confirms with their own PIN
 function mark(cls,list){for(const e of list)if(e)e.classList.add(cls)}
 const q1=s=>document.querySelector(s),up=(id,s)=>$(id)&&$(id).closest(s||'div');
 async function roleSetup(db){
@@ -770,7 +774,10 @@ async function roleSetup(db){
   if(window.smUser){let u=null;
     try{const x=await db.collection('usuarios').doc('main').get();u=(x.exists?x.data().list||[]:[]).find(y=>y.id===window.smUser.id)}catch(e){}
     if(!u){sessionStorage.removeItem('sm359user');location.reload();return}
-    window.smUser=u;window.smWho.email=u.name;cfg={...WDEF,...u.p};
+    window.smUser=u;window.smWho.email=u.name;const o=perms(u);cfg={totals:o.includes('kpi')||o.includes('fin'),buy:o.includes('seebuy'),stock:o.includes('stock'),credit:o.includes('credit')};
+    const free=(id,els)=>{if(o.includes(id))for(const e of els)e&&e.classList.remove('adm')};
+    free('hist',[$('hist')]);free('pdf',[$('pdf'),$('csv')]);free('backup',[$('backup'),$('bkmsg')]);free('share',[up('share','.box')]);free('edit',[$('del'),$('ret'),$('sdel'),$('cdel'),$('ldel')]);
+    userDone(u);
     window.smPaintProfile&&window.smPaintProfile()}
   if(isWorker()){
     const c=document.body.classList;c.add('w');
@@ -789,10 +796,10 @@ async function roleSetup(db){
 for(const b of document.querySelectorAll('.out'))b.onclick=()=>window.smOut();
 const no=()=>alert('Solo el administrador puede hacer esto.');
 const realOpen=open_,realSopen=sopen,realCredit=openCredit,realClient=openClient;
-open_=r=>isWorker()&&r?no():realOpen(r);
-sopen=r=>isWorker()?no():realSopen(r);
-openCredit=c=>isWorker()?no():realCredit(c);
-openClient=k=>isWorker()?no():realClient(k);
+open_=r=>r&&!can('edit')?no():realOpen(r);
+sopen=r=>can('edit')?realSopen(r):no();
+openCredit=c=>can('credit')?realCredit(c):no();
+openClient=k=>can('credit')?realClient(k):no();
 let credits=[],moves=[],ccol=null,wcol=null,cedit=null,paycr=null,wsign=1;
 const c2=n=>Math.round(n*100)/100;
 const paidOf=c=>sum(c.pays||[],p=>p.amt);
@@ -1026,7 +1033,7 @@ document.getElementById('pmsg').before(bar);walk(document.body);
 <script>
 // V02: WhatsApp + restaurar copia
 addEventListener('DOMContentLoaded',()=>{
-const admin=()=>{if(isWorker()){no();return false}return true};
+const admin=id=>{if(!can(id)){no();return false}return true};
 // Opens the phone's share sheet (WhatsApp is chosen there). On a computer the PDF is downloaded instead.
 async function sendPdf(blob,name,tell){
   const f=new File([blob],name,{type:'application/pdf'});
@@ -1035,7 +1042,7 @@ async function sendPdf(blob,name,tell){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
   tell('PDF descargado. Adjúntalo en WhatsApp.');
 }
-$('wapdf').onclick=()=>{if(!admin())return;
+$('wapdf').onclick=()=>{if(!admin('wapdf'))return;
   if(!col||(!rows.length&&!items.length)){say('Todavía no hay datos cargados. Espera un momento.');return}
   try{sendPdf(report(),'Sants-Mobil-359-Wallapop-'+today()+'.pdf',say)}catch(e){say('No se ha creado el PDF. Inténtalo otra vez.')}};
 // Customer receipt: never shows the purchase price or the profit.
@@ -1066,7 +1073,7 @@ const before=open_;open_=r=>{$('wabox').hidden=!r;$('wanum').value='';const k=r&
 const SETS=[['ventas','Ventas',()=>raw.ventas,()=>rows],['stock','Stock',()=>raw.stock2,()=>items],['credit','Créditos',()=>ccol,()=>credits],['client','Clientes',()=>klcol,()=>clients],['wallet','Wallet',()=>wcol,()=>moves],['ingreso','Otros ingresos',()=>window.smInc.col(),()=>window.smInc.list()]];
 let plan=null;
 const fine=(k,x)=>x&&typeof x==='object'&&typeof x.id==='string'&&x.id&&(k==='ventas'?typeof x.code==='string'&&typeof x.name==='string'&&typeof x.date==='string'&&isFinite(x.sell)&&isFinite(x.buy):k==='stock'?typeof x.name==='string'&&isFinite(x.buy)&&isFinite(x.qty):k==='credit'?typeof x.name==='string'&&typeof x.date==='string'&&isFinite(x.total):k==='client'?typeof x.name==='string':isFinite(x.amt)&&typeof x.date==='string'&&(k!=='ingreso'||typeof x.note==='string'));
-$('restore').onclick=()=>{if(!admin())return;if(!ready||!col||!ccol){$('bkmsg').textContent='Los datos todavía se están cargando.';return}$('rfile').value='';$('rfile').click()};
+$('restore').onclick=()=>{if(!admin('restore'))return;if(!ready||!col||!ccol){$('bkmsg').textContent='Los datos todavía se están cargando.';return}$('rfile').value='';$('rfile').click()};
 $('rfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('rerr').textContent='';
   try{const j=JSON.parse(await f.text());if(!Array.isArray(j.ventas)||!Array.isArray(j.stock))throw 0;
     plan=[];const lines=[];
@@ -1270,7 +1277,7 @@ $('icx').onclick=()=>$('ic').close();$('bpx').onclick=()=>$('bp').close();
 $('icf').onsubmit=async e=>{e.preventDefault();const amt=+$('ica').value,note=$('icn').value.trim();if(!(amt>0)||!note)return;$('ice').textContent='';
   try{await icol.doc('i'+Date.now()).set({amt,note,date:today(),by:(window.smUser&&window.smUser.name)||localStorage.getItem('sm359quien')||''});$('icf').reset()}catch(x){$('ice').textContent='No se pudo guardar.'}};
 bpdraw();
-(async()=>{const db=await window.claude.use('db');if(isWorker()){$('incbtns').hidden=true;return}
+(async()=>{const db=await window.claude.use('db');if(isWorker()){await userReady;if(!can('ing'))return}
   icol=db.collection('ingreso');icol.onSnapshot(s=>{incomes=s.docs.map(d=>({...d.data(),id:d.id}));window.smInc.paint&&window.smInc.paint();if($('ic').open)icdraw()},()=>{$('ice').textContent='No se pudieron cargar los ingresos.'})})();
 });
 </script>
@@ -1314,7 +1321,7 @@ $('bdy').onclick=async()=>{const ids=[...sel];$('bdc').close();if(!await askPin(
 });
 </script>
 <style>#gmes{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:#278259;color:#fff;margin:0 0 10px}#gmes b{display:block;font-size:30px;line-height:1.3}#gmes small{display:block;opacity:.9}
-#pv{border:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0 10px 10px;background:#4a4f57}#pv .bar{position:sticky;top:0;background:#4a4f57;padding:10px 0;z-index:2}#pv .bar .btn{margin:0}#pv img{width:100%;display:block;margin-bottom:10px;background:#fff}body.w #gmes,body.w #incbtns,body.w #vpdf,body.w #bbd{display:none!important}</style>
+#pv{border:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0 10px 10px;background:#4a4f57}#pv .bar{position:sticky;top:0;background:#4a4f57;padding:10px 0;z-index:2}#pv .bar .btn{margin:0}#pv img{width:100%;display:block;margin-bottom:10px;background:#fff}</style>
 <button type="button" id="gmes"><small>💰 Ganancia del mes</small><b id="gmv">–</b><small id="gmn"></small></button>
 <dialog id="pv"><div class="bar"><button type="button" class="btn" id="pvx">✕ Cerrar</button></div><div id="pvl"></div></dialog>
 <script>
@@ -1331,18 +1338,18 @@ window.smInc.paint=paint;
 const before=render;render=()=>{before();paint()};
 $('wpmonth')&&$('wpmonth').addEventListener('change',paint);
 $('gmes').onclick=()=>$('bic').click();
-btn.onclick=()=>{if(isWorker())return;const real=window.pdfFromCanvases;let pages;
+btn.onclick=()=>{if(!can('vpdf'))return;const real=window.pdfFromCanvases;let pages;
   try{window.pdfFromCanvases=l=>l;pages=report()}catch(e){alert('No se ha podido crear la vista.');return}finally{window.pdfFromCanvases=real}
   $('pvl').replaceChildren(...pages.map((c,i)=>{const im=el('img');im.src=c.toDataURL('image/jpeg',0.9);im.alt='Página '+(i+1);return im}));$('pv').showModal();$('pv').scrollTop=0};
 $('pvx').onclick=()=>$('pv').close();
 paint();
-(async()=>{await window.claude.use('db');if(isWorker())$('gmes').hidden=true})();
+(async()=>{await window.claude.use('db');})();
 });
 </script>
 <style>#us{border:0;width:min(96vw,440px);max-height:92vh}
 .us{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px}.us span{flex:1;font-weight:700}.us small{display:block;font-weight:400;color:var(--mute)}.us button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line)}
 .usp{display:flex;gap:10px;align-items:center;min-height:44px}.usp input{width:22px;height:22px;margin:0}
-body.w #aubox,body.w #bus{display:none!important}
+body.w #bus,.wno{display:none!important}.upre{display:flex;gap:6px;flex-wrap:wrap}.upre button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-weight:700}.upg{margin:12px 0 2px;font-size:13px;color:var(--mute);text-transform:uppercase}
 body.w.nototals #wpq .r:first-child,body.w.nototals .wfin,body.w.nototals .wt tfoot,body.w.nobuy #wpq .k:first-child,body.w.nobuy .wfin,body.w.nobuy .wt:nth-child(1),body.w.nobuy .wt:nth-child(3),body.w.nobuy #xlist,body.w.nostock #wqbuy{display:none!important}
 #uwho{display:block;text-align:center;font-weight:700;margin:0 0 10px;padding:10px;border-radius:12px;background:#8882}</style>
 <button type="button" id="bus" hidden>👥</button>
@@ -1350,21 +1357,29 @@ body.w.nototals #wpq .r:first-child,body.w.nototals .wfin,body.w.nototals .wt tf
 <h2 id="ust" style="margin-top:14px">➕ Nuevo usuario</h2>
 <form id="usf"><label>Nombre<input id="usn" required maxlength="30" placeholder="Ej.: Sonu" autocomplete="off"></label>
 <label style="display:block;margin-top:8px">PIN de 4 números<input id="usp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label>
-<p style="margin:12px 0 0;font-weight:700">Qué puede ver</p>
-<label class="usp"><input type="checkbox" id="us_totals">Totales del panel</label><label class="usp"><input type="checkbox" id="us_buy">Precio de compra</label><label class="usp"><input type="checkbox" id="us_stock" checked>Stock</label><label class="usp"><input type="checkbox" id="us_credit">Créditos</label>
+<p style="margin:14px 0 6px;font-weight:700">Permisos <span id="upn"></span></p><div class="upre"><button type="button" data-s="sell">Solo vender</button><button type="button" data-s="all">Marcar todo</button><button type="button" data-s="none">Quitar todo</button></div><div id="upl"></div>
 <p id="use" role="alert" style="color:var(--bad);margin:0"></p><button class="btn pri" id="uss">Crear usuario</button></form>
 <button type="button" class="btn" id="usc" hidden>Cancelar cambio</button><button type="button" class="btn" id="usx">Cerrar</button></dialog>
 <script>
 // V07: usuarios con PIN propio; el administrador decide qué ve cada uno
 addEventListener('DOMContentLoaded',()=>{
 let list=[],ref=null,edit=null,arm=null;
-const P=['totals','buy','stock','credit'],N={totals:'Totales',buy:'Compra',stock:'Stock',credit:'Créditos'};
-const reset=()=>{edit=null;$('usf').reset();$('ust').textContent='➕ Nuevo usuario';$('uss').textContent='Crear usuario';$('usc').hidden=true;$('use').textContent=''};
+const G=[['Añadir y cambiar',[['sell','+ Nueva venta'],['buy','+ Nueva compra'],['swap','🔄 Intercambio'],['plus','➕ Botón redondo +'],['edit','✏️ Corregir o borrar una venta / stock']]],
+['Ver',[['ts','💰 Tabla de ventas'],['stock','📦 Stock'],['search','🔍 Buscar modelo'],['credit','💳 Créditos'],['seebuy','💶 Precio de compra',1],['tb','🛒 Tabla de compras',1],['tx','🔄 Tabla de intercambios',1],['kpi','💶 Totales del mes',1],['fin','📊 Resumen final',1],['gmes','💰 Ganancia del mes',1],['ing','💵 Ingresos y cuentas',1],['bprice','🏷️ Precios de compra',1],['hist','🕘 Historial',1]]],
+['PDF',[['vpdf','👁 Ver PDF en pantalla',1],['pdf','🖨️ Guardar PDF',1],['wapdf','📲 Enviar PDF por WhatsApp',1],['sel','🌐 Idioma, tipo de PDF y mes'],['doc','📄 Datos del documento']]],
+['Ajustes',[['aviso','🔔 Cambiar el aviso por WhatsApp',2],['backup','💾 Copia de seguridad',1],['restore','📂 Restaurar copia',2],['bdel','🗑️ Borrar registros',2],['share','🔗 Enlace para otro teléfono',2],['theme','🌙 Modo claro / oscuro'],['lock','🔒 Bloquear'],['out','🚪 Cerrar sesión']]]];
+const ALL=G.flatMap(g=>g[1].map(x=>x[0]));
+const boxes=()=>[...$('upl').querySelectorAll('input')];
+const count=()=>$('upn').textContent='('+boxes().filter(i=>i.checked).length+' de '+ALL.length+')';
+const tick=o=>{for(const i of boxes())i.checked=o.includes(i.value);count()};
+for(const [g,l] of G){$('upl').append(el('h3','upg',g));for(const [id,t,w] of l){const d=el('label','usp'),i=el('input');i.type='checkbox';i.value=id;i.onchange=count;d.append(i,el('span','',t+(w===1?'  · dinero':w===2?'  · ⚠️ cuidado':'')));$('upl').append(d)}}
+for(const b of document.querySelectorAll('.upre button'))b.onclick=()=>tick(b.dataset.s==='all'?ALL:b.dataset.s==='none'?[]:['sell','plus','ts','stock','search','theme','lock']);
+const reset=()=>{edit=null;$('usf').reset();tick(['sell','plus','ts','stock','search','theme','lock']);$('ust').textContent='➕ Nuevo usuario';$('uss').textContent='Crear usuario';$('usc').hidden=true;$('use').textContent=''};
 const save=async l=>{await ref.set({list:l});list=l;draw()};
 function draw(){$('usl').replaceChildren(...list.map(u=>{const d=el('div','us'),t=el('span','',u.name);
-  t.append(el('small','','Ve: '+(P.filter(k=>u.p[k]).map(k=>N[k]).join(', ')||'solo ventas')));
+  t.append(el('small','',perms(u).length+' permisos'+(perms(u).includes('seebuy')?' · ve precios de compra':' · sin precios de compra')));
   const c=el('button','','✏️');c.type='button';c.setAttribute('aria-label','Cambiar '+u.name);
-  c.onclick=()=>{reset();edit=u;$('usn').value=u.name;for(const k of P)$('us_'+k).checked=u.p[k];$('ust').textContent='✏️ Cambiar '+u.name+' (PIN vacío = no cambia)';$('uss').textContent='Guardar cambios';$('usc').hidden=false};
+  c.onclick=()=>{reset();edit=u;$('usn').value=u.name;tick(perms(u));$('ust').textContent='✏️ Cambiar '+u.name+' (PIN vacío = no cambia)';$('uss').textContent='Guardar cambios';$('usc').hidden=false};
   const x=el('button','',arm===u.id?'¿Borrar?':'🗑️');x.type='button';x.setAttribute('aria-label','Borrar '+u.name);
   x.onclick=async()=>{if(arm!==u.id){arm=u.id;draw();return}arm=null;try{await save(list.filter(y=>y.id!==u.id));reset()}catch(e){$('use').textContent='No se pudo borrar.'}};
   d.append(t,c,x);return d}))}
@@ -1376,7 +1391,7 @@ $('usf').onsubmit=async e=>{e.preventDefault();const name=$('usn').value.trim(),
     if(pin){const a=(await pinRef.get()).data();if(await hash(a.s+pin)===a.h)return er('Ese PIN es el del administrador. Elige otro.');
       for(const u of list)if(u!==edit&&await hash(u.s+pin)===u.h)return er('Ese PIN ya lo usa otro usuario.');
       s=String(crypto.getRandomValues(new Uint32Array(1))[0]);h=await hash(s+pin)}
-    const u={id:edit?edit.id:'u'+Date.now(),name,s,h,p:Object.fromEntries(P.map(k=>[k,$('us_'+k).checked]))};
+    const u={id:edit?edit.id:'u'+Date.now(),name,s,h,p:{o:boxes().filter(i=>i.checked).map(i=>i.value)}};
     await save(edit?list.map(y=>y.id===u.id?u:y):[...list,u]);reset()}
   catch(x){er('No se pudo guardar.')}};
 $('bus').onclick=async()=>{if(isWorker()||!await askPin('Usuarios'))return;
@@ -1387,7 +1402,7 @@ $('usc').onclick=reset;$('usx').onclick=()=>$('us').close();
 });
 </script>
 <style>#pedit{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 0 0;padding:0 14px;border-radius:999px;background:#fff2;color:inherit;border:1px solid #fff6;font-weight:700}
-#pd2{border:0;width:min(92vw,420px)}body.w #wapdf,body.w #restore{display:none!important}</style>
+#pd2{border:0;width:min(92vw,420px)}</style>
 <button type="button" id="pedit"></button>
 <dialog id="pd2"><form id="pform"><h2>✏️ Editar perfil</h2><label>Nombre de la tienda<input id="pshop" maxlength="24" autocomplete="off" required></label><label style="display:block;margin-top:10px">Tu nombre<input id="pname" maxlength="30" autocomplete="off" placeholder="Ej.: Nadeem"></label>
 <p class="meta">Sale en los avisos como «Lo hizo». Lo puedes cambiar cuando quieras.</p><p id="perr2" role="alert" style="color:var(--bad);margin:0"></p><button class="btn pri">Guardar</button><button type="button" class="btn" id="px">Cancelar</button></form></dialog>
@@ -1465,7 +1480,11 @@ $('mbtn').onclick=()=>show(true);$('mx2').onclick=$('mback').onclick=()=>show(fa
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden&&!document.querySelector('dialog[open]'))show(false)});
 $('morg').onclick=async()=>{if(!edit&&!await askPin('Organizar el panel'))return;edit=!edit;draw();$('menu').scrollTop=0};
 apply();
-(async()=>{const db=await window.claude.use('db');if(isWorker()){$('mbtn').hidden=true;return}
+(async()=>{const db=await window.claude.use('db');
+  if(isWorker()){$('mbtn').hidden=true;await userReady;
+    for(const x of I)if(!can(x.id))(x.n===undefined?x.e:x.e.children[x.n]).classList.add('wno');
+    for(let i=I.length;i--;)if(!can(I[i].id)||I[i].id==='users')I.splice(i,1);
+    $('morg').hidden=true;cfg={};apply();$('mbtn').hidden=!I.length;return}
   mcol=db.collection('menu');mcol.onSnapshot(s=>{const d=s.docs.find(x=>x.id==='main');cfg=d&&d.data().c||{};try{localStorage.setItem(LK,JSON.stringify(cfg))}catch(e){}apply();if(!$('menu').hidden)draw()},()=>{})})();
 });
 </script>
