@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rang</title>
+<meta property="og:title" content="🃏 Rang - Join the table"><meta property="og:description" content="Tap to play Rang with us">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--felt:#0b5a63;--deep:#07424a;--red:#c4203b;--gold:#ffc233;--us:#2568d8;--them:#c94f17;--go:#14833f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--felt);color:#fff;font:600 17px/1.45 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:#0000}
+button,.btn{font:inherit;color:#fff;border:0;border-radius:16px;min-height:50px;padding:8px 14px;cursor:pointer;background:var(--go);text-decoration:none;display:grid;place-items:center;text-align:center}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{font:inherit;font-size:18px;width:100%;min-height:50px;border-radius:14px;border:3px solid var(--gold);background:#fff;color:#111;padding:6px 12px}
+[hidden]{display:none!important}
+#app{min-height:100%;max-width:640px;margin:auto;display:flex;flex-direction:column}
+header{background:var(--red);border-bottom:6px solid var(--gold);padding:8px 14px;display:flex;align-items:center;gap:8px}
+h1{font-size:26px;margin:0;flex:1}header button{min-height:44px;font-size:15px}
+#net{background:#ffc233;color:#2b1a00;text-align:center;padding:4px}
+#scr{padding:16px;display:grid;gap:14px}
+#scr h2{margin:4px 0 0;text-align:center;font-size:24px}
+.big{font-size:21px;min-height:68px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nm{min-height:92px;font-size:20px}.nm i,.st i{font-style:normal;font-size:34px;display:block;line-height:1.2}.nm small{font-weight:600;font-size:14px}
+.st{border-radius:18px;padding:12px;text-align:center;min-height:128px;display:grid;align-content:center;gap:6px;font-size:19px}
+.st button{min-height:44px;font-size:15px}
+.us{background:var(--us)}.them{background:var(--them)}
+.note{text-align:center;margin:0;font-weight:500}
+#score{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:10px 14px;text-align:center}
+#score div{border-radius:14px;padding:4px;line-height:1.3;font-size:14px}
+#score b{display:block;font-size:28px;line-height:1.15}#rb{background:#fff;color:#111;min-width:84px}#score #rb b{font-size:34px}
+.r{color:#d0112b}.k{color:#111}
+#table{flex:1;position:relative;min-height:330px;margin:0 12px;border-radius:40px;background:var(--deep);border:5px solid var(--gold);box-shadow:inset 0 0 0 5px var(--red)}
+.seat{position:absolute;text-align:center;font-size:14px;line-height:1.3;width:92px;overflow-wrap:anywhere}
+.seat i{font-style:normal;font-size:28px;display:grid;place-items:center;width:54px;height:54px;margin:auto;border-radius:50%;border:4px solid #0000}
+.seat.on i{border-color:#fff;animation:p 1s infinite alternate}@keyframes p{to{box-shadow:0 0 0 7px #fff6}}
+.p1{right:8px;top:calc(50% - 42px)}.p2{top:12px;left:calc(50% - 46px)}.p3{left:8px;top:calc(50% - 42px)}.p0{bottom:10px;right:14px}
+.card{background:#fff;border-radius:8px;box-shadow:0 2px 5px #0007;font:800 21px/1 Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.card span{font-size:25px}
+#table .card{position:absolute;width:50px;height:70px;left:calc(50% - 25px);top:calc(50% - 32px)}
+#table .c0{transform:translateY(42px)}#table .c1{transform:translateX(44px)}#table .c2{transform:translateY(-38px)}#table .c3{transform:translateX(-44px)}
+#table .win{outline:4px solid var(--gold);z-index:2}
+#pile{position:absolute;left:16px;bottom:14px;background:var(--gold);color:#2b1a00;border-radius:12px;padding:4px 10px;font-size:15px}
+#msg{text-align:center;padding:8px 14px 4px;min-height:40px}
+#act{padding:0 14px 6px;display:grid;gap:6px}
+#hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;padding:4px 10px 18px;min-height:172px;align-content:flex-start}
+#hand .card{width:calc((100% - 24px)/7);max-width:66px;height:72px;min-height:0;padding:0}
+#hand .r{color:#d0112b}#hand .k{color:#111}
+#hand .no{background:#9fb4b7;box-shadow:none}#hand .ok{outline:3px solid var(--gold)}
+#ask{position:absolute;inset:0;z-index:5;background:#07424af2;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px;text-align:center}
+#ask p{margin:0;font-size:20px}
+#suits{width:min(100%,290px)}#suits button{min-height:72px;font-size:19px}#suits span{font-size:32px;line-height:1}
+dialog{border:5px solid var(--gold);border-radius:24px;background:#fff;color:#151515;max-width:min(92vw,420px);padding:18px}
+dialog::backdrop{background:#000a}dialog p{margin:0 0 10px;font-weight:500}dialog button{width:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="app">
+<header><h1>🃏 Rang</h1><button id="bInv" style="background:#1faa53" hidden>📲 Invite</button><button id="bHelp" style="background:#6a35b8">❓ Rules</button></header>
+<div id="net" hidden>🔌 Connecting…</div>
+<main id="scr"></main>
+<div id="game" style="display:contents" hidden><section id="score"></section><section id="table"></section><div id="msg" aria-live="polite"></div><div id="act"></div><section id="hand"></section></div>
+</div>
+<dialog id="help"><p>👥 4 players, 2 teams. Your partner sits in front of you.</p>
+<p>🎨 One player sees 5 cards and picks Rang. Then everyone gets 13.</p>
+<p>🃏 Play the same suit. If you don't have it, cut with Rang ✂️ or throw any card.</p>
+<p>✋ Sir stay on the table. Win 2 in a row to pick them all up. The first pick up needs at least 3 sir. The last sir takes what is left.</p>
+<p>🏆 7 sir wins and picks the next Rang. The losers deal. All 13 = KOT 🔥</p>
+<button id="bOk">👍 OK</button></dialog>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+// ---- Players: change names, faces and colours here ----
+const PL=[['Nadeem','😎','#c4203b'],['Sonu','🤠','#2568d8'],['Shakeel','🧔','#14833f'],['Tanveer','👳','#8a37c9'],['Waseem','🕶️','#b85a00'],['Jameel','🧢','#0a7d8c']];
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const SU=['♠','♥','♣','♦'],SN=['Spades','Hearts','Clubs','Diamonds'],BG=['#222','#d0112b','#14833f','#c56a00'];
+const LS={get(k){try{return localStorage.getItem('rang_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('rang_'+k,v)}catch{}}};
+const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>(x%36).toString(36)).join('');
+const su=c=>c/13|0,rk=c=>c%13+2,rt=r=>({11:'J',12:'Q',13:'K',14:'A'})[r]||r,col=s=>s%2?'r':'k',face=c=>`${rt(rk(c))}<span>${SU[su(c)]}</span>`;
+const dev=rid(8);let S=null,me=LS.get('name')||'',room=null,cl=null,conn=false,key=null,seen={},T,waitT=false;
+const av=s=>!s?'➕':s.bot?'🤖':(PL.find(p=>p[0]===s.name)||[0,'🙂'])[1];
+const mine=()=>S?S.seats.findIndex(s=>s&&s.name===me):-1;
+const online=s=>s.bot||s.name===me||Date.now()-(seen[s.name]||0)<25000;
+
+// ---- Rules ----
+const best=(tr,R)=>tr.reduce((a,b)=>su(b.c)===su(a.c)?(rk(b.c)>rk(a.c)?b:a):su(b.c)===R?b:a);
+const legal=p=>{const h=S.h[p];if(!S.tr.length)return h;const f=h.filter(c=>su(c)===su(S.tr[0].c));return f.length?f:h};
+const val=c=>rk(c)+(su(c)===S.rang?20:0),low=a=>a.reduce((x,y)=>val(y)<val(x)?y:x);
+const bot=p=>{const L=legal(p);
+ if(!S.tr.length){const o=L.filter(c=>su(c)!==S.rang);return(o.length?o:L).reduce((x,y)=>rk(y)>rk(x)?y:x)}
+ const b=best(S.tr,S.rang),w=L.filter(c=>best([...S.tr,{p,c}],S.rang).c===c);
+ if(!w.length||(b.p%2===p%2&&(S.tr.length===3||val(b.c)>12)))return low(L);
+ return S.tr.length===3||su(w[0])===S.rang?low(w):w.reduce((x,y)=>val(y)>val(x)?y:x)};
+const botCall=p=>{const v=[0,0,0,0];S.h[p].slice(0,5).forEach(c=>v[su(c)]+=10+rk(c));return v.indexOf(Math.max(...v))};
+// what happens when the four cards on the table are taken
+const outcome=s=>{const w=best(s.tr,s.rang).p,same=s.last>=0&&(s.rule==='one'?s.last===w:s.last%2===w%2),st=same?s.st+1:1,pile=s.pile+1,n=s.n+1;
+ return{w,st,pile,n,up:n===13||(st>=2&&(s.taken||pile>=3))}};
+const deal=(s,caller)=>{const d=[...Array(52).keys()];for(let i=51;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[d[i],d[j]]=[d[j],d[i]]}
+ Object.assign(s,{ph:'call',caller,rang:-1,h:[0,1,2,3].map(p=>d.slice(p*13,p*13+13)),tr:[],turn:caller,pile:0,st:0,last:-1,taken:false,sc:[0,0],n:0,ev:''})};
+const A={
+ call(s,c){s.rang=c;s.ph='play';s.ev=`${s.seats[s.caller].name}: Rang is ${SU[c]}`},
+ play(s,p,c){s.h[p]=s.h[p].filter(x=>x!==c);s.tr.push({p,c});s.turn=(p+1)%4;s.ev=''},
+ done(s){const o=outcome(s),t=o.w%2;s.tr=[];s.n=o.n;s.pile=o.pile;s.st=o.st;s.last=o.w;s.turn=o.w;s.ev='';
+  if(o.up){s.sc[t]+=o.pile;s.ev=`✋ ${s.seats[o.w].name} picked up ${o.pile} sir`;s.pile=0;s.st=0;s.taken=true}
+  if(s.n===13){s.ph='end';const w=s.sc[0]>6?0:1;s.wins[w]++}},
+ next(s){const t=s.sc[0]>6?0:1;deal(s,s.caller%2===t?s.caller:(s.caller+1)%4)}};
+
+// ---- Network: every message is encrypted with the key inside the link ----
+const enc=async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),b=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));return btoa(String.fromCharCode(...iv,...b))};
+const dec=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))))};
+const top=x=>`rang-sm359/${room.id}/${x}`;
+const pub=async()=>{if(cl&&S){const m=await enc(S);cl.publish(top('s'),m,{qos:1,retain:true})}};
+const hi=async()=>{if(cl&&conn&&me)cl.publish(top('h'),await enc({n:me}))};
+const act=(f,...a)=>{if(!conn||!S)return;const s=structuredClone(S);f(s,...a);s.v++;s.by=dev;S=s;save();pub();draw()};
+const save=()=>LS.set('t_'+room.id,JSON.stringify(S));
+const newer=m=>!S||m.v>S.v||(m.v===S.v&&m.by<S.by);
+const onMsg=async(t,m)=>{let d;try{d=await dec(m.toString())}catch{return}
+ if(t.endsWith('/h')){const was=seen[d.n]&&Date.now()-seen[d.n]<25000;seen[d.n]=Date.now();if(!was){hi();draw()}return}
+ if(!d||!Array.isArray(d.seats))return;
+ if(newer(d)){S=d;save();back();draw()}else if(d.v<S.v&&d.by!==dev)pub()};
+const back=()=>{const i=mine();if(i>=0&&S.seats[i].bot)act(s=>{s.seats[i].bot=false})};
+const connect=(bi,fail)=>{if(cl)cl.end(true);conn=false;
+ cl=mqtt.connect(BROKERS[bi],{clientId:'rang_'+dev+rid(4),reconnectPeriod:2000,connectTimeout:8000,keepalive:30});
+ const c=cl,ft=fail&&setTimeout(()=>{if(!conn&&c===cl)fail()},9000);
+ c.on('connect',()=>{if(c!==cl)return;clearTimeout(ft);conn=true;c.subscribe([top('s'),top('h')],{qos:1},()=>{hi();setTimeout(()=>{if(S)pub();else{waitT=true;draw()}},S?.v===1?0:2500)});draw()});
+ c.on('close',()=>{if(c===cl){conn=false;draw()}});c.on('message',onMsg)};
+const link=()=>location.href.split('#')[0]+`#${room.b}-${room.id}-${room.k}`;
+const enter=async(b,id,k,fresh)=>{room={b:+b,id,k};waitT=false;seen={};
+ key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)),'AES-GCM',false,['encrypt','decrypt']);
+ S=null;try{S=JSON.parse(LS.get('t_'+id))}catch{}
+ if(fresh)S={v:1,by:dev,ph:'lobby',rule:'team',seats:[{name:me,bot:false},null,null,null],wins:[0,0]};
+ history.replaceState(null,'',link());LS.set('last',location.hash);if(S)save();
+ connect(room.b,fresh?()=>{room.b=1-room.b;history.replaceState(null,'',link());LS.set('last',location.hash);connect(room.b,()=>draw())}:null);draw()};
+const parse=h=>(h||'').match(/^#([01])-([a-z0-9]{10})-([a-z0-9]{16})$/);
+
+// ---- Drawing ----
+const names=t=>`<h2>${t}</h2><div class="g2">${PL.map((p,i)=>`<button class="nm" data-a="name" data-v="${i}" style="background:${p[2]}"><span><i>${p[1]}</i>${p[0]}</span></button>`).join('')}</div>
+ <input id="other" maxlength="12" placeholder="Other name" autocomplete="off"><button data-a="other">✅ Use this name</button>`;
+const drawScr=()=>{let h;
+ if(!me)h=names('Who are you?');
+ else if(!room)h=`<h2>${esc(av({name:me}))} ${esc(me)}</h2><button class="big" data-a="new">🎮 New table</button>${parse(LS.get('last'))?'<button class="big" data-a="last" style="background:var(--us)">↩️ Back to last table</button>':''}<button data-a="who" style="background:#8a37c9">🙂 Change name</button>`;
+ else if(!S)h=waitT?`<h2>⏳ Table not found yet</h2><p class="note">Ask the person who sent the link to open the game.</p><button data-a="home" style="background:var(--us)">🏠 Home</button>`:'<h2>⏳ Opening table…</h2>';
+ else{const m=mine(),full=S.seats.every(Boolean);
+  h=`<a class="btn big" style="background:#1faa53" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('🃏 Rang! Tap to join: '+link())}">📲 Send link on WhatsApp</a><button data-a="copy" style="background:#8a37c9">📋 Copy link</button>
+  <div class="g2">${[0,1,2,3].map(i=>{const s=S.seats[i];return`<div class="st ${i%2?'them':'us'}">${s?`<span><i>${av(s)}</i>${esc(s.name)}${s.bot?'':online(s)?' 🟢':' 🔴'}</span>${s.name===me?'':`<button data-a="kick" data-v="${i}" style="background:#0005">❌ Remove</button>`}`:`<button data-a="sit" data-v="${i}">🪑 Sit here</button>${m<0?'':`<button data-a="bot" data-v="${i}" style="background:#0005">🤖 Computer</button>`}`}</div>`}).join('')}</div>
+  <p class="note">🔵 Blue is one team, 🟠 orange is the other.</p>
+  <button data-a="rule" style="background:#0a7d8c">✋ Pick up when the ${S.rule==='one'?'same player':'same team'} wins 2 in a row<small>Tap to change</small></button>
+  <button class="big" data-a="start" ${full&&m>=0?'':'disabled style="background:#58777b"'}>${m<0?'🪑 Choose a seat':full?'▶️ Start game':`⏳ Waiting for ${S.seats.filter(s=>!s).length} more`}</button>`}
+ if($('scr').dataset.h!==h){$('scr').innerHTML=h;$('scr').dataset.h=h}};
+const drawGame=()=>{const m=mine(),v=m<0?0:m,ps=p=>(p-v+4)%4,u=v%2,[a,b]=[S.sc[u],S.sc[1-u]],cls=p=>p%2?'them':'us',ic=t=>t?'🟠':'🔵',nm=p=>esc(S.seats[p].name);
+ $('score').innerHTML=`<div class="${cls(u)}">${ic(u)} Your team<b>${a}</b>🏆 ${S.wins[u]}</div><div id="rb">Rang<b class="${col(S.rang)}">${S.rang<0?'?':SU[S.rang]}</b></div><div class="${cls(1-u)}">${ic(1-u)} Other team<b>${b}</b>🏆 ${S.wins[1-u]}</div>`;
+ const o=S.tr.length===4?outcome(S):null,play=S.ph==='play';
+ let t=S.seats.map((s,p)=>`<div class="seat p${ps(p)} ${S.ph!=='end'&&(o?o.w:S.turn)===p?'on':''}"><i class="${cls(p)}">${av(s)}</i>${nm(p)}${s.bot||online(s)?'':' 🔴'}${S.last===p&&S.st?' 👑':''}</div>`).join('')
+ +S.tr.map(x=>`<div class="card c${ps(x.p)} ${col(su(x.c))} ${o&&x.p===o.w?'win':''}">${face(x.c)}</div>`).join('')+`<div id="pile">🂠 Sir: ${S.pile}</div>`;
+ if(S.ph==='call'&&S.caller===m)t+=`<div id="ask"><p>🎨 Pick your Rang</p><div id="suits" class="g2">${SU.map((s,i)=>`<button data-a="call" data-v="${i}" style="background:${BG[i]}"><span>${s}</span>${SN[i]}</button>`).join('')}</div></div>`;
+ if(S.ph==='end'){const won=a>6,kot=Math.max(a,b)===13;t+=`<div id="ask"><p style="font-size:44px">${m<0?'🏁':won?'🎉':'😔'}</p><p>${ic(S.sc[0]>6?0:1)} ${S.seats.map((s,i)=>i%2===(S.sc[0]>6?0:1)?esc(s.name):0).filter(Boolean).join(' + ')} win${kot?' 🔥 KOT!':''}</p><p>${a} - ${b}</p>${m<0?'':'<button class="big" data-a="next">▶️ Next game</button><button data-a="lobby" style="background:#8a37c9">👥 Change players</button>'}</div>`}
+ $('table').innerHTML=t;
+ const my=play&&!o&&S.turn===m,L=my?legal(m):[],h=m<0?[]:(S.ph==='call'?S.h[m].slice(0,5):[...S.h[m]]).sort((x,y)=>su(x)-su(y)||rk(y)-rk(x));
+ $('hand').innerHTML=h.map(c=>`<button class="card ${col(su(c))} ${my?(L.includes(c)?'ok':'no'):''}" data-a="card" data-v="${c}" aria-label="${rt(rk(c))} ${SN[su(c)]}">${face(c)}</button>`).join('');
+ const act=o?o.w:S.turn,tn=nm(act);
+ $('msg').innerHTML=S.ph==='end'?'':[m<0?'👀 Table is full, you are watching':'',esc(S.ev||''),o?`👑 ${tn} wins this sir`:S.ph==='call'?(m===S.caller?'':`⏳ ${tn} is picking Rang`):my?'👇 Your turn':`⏳ ${tn}'s turn`].filter(Boolean).join(' • ');
+ const away=S.ph!=='end'&&!online(S.seats[act])&&m>=0;
+ $('act').innerHTML=(o&&o.w===m?`<button class="big" data-a="done">${o.up?`✋ Pick up ${o.pile} sir - Done`:'✅ Done'}</button>`:'')+(away?`<button data-a="sub" data-v="${act}" style="background:#8a37c9">🔴 ${tn} is away. 🤖 Let computer play</button>`:'')};
+const draw=()=>{const g=room&&me&&S&&S.ph!=='lobby';$('scr').hidden=!!g;$('game').hidden=!g;$('bInv').hidden=!g;$('net').hidden=!room||conn;g?drawGame():drawScr();drive()};
+// computer players and slow "Done" taps: the first phone moves things on, the others are backups
+const drive=()=>{clearTimeout(T);const m=mine();if(!S||m<0||!conn||!['call','play'].includes(S.ph))return;
+ const r=S.seats.map((s,i)=>!s.bot&&online(s)?i:-1).filter(i=>i>=0).indexOf(m),v=S.v,go=(ms,f)=>T=setTimeout(()=>{if(S.v===v)f()},ms+r*2500);
+ if(S.tr.length===4){const w=best(S.tr,S.rang).p;w===m?T=setTimeout(()=>{if(S.v===v)act(A.done)},7000):go(S.seats[w].bot?2200:9500,()=>act(A.done))}
+ else if(S.seats[S.turn].bot)go(S.ev?1800:1000,()=>S.ph==='call'?act(A.call,botCall(S.turn)):act(A.play,S.turn,bot(S.turn)))};
+// a join that was lost because two people tapped together is tried again
+let want=-1;const sit=i=>{want=i;act(s=>{const o=s.seats.findIndex(x=>x&&x.name===me);if(s.seats[i])return;if(o>=0)s.seats[o]=null;s.seats[i]={name:me,bot:false}});
+ setTimeout(()=>{if(want===i&&S&&S.ph==='lobby'&&mine()<0){const f=S.seats.indexOf(null);if(f>=0)sit(f)}else want=-1},1500)};
+const setName=n=>{n=n.trim().slice(0,12);if(!n)return;me=n;LS.set('name',n);if(S&&room){back();hi()}draw()};
+const H={
+ name:v=>setName(PL[v][0]),other:()=>setName($('other').value),who(){me='';draw()},
+ new:()=>enter(0,rid(10),rid(16),true),last(){const p=parse(LS.get('last'));if(p)enter(p[1],p[2],p[3])},
+ home(){if(cl)cl.end(true);cl=null;room=null;S=null;conn=false;history.replaceState(null,'',location.pathname+location.search);draw()},
+ async copy(_,b){try{await navigator.clipboard.writeText(link());b.textContent='✅ Copied'}catch{b.textContent=link()}},
+ sit,bot:i=>act(s=>{if(!s.seats[i])s.seats[i]={name:'Computer '+(i+1),bot:true}}),kick:i=>act(s=>{s.seats[i]=null}),
+ rule:()=>act(s=>{s.rule=s.rule==='one'?'team':'one'}),start(){if(S.seats.every(Boolean)&&mine()>=0)act(s=>deal(s,crypto.getRandomValues(new Uint8Array(1))[0]%4))},
+ call(c){if(S.ph==='call'&&S.caller===mine())act(A.call,c)},
+ card(c){const m=mine();if(S.ph==='play'&&S.tr.length<4&&S.turn===m&&legal(m).includes(c))act(A.play,m,c)},
+ done(){if(S.tr.length===4)act(A.done)},next(){if(S.ph==='end')act(A.next)},lobby(){if(S.ph==='end')act(s=>{s.ph='lobby'})},
+ sub:i=>act(s=>{s.seats[i].bot=true})};
+$('app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)H[b.dataset.a](+b.dataset.v,b)});
+$('bInv').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('🃏 Rang! Tap to join: '+link()),'_blank');
+$('bHelp').onclick=()=>$('help').showModal();$('bOk').onclick=()=>$('help').close();
+setInterval(()=>{hi();if(room&&S)draw()},9000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cl){if(!conn)cl.reconnect();else hi()}});
+addEventListener('hashchange',()=>{const p=parse(location.hash);if(p&&(!room||room.id!==p[2]))enter(p[1],p[2],p[3])});
+const p=parse(location.hash);p?enter(p[1],p[2],p[3]):draw();
+}</script></body></html>
