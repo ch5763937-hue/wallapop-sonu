@@ -158,6 +158,7 @@ async function enter(){
   window.smRole='admin';
   const ses=await sb.auth.getSession();window.smWho={role:window.smRole,email:ses.data.session?.user?.email||''};
   try{if(window.smRole==='admin'&&sessionStorage.getItem('sm359preview')){window.smRole='worker';window.smPreview=true}}catch(e){}
+  try{const u=sessionStorage.getItem('sm359user');if(u){window.smRole='worker';window.smUser={id:u};window.smWho={role:'worker',email:window.smWho.email}}}catch(e){}
   g('gate').hidden=true;ready(db)}
 window.smOut=async()=>{if(sb)await sb.auth.signOut({scope:'local'});location.reload()};
 g('gfile').onchange=async e=>{say('Importando…');try{
@@ -182,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V06</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V07</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button><button type="button" id="wapdf">📲 Enviar PDF por WhatsApp</button></div>
 </header>
@@ -208,9 +209,9 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div class="box" id="wplist"><h2>🛍️ Comprado (en stock)</h2><div id="wpbuy"></div><h2 style="margin-top:16px">✅ Vendido</h2><div id="wpsold"></div></div>
 <div class="box" id="wpswap"><h2>🔄 Intercambio</h2><h3>Recibido (en stock)</h3><div id="wxin"></div><h3>Vendido</h3><div id="wxout"></div></div>
 <div class="box"><h2>Resumen total</h2><div class="kpi o"><small>1. Compra</small><b id="rb">–</b><em>Coste Total</em></div><div class="kpi bl"><small>2. Venta</small><b id="rs">–</b><em id="rn"></em></div>
-<div class="sign"><p>Firma / Sello — SANTS MOBIL 359</p><p>Verificado: La Caixa (*4434)</p></div></div>
+<div class="sign"><p>Firma / Sello — <span class="shopn">SANTS MOBIL 359</span></p><p>Verificado: La Caixa (*4434)</p></div></div>
 <div class="box"><div class="chips" style="margin:0"><button type="button" id="share">🔗 Copiar enlace para otro teléfono</button></div><p class="meta" id="shmsg" role="status" style="word-break:break-all;margin:8px 0 0">El enlace no lleva la contraseña.</p></div>
-<p class="meta" style="text-align:center">Nº PDF: DOC-WLP-359-001 · Sants Mobil 359</p>
+<p class="meta" style="text-align:center">Nº PDF: DOC-WLP-359-001 · <span class="shopn">Sants Mobil 359</span></p>
 <h2 style="margin:20px 0 8px">📅 Resumen por mes</h2><div id="months"></div>
 <button type="button" class="btn pri" id="backup" style="margin-top:14px">💾 Copia de seguridad</button><p class="meta" id="bkmsg" role="status"></p>
 <button type="button" class="btn" id="restore">📂 Restaurar copia</button><input id="rfile" type="file" accept=".json,application/json" hidden>
@@ -325,6 +326,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script>
 const $=i=>document.getElementById(i);
+const smShop=()=>{try{return localStorage.getItem('sm359shop')||'Sants Mobil 359'}catch(e){return 'Sants Mobil 359'}};
 let col=null,rows=[],filter='all',editing=null,armed=false,scol=null,items=[],sedit=null,sarmed=false,fromStock=null,view='home';
 const eur=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'});
 const cents=n=>Math.round(n*100);
@@ -434,13 +436,13 @@ $('newp').onclick=()=>sopen(null);
 function waLink(c){
   let n=String(c.phone||'').replace(/[^0-9+]/g,'');
   if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('+'))n=n.slice(1);else if(n.length===9)n='34'+n;
-  return 'https://wa.me/'+n+'?text='+encodeURIComponent('Hola '+c.name+', te recordamos que tienes '+eur(c.due)+' pendiente'+(c.item?' ('+c.item+')':'')+' en Sants Mobil 359. ¡Gracias!');
+  return 'https://wa.me/'+n+'?text='+encodeURIComponent('Hola '+c.name+', te recordamos que tienes '+eur(c.due)+' pendiente'+(c.item?' ('+c.item+')':'')+' en '+smShop()+'. ¡Gracias!');
 }
 function waButton(c){const a=el('a','act','📲 Recordar por WhatsApp');a.href=waLink(c);a.target='_blank';a.rel='noopener';a.style.cssText='display:block;text-align:center;text-decoration:none;box-sizing:border-box';return a}
 async function receipt(o){
   if(!window.jspdf){alert('No se pudo cargar el creador de PDF. Cierra y vuelve a abrir el panel.');return}
   const doc=new window.jspdf.jsPDF({format:'a5'}),money=n=>n.toFixed(2).replace('.',',')+' EUR';
-  doc.setFontSize(18);doc.text('SANTS MOBIL 359',14,18);doc.setFontSize(11);doc.text('Recibo (no es factura)',14,26);doc.text('Fecha: '+day(o.date),14,33);
+  doc.setFontSize(18);doc.text(latin(smShop()).toUpperCase(),14,18);doc.setFontSize(11);doc.text('Recibo (no es factura)',14,26);doc.text('Fecha: '+day(o.date),14,33);
   let y=46;const line=t=>{for(const x of doc.splitTextToSize(t,120)){doc.text(x,14,y);y+=7}};
   if(o.name)line('Cliente: '+o.name);if(o.phone)line('Teléfono: '+o.phone);if(o.address)line('Dirección: '+o.address);
   y+=4;if(o.item)line('Artículo: '+o.item);line('Total: '+money(o.total));line('Pagado: '+money(o.paid));line('Pendiente: '+money(c2(o.total-o.paid)));
@@ -599,7 +601,12 @@ async function lock(db){
   $('lt').textContent=saved?'Introduce tu PIN':'Crea un PIN de 4 números';
   async function done(){
     busy=true;
-    if(saved){if(await hash(saved.s+pin)===saved.h)$('lock').hidden=true;else $('le').textContent='PIN incorrecto.'}
+    if(saved){let who=null;
+      if(await hash(saved.s+pin)===saved.h)who='';
+      else try{const x=await db.collection('usuarios').doc('main').get();for(const u of x.exists?x.data().list||[]:[])if(await hash(u.s+pin)===u.h){who=u.id;break}}catch(e){}
+      if(who===null)$('le').textContent='PIN incorrecto.';
+      else if(who===(sessionStorage.getItem('sm359user')||''))$('lock').hidden=true;
+      else{who?sessionStorage.setItem('sm359user',who):sessionStorage.removeItem('sm359user');sessionStorage.setItem('sm359fresh','1');location.reload();return}}
     else if(!first){first=pin;$('lt').textContent='Repite el PIN'}
     else if(first!==pin){first='';$('lt').textContent='Crea un PIN de 4 números';$('le').textContent='Los dos PIN no coinciden.'}
     else{const salt=String(crypto.getRandomValues(new Uint32Array(1))[0]);
@@ -611,6 +618,7 @@ async function lock(db){
     dots();if(pin.length===4)done()}
   $('pad').replaceChildren(...['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>{const x=el('button','',k);x.type='button';if(k)x.onclick=()=>press(k);else x.style.visibility='hidden';if(k==='⌫')x.setAttribute('aria-label','Borrar');return x}));
   addEventListener('keydown',e=>{if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫')});
+  if(saved&&sessionStorage.getItem('sm359fresh')){sessionStorage.removeItem('sm359fresh');$('lock').hidden=true} // PIN ya comprobado antes de recargar
 }
 // standard PDF fonts only cover Latin-1 and the euro sign
 const latin=t=>Array.from(String(t),c=>c<='\u00ff'||c==='€'?c:c.normalize('NFD').replace(/[^\x20-\x7e]/g,'')).join('');
@@ -652,7 +660,7 @@ function report(){
   newPage();
   box(M,y,W-2*M,200,'#0d1326');
   const half=(W-2*M)/2-30,lx=rtl?W/2+10:M+28,rx=rtl?M+28:W/2+2;
-  g.fillStyle='#fff';font(44,1);put('SANTS MOBIL',lx,y+62,half);
+  g.fillStyle='#fff';font(44,1);put(smShop().toUpperCase(),lx,y+62,half);
   g.fillStyle='#5cc8ff';font(25,1);put('WALLAPOP SONU',lx,y+100,half);
   g.fillStyle='#c9cfdd';font(21);put('Carrer de Sants 359 Local 2, 08028 Barcelona',lx,y+140,half);put('WhatsApp: +34 657 43 21 02',lx,y+172,half);
   g.fillStyle='#fff';font(24,1);put(sw.length?T.h3:T.h2,rx,y+70,half,true);put('('+(count(b)+count(s)+count(sw))+' '+T.u+')',rx,y+106,half,true);
@@ -688,7 +696,7 @@ function report(){
     box(M,y,W-2*M,58,'#0d1326');g.fillStyle='#fff';font(26,1);put(F[0],M+20,y+39,W-2*M-40);y+=72;
     for(const [k,v,strong] of list){g.fillStyle=strong?'#dfe3ec':'#f4f5f8';g.fillRect(M,y,W-2*M,48);g.fillStyle='#111';font(24,strong);put(k,M+16,y+33,W-2*M-32);font(24,1);put(v,M+16,y+33,W-2*M-32,true);y+=54}}
   pages.forEach((p,i)=>{g=p.getContext('2d');g.fillStyle='#d5d9e0';g.fillRect(M,H-90,W-2*M,2);g.fillStyle='#667';font(20);
-    put('SANTS MOBIL - Wallapop Sonu - Carrer de Sants 359 Local 2, 08028 Barcelona',M,H-55,W-2*M-200);put(T.page+' '+(i+1)+' '+T.of+' '+pages.length,M,H-55,W-2*M,true)});
+    put(smShop().toUpperCase()+' - Wallapop Sonu - Carrer de Sants 359 Local 2, 08028 Barcelona',M,H-55,W-2*M-200);put(T.page+' '+(i+1)+' '+T.of+' '+pages.length,M,H-55,W-2*M,true)});
   return pdfFromCanvases(pages);
 }
 // minimal PDF writer: one JPEG page per canvas
@@ -759,6 +767,11 @@ async function roleSetup(db){
   mark('crx',[q1('[data-v=credit]'),q1('#how [value=credito]')]);
   const ref=db.collection('config').doc('worker');let cfg={...WDEF};
   try{const x=await ref.get();if(x.exists)cfg={...WDEF,...x.data()}}catch(e){}
+  if(window.smUser){let u=null;
+    try{const x=await db.collection('usuarios').doc('main').get();u=(x.exists?x.data().list||[]:[]).find(y=>y.id===window.smUser.id)}catch(e){}
+    if(!u){sessionStorage.removeItem('sm359user');location.reload();return}
+    window.smUser=u;window.smWho.email=u.name;cfg={...WDEF,...u.p};
+    window.smPaintProfile&&window.smPaintProfile()}
   if(isWorker()){
     const c=document.body.classList;c.add('w');
     if(window.smPreview){
@@ -904,7 +917,7 @@ const q=document.createElement('div');q.id='wpq';
 q.innerHTML='<div class="r"><div class="k"><small>Compras del mes</small><b id="wqc">–</b><small id="wqcn"></small></div><div class="k"><small>Ventas del mes</small><b id="wqv">–</b><small id="wqvn"></small></div></div><div class="r"><button type="button" id="wqbuy" style="background:#d2433d">+ Nueva compra</button><button type="button" id="wqsell" style="background:#278259">+ Nueva venta</button></div><div class="r"><button type="button" id="wqx" style="background:#7446d8">🔄 Intercambio</button></div>';
 $('home').prepend(q);
 const q2=document.createElement('input');q2.type='search';q2.placeholder='🔍 Buscar modelo...';q2.style.cssText='width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #cbd5da;font-size:16px;margin-bottom:12px';
-const tables=document.createElement('div'),fin=document.createElement('div');fin.className='box';
+const tables=document.createElement('div'),fin=document.createElement('div');fin.className='box wfin';
 q.after(q2,tables);$('backup').before(fin);
 const el2=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};
 const cnt=a=>a.reduce((n,x)=>n+x.n,0),tot=a=>a.reduce((n,x)=>n+x.v,0);
@@ -1029,7 +1042,7 @@ $('wapdf').onclick=()=>{if(!admin())return;
 function receiptPdf(r){
   const W=874,H=1240,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F=(z,b)=>g.font=(b?'bold ':'')+z+'px -apple-system,Arial,sans-serif';
   g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#0d1326';g.fillRect(0,0,W,210);
-  g.fillStyle='#fff';F(46,1);g.fillText('SANTS MOBIL 359',50,82);F(23);g.fillStyle='#c9cfdd';
+  g.fillStyle='#fff';F(46,1);g.fillText(smShop().toUpperCase(),50,82);F(23);g.fillStyle='#c9cfdd';
   g.fillText('Carrer de Sants 359 Local 2, 08028 Barcelona',50,126);g.fillText('WhatsApp: +34 657 43 21 02',50,162);
   g.fillStyle='#111';F(34,1);g.fillText('Recibo',50,276);F(22);g.fillStyle='#667';g.fillText('No es factura',50,310);
   let y=375;const row=(k,v)=>{if(!v)return;F(22);g.fillStyle='#667';g.fillText(k,50,y);y+=36;F(29,1);g.fillStyle='#111';
@@ -1047,7 +1060,7 @@ $('wamsg').onclick=()=>{const r=editing;if(!r)return;let n=$('wanum').value.repl
   if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('+'))n=n.slice(1);else if(n.length===9)n='34'+n;
   if(!/^\d{10,15}$/.test(n)){waSay('Escribe un número válido (9 cifras, o con prefijo).');return}
   const k=linked(r.id),rest=k?owed(k):0;waSay('');
-  window.open('https://wa.me/'+n+'?text='+encodeURIComponent('Hola, te escribimos de Sants Mobil 359.\nArtículo: '+r.name+'\nPrecio: '+eur(+r.sell||0)+(rest>0?'\nPendiente: '+eur(rest):'')+'\n¡Gracias!'),'_blank','noopener')};
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent('Hola, te escribimos de '+smShop()+'.\nArtículo: '+r.name+'\nPrecio: '+eur(+r.sell||0)+(rest>0?'\nPendiente: '+eur(rest):'')+'\n¡Gracias!'),'_blank','noopener')};
 const before=open_;open_=r=>{$('wabox').hidden=!r;$('wanum').value='';const k=r&&linked(r.id);if(k&&k.phone)$('wanum').value=k.phone;waSay('');before(r)};
 // Restore: checks the file, shows what would change, asks for the PIN, never deletes.
 const SETS=[['ventas','Ventas',()=>raw.ventas,()=>rows],['stock','Stock',()=>raw.stock2,()=>items],['credit','Créditos',()=>ccol,()=>credits],['client','Clientes',()=>klcol,()=>clients],['wallet','Wallet',()=>wcol,()=>moves],['ingreso','Otros ingresos',()=>window.smInc.col(),()=>window.smInc.list()]];
@@ -1162,14 +1175,15 @@ const paint=()=>{$('aun').value=auto?'+'+auto.n:'';$('auk').value=auto?auto.k:''
 $('aus').onclick=async()=>{const n=phone($('aun').value),k=$('auk').value.trim();$('auer').textContent='';
   if(!/^\d{10,15}$/.test(n)||!/^\w{4,20}$/.test(k)){$('auer').textContent='Revisa el número y la clave.';return}
   try{await acol.doc('main').set({n,k,p:$('aup').checked})}catch(e){$('auer').textContent='No se pudo guardar.';return}
-  try{await push('✅ Aviso de prueba. Sants Mobil 359');$('auer').textContent='Guardado. Mira tu WhatsApp: el mensaje de prueba puede tardar un poco.'}catch(e){$('auer').textContent='Guardado, pero no se pudo enviar la prueba. Revisa internet.'}};
+  try{await push('✅ Aviso de prueba. '+smShop());$('auer').textContent='Guardado. Mira tu WhatsApp: el mensaje de prueba puede tardar un poco.'}catch(e){$('auer').textContent='Guardado, pero no se pudo enviar la prueba. Revisa internet.'}};
 $('auoff').onclick=async()=>{try{await acol.doc('main').set({n:'',k:'',p:false});$('auer').textContent='Aviso automático desactivado.'}catch(e){$('auer').textContent='No se pudo desactivar.'}};
 const plain=m=>m.split('\n').filter(x=>!/^(Compra|Precio): /.test(x)).map(x=>x.replace(/ \([^()]*€\)$/,'')).join('\n');
 // Each phone keeps the name of the person who uses it, and every notice says who did it.
 const WK='sm359quien';let me='';try{me=localStorage.getItem(WK)||''}catch(e){}
 const setMe=v=>{me=v.trim().slice(0,30);$('auw').value=me;try{localStorage.setItem(WK,me)}catch(e){}};$('auw').value=me;$('auw').onchange=()=>setMe($('auw').value);
-async function notify(t,m){if(!me)setMe(window.prompt('¿Quién usa este teléfono? El nombre saldrá en los avisos.')||'');
-  if(me)m=m.replace('\nSants Mobil 359','\n👤 Lo hizo: '+me+'\nSants Mobil 359');
+async function notify(t,m){const me_=window.smUser&&window.smUser.name;if(!me_&&!me)setMe(window.prompt('¿Quién usa este teléfono? El nombre saldrá en los avisos.')||'');
+  if(me_||me)m=m.replace('\nSants Mobil 359','\n👤 Lo hizo: '+(me_||me)+'\nSants Mobil 359');
+  m=m.replace(/Sants Mobil 359/g,()=>smShop());
   if(auto){try{await push(auto.p?m:plain(m));toast(t+' · 📲 Aviso enviado');return}catch(e){}}text=m;$('avt').textContent=t;$('avm').textContent=m;$('ave').textContent='';try{$('avn').value=localStorage.getItem(NK)||''}catch(e){}$('av').showModal()}
 const price=n=>eur(+n||0);
 $('avs').onclick=()=>{let n=$('avn').value.replace(/[^0-9+]/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('+'))n=n.slice(1);else if(n.length===9)n='34'+n;
@@ -1254,7 +1268,7 @@ for(const b of $('icp').children)b.onclick=()=>{per=b.dataset.p;icdraw()};
 for(const b of $('bpf').children)b.onclick=()=>{mode=b.dataset.p;bpdraw()};
 $('icx').onclick=()=>$('ic').close();$('bpx').onclick=()=>$('bp').close();
 $('icf').onsubmit=async e=>{e.preventDefault();const amt=+$('ica').value,note=$('icn').value.trim();if(!(amt>0)||!note)return;$('ice').textContent='';
-  try{await icol.doc('i'+Date.now()).set({amt,note,date:today(),by:localStorage.getItem('sm359quien')||''});$('icf').reset()}catch(x){$('ice').textContent='No se pudo guardar.'}};
+  try{await icol.doc('i'+Date.now()).set({amt,note,date:today(),by:(window.smUser&&window.smUser.name)||localStorage.getItem('sm359quien')||''});$('icf').reset()}catch(x){$('ice').textContent='No se pudo guardar.'}};
 bpdraw();
 (async()=>{const db=await window.claude.use('db');if(isWorker()){$('incbtns').hidden=true;return}
   icol=db.collection('ingreso');icol.onSnapshot(s=>{incomes=s.docs.map(d=>({...d.data(),id:d.id}));window.smInc.paint&&window.smInc.paint();if($('ic').open)icdraw()},()=>{$('ice').textContent='No se pudieron cargar los ingresos.'})})();
@@ -1325,8 +1339,77 @@ paint();
 (async()=>{await window.claude.use('db');if(isWorker())$('gmes').hidden=true})();
 });
 </script>
+<style>#us{border:0;width:min(96vw,440px);max-height:92vh}
+.us{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px}.us span{flex:1;font-weight:700}.us small{display:block;font-weight:400;color:var(--mute)}.us button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line)}
+.usp{display:flex;gap:10px;align-items:center;min-height:44px}.usp input{width:22px;height:22px;margin:0}
+body.w #aubox,body.w #bus{display:none!important}
+body.w.nototals #wpq .r:first-child,body.w.nototals .wfin,body.w.nototals .wt tfoot,body.w.nobuy #wpq .k:first-child,body.w.nobuy .wfin,body.w.nobuy .wt:nth-child(1),body.w.nobuy .wt:nth-child(3),body.w.nobuy #xlist,body.w.nostock #wqbuy{display:none!important}
+#uwho{display:block;text-align:center;font-weight:700;margin:0 0 10px;padding:10px;border-radius:12px;background:#8882}</style>
+<button type="button" id="bus" hidden>👥</button>
+<dialog id="us"><h2>👥 Usuarios</h2><p class="meta">Cada trabajador entra con su PIN. Solo el administrador crea y cambia usuarios.</p><div id="usl"></div>
+<h2 id="ust" style="margin-top:14px">➕ Nuevo usuario</h2>
+<form id="usf"><label>Nombre<input id="usn" required maxlength="30" placeholder="Ej.: Sonu" autocomplete="off"></label>
+<label style="display:block;margin-top:8px">PIN de 4 números<input id="usp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label>
+<p style="margin:12px 0 0;font-weight:700">Qué puede ver</p>
+<label class="usp"><input type="checkbox" id="us_totals">Totales del panel</label><label class="usp"><input type="checkbox" id="us_buy">Precio de compra</label><label class="usp"><input type="checkbox" id="us_stock" checked>Stock</label><label class="usp"><input type="checkbox" id="us_credit">Créditos</label>
+<p id="use" role="alert" style="color:var(--bad);margin:0"></p><button class="btn pri" id="uss">Crear usuario</button></form>
+<button type="button" class="btn" id="usc" hidden>Cancelar cambio</button><button type="button" class="btn" id="usx">Cerrar</button></dialog>
+<script>
+// V07: usuarios con PIN propio; el administrador decide qué ve cada uno
+addEventListener('DOMContentLoaded',()=>{
+let list=[],ref=null,edit=null,arm=null;
+const P=['totals','buy','stock','credit'],N={totals:'Totales',buy:'Compra',stock:'Stock',credit:'Créditos'};
+const reset=()=>{edit=null;$('usf').reset();$('ust').textContent='➕ Nuevo usuario';$('uss').textContent='Crear usuario';$('usc').hidden=true;$('use').textContent=''};
+const save=async l=>{await ref.set({list:l});list=l;draw()};
+function draw(){$('usl').replaceChildren(...list.map(u=>{const d=el('div','us'),t=el('span','',u.name);
+  t.append(el('small','','Ve: '+(P.filter(k=>u.p[k]).map(k=>N[k]).join(', ')||'solo ventas')));
+  const c=el('button','','✏️');c.type='button';c.setAttribute('aria-label','Cambiar '+u.name);
+  c.onclick=()=>{reset();edit=u;$('usn').value=u.name;for(const k of P)$('us_'+k).checked=u.p[k];$('ust').textContent='✏️ Cambiar '+u.name+' (PIN vacío = no cambia)';$('uss').textContent='Guardar cambios';$('usc').hidden=false};
+  const x=el('button','',arm===u.id?'¿Borrar?':'🗑️');x.type='button';x.setAttribute('aria-label','Borrar '+u.name);
+  x.onclick=async()=>{if(arm!==u.id){arm=u.id;draw();return}arm=null;try{await save(list.filter(y=>y.id!==u.id));reset()}catch(e){$('use').textContent='No se pudo borrar.'}};
+  d.append(t,c,x);return d}))}
+$('usf').onsubmit=async e=>{e.preventDefault();const name=$('usn').value.trim(),pin=$('usp').value,er=t=>$('use').textContent=t;er('');
+  if(!name)return er('Escribe el nombre.');
+  if(!edit&&!pin)return er('Escribe un PIN de 4 números.');
+  if(pin&&!/^\d{4}$/.test(pin))return er('El PIN son 4 números.');
+  try{let s=edit&&edit.s,h=edit&&edit.h;
+    if(pin){const a=(await pinRef.get()).data();if(await hash(a.s+pin)===a.h)return er('Ese PIN es el del administrador. Elige otro.');
+      for(const u of list)if(u!==edit&&await hash(u.s+pin)===u.h)return er('Ese PIN ya lo usa otro usuario.');
+      s=String(crypto.getRandomValues(new Uint32Array(1))[0]);h=await hash(s+pin)}
+    const u={id:edit?edit.id:'u'+Date.now(),name,s,h,p:Object.fromEntries(P.map(k=>[k,$('us_'+k).checked]))};
+    await save(edit?list.map(y=>y.id===u.id?u:y):[...list,u]);reset()}
+  catch(x){er('No se pudo guardar.')}};
+$('bus').onclick=async()=>{if(isWorker()||!await askPin('Usuarios'))return;
+  try{const x=await ref.get();list=x.exists?x.data().list||[]:[]}catch(e){return alert('No se pudieron cargar los usuarios.')}
+  arm=null;reset();draw();$('us').showModal()};
+$('usc').onclick=reset;$('usx').onclick=()=>$('us').close();
+(async()=>{const db=await window.claude.use('db');ref=db.collection('usuarios').doc('main')})();
+});
+</script>
+<style>#pedit{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 0 0;padding:0 14px;border-radius:999px;background:#fff2;color:inherit;border:1px solid #fff6;font-weight:700}
+#pd2{border:0;width:min(92vw,420px)}body.w #wapdf,body.w #restore{display:none!important}</style>
+<button type="button" id="pedit"></button>
+<dialog id="pd2"><form id="pform"><h2>✏️ Editar perfil</h2><label>Nombre de la tienda<input id="pshop" maxlength="24" autocomplete="off" required></label><label style="display:block;margin-top:10px">Tu nombre<input id="pname" maxlength="30" autocomplete="off" placeholder="Ej.: Nadeem"></label>
+<p class="meta">Sale en los avisos como «Lo hizo». Lo puedes cambiar cuando quieras.</p><p id="perr2" role="alert" style="color:var(--bad);margin:0"></p><button class="btn pri">Guardar</button><button type="button" class="btn" id="px">Cancelar</button></form></dialog>
+<script>
+// V07: perfil junto al nombre de la tienda
+addEventListener('DOMContentLoaded',()=>{
+const h=[...document.querySelectorAll('.hd h1,.hd h2')].find(e=>/sants mobil/i.test(e.textContent));
+const get=()=>{try{return localStorage.getItem('sm359quien')||''}catch(e){return ''}};
+const paint=()=>{const u=window.smUser&&window.smUser.name;$('pedit').textContent=u?'👷 '+u:'👤 '+(get()||'Tu nombre')+' · ✏️ Editar perfil';$('pedit').disabled=!!isWorker()};
+(h.nextElementSibling||h).after($('pedit'));
+$('pedit').onclick=()=>{$('pname').value=get();$('pshop').value=smShop();$('perr2').textContent='';$('pd2').showModal()};
+$('px').onclick=()=>$('pd2').close();
+let pref=null;const shop=()=>{for(const e of document.querySelectorAll('.shopn'))e.textContent=smShop().toUpperCase()};shop();
+(async()=>{const db=await window.claude.use('db');pref=db.collection('perfil');pref.onSnapshot(s=>{const d=s.docs.find(x=>x.id==='main');if(d&&d.data().shop){try{localStorage.setItem('sm359shop',d.data().shop)}catch(e){}shop()}},()=>{})})();
+$('pform').onsubmit=async e=>{e.preventDefault();const n=$('pshop').value.trim();if(!n)return;
+  if(n!==smShop()){try{await pref.doc('main').set({shop:n});localStorage.setItem('sm359shop',n);shop()}catch(x){$('perr2').textContent='No se pudo guardar el nombre de la tienda.';return}}const i=$('auw');i.value=$('pname').value.trim();i.onchange();$('pd2').close();paint()}; // misma casilla que usa el aviso
+$('auw').addEventListener('input',()=>setTimeout(paint));$('auw').addEventListener('change',paint);
+paint();window.smPaintProfile=paint;
+});
+</script>
 <style>
-.mhide{display:none!important}.mt0>:nth-child(1),.mt1>:nth-child(2),.mt2>:nth-child(3){display:none!important}
+.mhide{display:none!important}body:has(#lock:not([hidden])) #mbtn{display:none}.mt0>:nth-child(1),.mt1>:nth-child(2),.mt2>:nth-child(3){display:none!important}
 #mbtn{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:20;width:50px;height:50px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line);box-shadow:0 3px 12px #0003;display:grid;place-items:center;margin:0 0 10px}
 #mback{position:fixed;inset:0;background:#0008;z-index:40}
 #menu{position:fixed;top:0;bottom:0;left:0;width:min(88vw,370px);z-index:41;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px);box-shadow:6px 0 30px #0006;animation:min .18s ease-out}
@@ -1350,7 +1433,7 @@ const q=s=>document.querySelector(s),wpq=$('wpq'),search=wpq.nextElementSibling,
 const I=[['buy','Añadir','+ Nueva compra',$('wqbuy'),'click'],['sell','Añadir','+ Nueva venta',$('wqsell'),'click'],['swap','Añadir','🔄 Intercambio',$('wqx'),'click'],['plus','Añadir','➕ Botón redondo +',$('add'),'click'],
 ['kpi','Ver','💶 Totales del mes',wpq.firstElementChild,'go'],['search','Ver','🔍 Buscar modelo',search,'go'],['tb','Ver','🛒 Compras',tables,'go','mt0',0],['ts','Ver','💰 Ventas',tables,'go','mt1',1],['tx','Ver','🔄 Intercambios',tables,'go','mt2',2],['fin','Ver','📊 Resumen final',fin,'go'],['gmes','Ver','💰 Ganancia del mes',$('gmes'),'go'],['vpdf','PDF','👁 Ver PDF en pantalla',$('vpdf'),'click'],['ing','Ver','💵 Ingresos y cuentas',$('bic'),'click'],['bprice','Ver','🏷️ Precios de compra',$('bbp'),'click'],['stock','Ver','📦 Stock',q('[data-v=stock]'),'click'],['hist','Ver','🕘 Historial',$('hist'),'click'],
 ['pdf','PDF','🖨️ Guardar PDF',$('pdf'),'click'],['wapdf','PDF','📲 Enviar PDF por WhatsApp',$('wapdf'),'click'],['sel','PDF','🌐 Idioma, tipo de PDF y mes',$('wplang').parentElement,'go'],['doc','PDF','📄 Datos del documento',q('.hd .doc'),'go'],
-['aviso','Ajustes','🔔 Aviso por WhatsApp',$('aubox'),'go'],['backup','Ajustes','💾 Copia de seguridad',$('backup'),'click'],['restore','Ajustes','📂 Restaurar copia',$('restore'),'click'],['share','Ajustes','🔗 Enlace para otro teléfono',$('share').closest('.box'),'go'],['theme','Ajustes','🌙 Modo claro / oscuro',$('theme'),'click'],['lock','Ajustes','🔒 Bloquear',q('#home button[onclick="location.reload()"]'),'click'],['bdel','Ajustes','🗑️ Borrar registros',$('bbd'),'click'],['out','Ajustes','🚪 Cerrar sesión',q('#home .out'),'click']]
+['aviso','Ajustes','🔔 Aviso por WhatsApp',$('aubox'),'go'],['backup','Ajustes','💾 Copia de seguridad',$('backup'),'click'],['restore','Ajustes','📂 Restaurar copia',$('restore'),'click'],['share','Ajustes','🔗 Enlace para otro teléfono',$('share').closest('.box'),'go'],['theme','Ajustes','🌙 Modo claro / oscuro',$('theme'),'click'],['lock','Ajustes','🔒 Bloquear',q('#home button[onclick="location.reload()"]'),'click'],['bdel','Ajustes','🗑️ Borrar registros',$('bbd'),'click'],['users','Ajustes','👥 Usuarios',$('bus'),'click'],['out','Ajustes','🚪 Cerrar sesión',q('#home .out'),'click']]
  .map(([id,g,t,e,act,cls,n])=>({id,g,t,e,act,cls:cls||'mhide',n})).filter(x=>x.e);
 q('main').prepend($('mbtn'));
 const LK='sm359menu';let cfg={},edit=false,mcol=null,open=null,pass='';
