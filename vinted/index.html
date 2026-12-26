@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Sants Mobil 359</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V08</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V09</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button></div>
 </header>
@@ -654,7 +654,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V08',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V09',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -676,7 +676,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V08',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V09',14,y);
   return doc.output('blob');
 }
 const say=t=>{$('pmsg').textContent=t;$('pmsg').hidden=!t};
@@ -816,6 +816,152 @@ function startMoney(db){
   ccol.onSnapshot(s=>{credits=take(s);moneyRender()},()=>fill('clist','No se pudieron cargar los créditos.'));
   wcol.onSnapshot(s=>{moves=take(s);moneyRender()},()=>fill('wlist','No se pudo cargar el wallet.'));
 }
+</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const D=`SANTS MOBIL 359|SANTS MOBIL 359|SANTS MOBIL 359
+Cargando…|Loading…|لوڈ ہو رہا ہے…
+🚪 Cerrar sesión|🚪 Log out|🚪 لاگ آؤٹ
+🚪 Cerrar sesión (cambiar de usuario)|🚪 Log out (change user)|🚪 لاگ آؤٹ (یوزر بدلیں)
+🔒 Bloquear (entrar con PIN)|🔒 Lock (enter with PIN)|🔒 لاک کریں
+Introduce tu PIN|Enter your PIN|اپنا PIN لکھیں
+Crea un PIN de 4 números|Create a 4-digit PIN|4 ہندسوں کا PIN بنائیں
+Repite el PIN|Repeat the PIN|PIN دوبارہ لکھیں
+PIN incorrecto.|Wrong PIN.|غلط PIN
+Entrando…|Signing in…|داخل ہو رہے ہیں…
+Responsable:|Responsible:|ذمہ دار:
+Periodo:|Period:|مدت:
+Banco:|Bank:|بینک:
+Nº PDF / Doc:|PDF / Doc no:|دستاویز نمبر:
+🖨️ Imprimir / Guardar PDF|🖨️ Print / Save PDF|🖨️ PDF محفوظ کریں
+Historial|History|ہسٹری
+1. Total compra|1. Total bought|1. کل خرید
+2. Total vendido|2. Total sold|2. کل فروخت
+3. Beneficio|3. Profit|3. منافع
+1. Recibidos|1. Received|1. وصول
+2. Pendientes|2. Pending|2. باقی
+⏳ Pendientes: días esperando|⏳ Pending: days waiting|⏳ باقی: کتنے دن سے
+✔ COBRADO HOY|✔ PAID TODAY|✔ آج پیسے مل گئے
+¿Seguro? Toca otra vez|Sure? Tap again|پکا؟ دوبارہ دبائیں
+💶 Registrar pago|💶 Add payment|💶 ادائیگی لکھیں
+Progreso de cobros en cuenta (*4434)|Payments received (*4434)|وصولی (*4434)
+Margen de beneficio sobre ventas|Profit margin on sales|فروخت پر منافع
+Distribución de ingresos|Income split|آمدنی کی تقسیم
+Cobrado en banco|Received in bank|بینک میں وصول
+Recibido:|Received:|وصول:
+Pendiente:|Pending:|باقی:
+Todas|All|سب
+Recibidos|Received|وصول
+Pendientes|Pending|باقی
+Orden: Código|Sort: Code|ترتیب: کوڈ
+Orden: Fecha|Sort: Date|ترتیب: تاریخ
+Orden: Beneficio|Sort: Profit|ترتیب: منافع
+Orden: Venta|Sort: Sale|ترتیب: فروخت
++ Nueva Venta|+ New sale|+ نئی فروخت
+Nueva venta|New sale|نئی فروخت
+Editar venta|Edit sale|فروخت بدلیں
+Detalle de ventas e ingresos en cuenta|Sales and payments|فروخت اور وصولی
+Haz clic en cualquier estado para actualizar fecha de ingreso en banco (*4434). Desliza la tabla para ver todo.|Tap any status to set the bank payment date (*4434). Swipe the table to see all.|تاریخ بدلنے کے لیے سٹیٹس دبائیں (*4434)۔ پورا دیکھنے کے لیے ٹیبل سرکائیں۔
+Código|Code|کوڈ
+Artículo y fecha venta|Item and sale date|چیز اور تاریخ
+Precio de compra|Bought for|خرید قیمت
+Precio de venta|Sold for|فروخت قیمت
+Beneficio|Profit|منافع
+Recibido en cuenta (*4434)|Received in account (*4434)|اکاؤنٹ میں وصول (*4434)
+TOTAL|TOTAL|کل
+Resumen total|Total summary|کل خلاصہ
+1. Compra|1. Bought|1. خرید
+2. Venta|2. Sold|2. فروخت
+Coste Total|Total cost|کل لاگت
+📅 Resumen por mes|📅 Monthly summary|📅 ماہانہ خلاصہ
+Mes|Month|مہینہ
+Compra|Bought|خرید
+Venta|Sold|فروخت
+🔗 Copiar enlace para otro teléfono|🔗 Copy link for another phone|🔗 دوسرے فون کے لیے لنک
+El enlace no lleva la contraseña.|The link has no password.|لنک میں پاس ورڈ نہیں ہے۔
+💾 Copia de seguridad|💾 Backup|💾 بیک اپ
+👁 Ver como trabajador|👁 View as worker|👁 ورکر کی طرح دیکھیں
+👷 Movimientos del trabajador|👷 Worker activity|👷 ورکر کی ہسٹری
+👷 Qué ve el trabajador|👷 What the worker sees|👷 ورکر کیا دیکھے
+Actualizar Estado de Pago|Update payment status|ادائیگی کا سٹیٹس
+Importe de venta:|Sale amount:|فروخت رقم:
+Estado del ingreso|Payment status|سٹیٹس
+✅ Recibido en cuenta|✅ Received in account|✅ اکاؤنٹ میں وصول
+⏳ Pendiente de ingreso|⏳ Payment pending|⏳ ابھی باقی
+Fecha de ingreso en banco (*)|Bank payment date (*)|بینک میں آنے کی تاریخ (*)
+Hora (opcional, ej: 13:06h)|Time (optional, e.g. 13:06)|وقت (اختیاری)
+Guardar|Save|محفوظ کریں
+Cancelar|Cancel|منسوخ
+Confirmar|Confirm|تصدیق
+Cerrar|Close|بند کریں
+Guardar cambios|Save changes|تبدیلی محفوظ کریں
+Buscar en stock|Search stock|اسٹاک میں تلاش
+Artículo|Item|چیز
+Compra (€)|Buy (€)|خرید (€)
+Venta (€)|Sale (€)|فروخت (€)
+Fecha de venta|Sale date|فروخت کی تاریخ
+Fecha de cobro|Payment date|وصولی کی تاریخ
+Hora de cobro|Payment time|وصولی کا وقت
+¿Cómo paga?|How do they pay?|ادائیگی کیسے؟
+Pendiente / sin indicar|Pending / not set|باقی
+🏦 Banco|🏦 Bank|🏦 بینک
+💵 Efectivo|💵 Cash|💵 نقد
+🤝 Crédito (fiado)|🤝 Credit|🤝 ادھار
+🧾 Recibo PDF|🧾 Receipt PDF|🧾 رسید PDF
+↩ Devolución (vuelve al stock)|↩ Return (back to stock)|↩ واپسی (اسٹاک میں)
+Eliminar venta|Delete sale|فروخت ڈیلیٹ
+Panel|Panel|پینل
+Stock|Stock|اسٹاک
+Crédito|Credit|ادھار
+Wallet|Wallet|والٹ
+Stock sin vender|Unsold stock|بچا ہوا اسٹاک
+➕ Añadir producto nuevo|➕ Add new product|➕ نئی چیز ڈالیں
+Buscar en stock|Search stock|اسٹاک میں تلاش
+Vender|Sell|بیچیں
+✎ Editar|✎ Edit|✎ بدلیں
+Añadir al stock|Add to stock|اسٹاک میں ڈالیں
+Editar stock|Edit stock|اسٹاک بدلیں
+Unidades|Units|تعداد
+Compra por unidad (€)|Buy price each (€)|ایک کی خرید (€)
+Precio de venta (€, opcional)|Sale price (€, optional)|فروخت قیمت (€)
+Eliminar del stock|Delete from stock|اسٹاک سے ڈیلیٹ
+Dinero que me deben|Money owed to me|لوگوں سے لینے ہیں
+👤 Nuevo cliente|👤 New customer|👤 نیا گاہک
+Clientes|Customers|گاہک
+Mi Wallet|My Wallet|میرا والٹ
++ Añadir dinero|+ Add money|+ پیسے ڈالیں
+− Retirar / gasto|− Withdraw / expense|− نکالیں / خرچہ
+Historial de movimientos|Activity history|ہسٹری
+📲 Recordar por WhatsApp|📲 Remind on WhatsApp|📲 واٹس ایپ پر یاد دلائیں
+PDF guardado.|PDF saved.|PDF محفوظ ہو گئی
+Preparando PDF…|Preparing PDF…|PDF بن رہی ہے…
+Totales del panel|Panel totals|پینل کے ٹوٹل
+No hay stock. Pulsa + para añadir.|No stock. Tap + to add.|اسٹاک خالی ہے۔ + دبائیں۔
+No hay créditos. Pulsa + para añadir uno.|No credits. Tap + to add one.|کوئی ادھار نہیں۔ + دبائیں۔
+Todavía no hay clientes.|No customers yet.|ابھی کوئی گاہک نہیں۔
+Todavía no hay dinero en el wallet.|No money in the wallet yet.|والٹ ابھی خالی ہے۔
+Precio de compra y beneficio|Buy price and profit|خرید قیمت اور منافع
+Wallet, Historial, borrar y copia: solo el administrador.|Wallet, history, delete and backup: admin only.|والٹ، ہسٹری، ڈیلیٹ اور بیک اپ: صرف ایڈمن۔`;
+const M=new Map(D.split('\n').map(l=>{const [a,b,c]=l.split('|');return [a.toLowerCase(),[b,c]]}));
+const W=[[/(\d+) de (\d+) ventas/i,'$1 of $2 sales','$2 میں سے $1 فروخت'],[/(\d+) ventas/gi,'$1 sales','$1 فروخت'],[/ recibido · /,' received · ',' وصول · '],[/ pend\.$/,' pending',' باقی'],[/(\d+) unidades/,'$1 units','$1 عدد'],[/(\d+) productos/,'$1 products','$1 چیزیں'],[/(\d+) con deuda · cobrado/,'$1 owing · received','$1 پر ادھار · وصول'],[/Informe de Vinted/,'Vinted report','Vinted رپورٹ']];
+const P=[['Recibido en cuenta:','Received in account:','اکاؤنٹ میں وصول:'],['Recibido en efectivo:','Received in cash:','نقد وصول:'],['Recibido (crédito):','Received (credit):','وصول (ادھار):'],['Pendiente de ingreso','Payment pending','ابھی باقی'],['Vendido:','Sold:','فروخت:'],['días esperando','days waiting','دن سے انتظار'],['día esperando','day waiting','دن سے انتظار'],['Cobrado','Received','وصول'],['Debe ','Owes ','باقی ']];
+let lang='es';try{lang=localStorage.getItem('sm359v_lang')||'es'}catch(e){}
+const tr=s=>{const t=s.trim();if(lang==='es'||!t)return s;const i=lang==='en'?0:1;
+  const h=M.get(t.toLowerCase());if(h)return s.replace(t,()=>h[i]);
+  const m=t.match(/^(.+?)( \(.*\))$/);if(m&&M.has(m[1].toLowerCase()))return s.replace(t,()=>M.get(m[1].toLowerCase())[i]+W.reduce((v,w)=>v.replace(w[0],w[i+1]),m[2]));
+  return W.reduce((v,w)=>v.replace(w[0],w[i+1]),P.reduce((v,p)=>v.split(p[0]).join(p[i+1]),s))};
+const skip=n=>{const e=n.parentElement;return !e||e.closest('script,style,textarea,#langs,b.raw,.name')};
+const node=n=>{if(skip(n))return;if(n.nodeValue!==n.__out)n.__es=n.nodeValue;const v=tr(n.__es);n.__out=v;if(v!==n.nodeValue)n.nodeValue=v};
+const attr=e=>{for(const a of ['placeholder']){if(!e.hasAttribute(a))continue;e.__ph??=e.getAttribute(a);const i=lang==='en'?0:1;
+  const map={'🔍 Buscar código (S-01), artículo o fecha...':['🔍 Search code, item or date...','🔍 کوڈ، چیز یا تاریخ تلاش کریں'],'Buscar en stock':['Search stock','اسٹاک میں تلاش'],'Nombre o código de barras':['Name or barcode','نام یا بارکوڈ']};
+  e.setAttribute(a,lang!=='es'&&map[e.__ph]?map[e.__ph][i]:e.__ph)}};
+const walk=r=>{if(r.nodeType===3)return node(r);if(r.nodeType!==1)return;attr(r);r.querySelectorAll('[placeholder]').forEach(attr);const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)node(n)};
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')node(m.target);else m.addedNodes.forEach(walk)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+const bar=document.createElement('div');bar.id='langs';bar.style.cssText='display:flex;gap:8px;justify-content:center;margin:8px 0';
+const bs=[['es','Español'],['en','English'],['ur','اردو']].map(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.l=k;b.onclick=()=>{lang=k;try{localStorage.setItem('sm359v_lang',k)}catch(e){}paint();walk(document.body)};bar.append(b);return b});
+const paint=()=>bs.forEach(b=>{const on=b.dataset.l===lang;b.setAttribute('aria-pressed',on);b.style.cssText='flex:1;max-width:120px;padding:9px 6px;border-radius:999px;border:2px solid #fff;font:inherit;font-weight:700;font-size:15px;'+(on?'background:#fff;color:#14532d':'background:transparent;color:#fff')});
+paint();document.querySelector('header.hd').prepend(bar);walk(document.body);
+});
 </script>
 </body>
 </html>
