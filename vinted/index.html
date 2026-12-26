@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Sants Mobil 359</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V06</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V07</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button></div>
 </header>
@@ -434,13 +434,16 @@ function waLink(c){
   return 'https://wa.me/'+n+'?text='+encodeURIComponent('Hola '+c.name+', te recordamos que tienes '+eur(c.due)+' pendiente'+(c.item?' ('+c.item+')':'')+' en Sants Mobil 359. ¡Gracias!');
 }
 function waButton(c){const a=el('a','act','📲 Recordar por WhatsApp');a.href=waLink(c);a.target='_blank';a.rel='noopener';a.style.cssText='display:block;text-align:center;text-decoration:none;box-sizing:border-box';return a}
+const emo={};
+function emojiImg(n){const k=artIcon(n);if(!emo[k]){const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.font='72px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(k,48,54);emo[k]=c.toDataURL('image/png')}return [emo[k],k]}
+function pdfIcon(doc,n,x,y,w){const [u,k]=emojiImg(n);doc.addImage(u,'PNG',x,y,w,w,'ic'+k.codePointAt(0))}
 async function receipt(o){
   if(!window.jspdf){alert('No se pudo cargar el creador de PDF. Cierra y vuelve a abrir el panel.');return}
   const doc=new window.jspdf.jsPDF({format:'a5'}),money=n=>n.toFixed(2).replace('.',',')+' EUR';
   doc.setFontSize(18);doc.text('SANTS MOBIL 359',14,18);doc.setFontSize(11);doc.text('Recibo (no es factura)',14,26);doc.text('Fecha: '+day(o.date),14,33);
   let y=46;const line=t=>{for(const x of doc.splitTextToSize(t,120)){doc.text(x,14,y);y+=7}};
   if(o.name)line('Cliente: '+o.name);if(o.phone)line('Teléfono: '+o.phone);if(o.address)line('Dirección: '+o.address);
-  y+=4;if(o.item)line('Artículo: '+o.item);line('Total: '+money(o.total));line('Pagado: '+money(o.paid));line('Pendiente: '+money(c2(o.total-o.paid)));
+  y+=4;if(o.item){pdfIcon(doc,o.item,120,10,16);line('Artículo: '+o.item)}line('Total: '+money(o.total));line('Pagado: '+money(o.paid));line('Pendiente: '+money(c2(o.total-o.paid)));
   const dl=await window.claude.use('downloads');await dl.save({filename:'Recibo '+(o.item||o.name||'').replace(/[^\p{L}\p{N} ]/gu,'').slice(0,30).trim()+' '+o.date+'.pdf',data:doc.output('blob')});
 }
 function monthRender(){
@@ -550,7 +553,7 @@ function stockRender(){
   $('su').textContent=a.reduce((t,r)=>t+r.qty,0)+' unidades · '+a.length+' productos';
   const show=a.filter(r=>(r.name+' '+(r.sku||'')).toLowerCase().includes(q));
   $('slist').replaceChildren(...show.map(r=>{const c=el('div','row'),o=el('button','open'),top=el('div','line'),l=el('div'),v=el('button','act','Vender');
-    l.append(el('div','name',r.name),el('div','meta',document.body.classList.contains('nobuy')?r.qty+' unidades'+(r.sell?' · PVP '+eur(r.sell):''):r.qty+' × '+eur(r.buy)+(r.sell?' · PVP '+eur(r.sell):'')));top.append(l,el('div','price',document.body.classList.contains('nobuy')?(r.sell?eur(r.sell):''):eur(r.buy*r.qty)));o.append(top);o.onclick=()=>sopen(r);const ed=el('button','act undo edit','✎ Editar');ed.onclick=()=>sopen(r);
+    l.append(el('div','name',r.name),el('div','meta',document.body.classList.contains('nobuy')?r.qty+' unidades'+(r.sell?' · PVP '+eur(r.sell):''):r.qty+' × '+eur(r.buy)+(r.sell?' · PVP '+eur(r.sell):'')));top.append(l,el('div','price',document.body.classList.contains('nobuy')?(r.sell?eur(r.sell):''):eur(r.buy*r.qty)));l.style.flex='1';top.prepend(pic(r.name));o.append(top);o.onclick=()=>sopen(r);const ed=el('button','act undo edit','✎ Editar');ed.onclick=()=>sopen(r);
     v.onclick=()=>{open_(null);pick(r)};const two=el('div','two');two.append(v,ed);c.append(o,two);return c}));
   $('smsg').textContent=show.length?'':(a.length?'Nada coincide con la búsqueda.':'No hay stock. Pulsa + para añadir.');
 }
@@ -603,7 +606,7 @@ function pick(r){fromStock=r;$('name').value=r.name;$('pb').value=r.buy;$('ps').
 $('pq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('pq').blur()}};
 $('pq').oninput=()=>{fromStock=null;const q=$('pq').value.trim().toLowerCase();
   const found=q&&ready?all().filter(r=>(r.name+' '+(r.sku||'')).toLowerCase().includes(q)):[];
-  $('pres').replaceChildren(...found.slice(0,6).map(r=>{const b=el('button','btn',r.name+' · quedan '+r.qty);b.type='button';b.style.textAlign='left';b.onclick=()=>pick(r);return b}),
+  $('pres').replaceChildren(...found.slice(0,6).map(r=>{const b=el('button','btn',artIcon(r.name)+' '+r.name+' · quedan '+r.qty);b.type='button';b.style.textAlign='left';b.onclick=()=>pick(r);return b}),
     ...(q&&!found.length?[el('div','meta','No está en stock. Puedes escribirlo abajo a mano.')]:found.length>6?[el('div','meta','Hay más: escribe algo más concreto.')]:[]))};
 function sopen(r){sedit=r;sarmed=false;$('serr').textContent='';$('st').textContent=r?'Editar stock':'Añadir al stock';$('sn').value=r?r.name:'';$('sb').value=r?r.buy:'';$('sq').value=r?r.qty:1;$('sps').value=r&&r.sell?r.sell:'';$('sdel').hidden=!r;$('sdel').textContent='Eliminar del stock';$('sd').showModal()}
 $('scancel').onclick=()=>$('sd').close();
@@ -639,7 +642,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V06',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V07',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -648,10 +651,12 @@ function report(){
     footStyles:{fillColor:[238,240,245],textColor:20,halign:'right'},showFoot:'lastPage',
     columnStyles:{0:{cellWidth:11},1:{cellWidth:48},2:{cellWidth:20},3:{halign:'right',cellWidth:21},4:{halign:'right',cellWidth:21},5:{halign:'right',cellWidth:21},6:{cellWidth:40}},
     head:[['Cód.','Artículo','Fecha venta','Compra','Venta','Beneficio','RECIBIDO EN CUENTA (*4434)']],
-    didParseCell:d=>{if(d.column.index!==6)return;const st=d.cell.styles;
+    didParseCell:d=>{if(d.section==='body'&&d.column.index===1){d.cell.styles.cellPadding={top:2,right:2,bottom:2,left:11};d.cell.styles.minCellHeight=11}
+      if(d.column.index!==6)return;const st=d.cell.styles;
       if(d.section==='head'){st.fillColor=[50,75,198];st.halign='center'}
       else if(d.section==='body'){const ok=String(d.cell.raw).startsWith('Recibido');st.textColor=ok?[45,118,86]:[180,50,50];st.fillColor=ok?[228,243,236]:[253,237,237];st.fontStyle='bold'}},
-    didDrawCell:d=>{if(d.section!=='body'||d.column.index!==6||!String(d.cell.raw).startsWith('Recibido'))return;
+    didDrawCell:d=>{if(d.section==='body'&&d.column.index===1)pdfIcon(doc,list[d.row.index].name,d.cell.x+1.5,d.cell.y+d.cell.height/2-4,8);
+      if(d.section!=='body'||d.column.index!==6||!String(d.cell.raw).startsWith('Recibido'))return;
       const x=d.cell.x+d.cell.width-5,y=d.cell.y+d.cell.height/2-1.8;doc.setFillColor(76,175,60);doc.roundedRect(x,y,3.6,3.6,.6,.6,'F');
       doc.setDrawColor(255);doc.setLineWidth(.45);doc.line(x+.8,y+1.9,x+1.5,y+2.7);doc.line(x+1.5,y+2.7,x+2.9,y+1)},
     body:list.map(r=>[r.code,latin(r.name),day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?(r.method==='efectivo'?'Recibido en efectivo:':r.method==='credito'?'Recibido (crédito):':'Recibido en cuenta:\n(*4434)')+'\n'+day(r.paid)+(r.paidTime?'\n('+r.paidTime+'h)':''):'Pendiente de ingreso\n(*4434)']),
@@ -659,7 +664,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V06',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V07',14,y);
   return doc.output('blob');
 }
 const say=t=>{$('pmsg').textContent=t;$('pmsg').hidden=!t};
@@ -748,7 +753,7 @@ function moneyRender(){
     const d=el('div','row'),top=el('div','line'),l=el('div'),rest=owed(c),r=el('div','price',eur(rest));
     l.append(el('div','name',c.name),el('div','meta',(c.item?c.item+' · ':'')+day(c.date)));
     if(c.phone||c.address)l.append(contact(c));
-    r.style.color='var(--'+(rest>0?'bad':'ok')+')';top.append(l,r);
+    r.style.color='var(--'+(rest>0?'bad':'ok')+')';l.style.flex='1';top.append(l,r);if(c.item)top.prepend(pic(c.item));
     const bar=el('div','track'),i=el('i');i.style.width=Math.min(100,paidOf(c)/c.total*100)+'%';bar.append(i);bar.style.margin='10px 0 6px';
     d.append(top,bar,el('div','meta','Total '+eur(c.total)+' · Pagado '+eur(paidOf(c))+' · '+(rest>0?'Falta '+eur(rest):'Pagado del todo ✅')));
     for(const p of c.pays||[])d.append(el('div','meta','• '+eur(p.amt)+' — '+stamp(p)));
