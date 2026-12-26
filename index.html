@@ -182,7 +182,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V03</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V04</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button><button type="button" id="wapdf">📲 Enviar PDF por WhatsApp</button></div>
 </header>
@@ -1085,6 +1085,7 @@ $('rno').onclick=()=>$('rd').close();
 <div class="box" id="aubox"><h2>🔔 Aviso automático por WhatsApp <span id="aust" style="display:block;margin-top:4px">⚪ Sin activar</span></h2>
 <label>Mi número<input id="aun" type="tel" inputmode="tel" autocomplete="off" placeholder="600 000 000"></label>
 <label style="display:block;margin-top:10px">Clave de CallMeBot<input id="auk" autocomplete="off" placeholder="123456"></label>
+<label style="display:block;margin-top:10px">Nombre de quien usa este teléfono<input id="auw" autocomplete="off" maxlength="30" placeholder="Ej.: Sonu"></label>
 <label style="display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px"><input type="checkbox" id="aup" style="width:22px;height:22px;margin:0">Incluir precios en el aviso</label>
 <button type="button" class="btn wa" id="aus">Guardar y probar</button><button type="button" class="btn" id="auoff" hidden>Desactivar</button>
 <p class="meta" id="auer" role="status"></p><p class="meta">Los avisos pasan por CallMeBot, un servicio externo. <a href="https://www.callmebot.com/?p=4333" target="_blank" rel="noopener">Cómo conseguir la clave</a></p></div>
@@ -1163,7 +1164,12 @@ $('aus').onclick=async()=>{const n=phone($('aun').value),k=$('auk').value.trim()
   try{await push('✅ Aviso de prueba. Sants Mobil 359');$('auer').textContent='Guardado. Mira tu WhatsApp: el mensaje de prueba puede tardar un poco.'}catch(e){$('auer').textContent='Guardado, pero no se pudo enviar la prueba. Revisa internet.'}};
 $('auoff').onclick=async()=>{try{await acol.doc('main').set({n:'',k:'',p:false});$('auer').textContent='Aviso automático desactivado.'}catch(e){$('auer').textContent='No se pudo desactivar.'}};
 const plain=m=>m.split('\n').filter(x=>!/^(Compra|Precio): /.test(x)).map(x=>x.replace(/ \([^()]*€\)$/,'')).join('\n');
-async function notify(t,m){if(auto){try{await push(auto.p?m:plain(m));toast(t+' · 📲 Aviso enviado');return}catch(e){}}text=m;$('avt').textContent=t;$('avm').textContent=m;$('ave').textContent='';try{$('avn').value=localStorage.getItem(NK)||''}catch(e){}$('av').showModal()}
+// Each phone keeps the name of the person who uses it, and every notice says who did it.
+const WK='sm359quien';let me='';try{me=localStorage.getItem(WK)||''}catch(e){}
+const setMe=v=>{me=v.trim().slice(0,30);$('auw').value=me;try{localStorage.setItem(WK,me)}catch(e){}};$('auw').value=me;$('auw').onchange=()=>setMe($('auw').value);
+async function notify(t,m){if(!me)setMe(window.prompt('¿Quién usa este teléfono? El nombre saldrá en los avisos.')||'');
+  if(me)m=m.replace('\nSants Mobil 359','\n👤 Lo hizo: '+me+'\nSants Mobil 359');
+  if(auto){try{await push(auto.p?m:plain(m));toast(t+' · 📲 Aviso enviado');return}catch(e){}}text=m;$('avt').textContent=t;$('avm').textContent=m;$('ave').textContent='';try{$('avn').value=localStorage.getItem(NK)||''}catch(e){}$('av').showModal()}
 const price=n=>eur(+n||0);
 $('avs').onclick=()=>{let n=$('avn').value.replace(/[^0-9+]/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('+'))n=n.slice(1);else if(n.length===9)n='34'+n;
   if(n&&!/^\d{10,15}$/.test(n)){$('ave').textContent='Escribe un número válido (9 cifras, o con prefijo).';return}
