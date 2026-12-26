@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V10</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V11</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button><button type="button" id="wapdf">📲 Enviar PDF por WhatsApp</button></div>
 </header>
@@ -1438,7 +1438,7 @@ function chips(sel,title,list){const box=el('div','pc');box.append(el('b','',tit
   for(const [v,t,c] of list){const b=el('button','',t);b.type='button';b.dataset.v=v;b.style.background=c;
     b.onclick=()=>{sel.value=sel.value===v?'':v;sel.dispatchEvent(new Event('change'));paint()};box.append(b)}
   sel.addEventListener('change',paint);paint();return {box,paint}}
-const X=['mix','🔀 Mix (dos formas)','#333'];
+const X=['mix','🔀 Mix (varias formas)','#333'];
 const how=$('how');how.closest('label').hidden=true;
 const sale=chips(how,'¿Cómo paga el cliente?',[...M,['credito','🤝 Fiado (crédito)','#c4701a'],X]);how.closest('label').before(sale.box);
 new MutationObserver(sale.paint).observe($('dlg'),{attributes:true,attributeFilter:['open']});
@@ -1448,33 +1448,40 @@ const buy=chips(hidden,'¿Cómo pagas la compra?',[...M,X]);$('serr').before(hid
 new MutationObserver(()=>{if($('sd').open){hidden.value=sedit&&sedit.bm||'';buy.paint()}}).observe($('sd'),{attributes:true,attributeFilter:['open']});
 });
 </script>
-<style>.mx{display:none;border:3px solid var(--ink);border-radius:16px;padding:12px;margin:0 0 14px}.mx.on{display:block}.mx label{display:block;font-weight:800;margin-bottom:8px}.mx input{width:100%;box-sizing:border-box;min-height:50px;font-size:20px}.mx .w{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0}.mx .w button{min-height:46px;border-radius:12px;color:#fff;font-weight:800;border:3px solid transparent;opacity:.45}.mx .w button[aria-pressed=true]{opacity:1;border-color:var(--ink)}.mx p{font-weight:800;font-size:18px;margin:6px 0 0}</style>
+<style>.mx{display:none;border:3px solid var(--ink);border-radius:16px;padding:12px;margin:0 0 14px}.mx.on{display:block}.mx .f{display:grid;grid-template-columns:112px 1fr 74px;gap:6px;margin-bottom:8px;align-items:stretch}.mx .f span{border-radius:12px;color:#fff;font-weight:800;display:flex;align-items:center;padding:0 8px;font-size:15px}.mx input{width:100%;min-width:0;box-sizing:border-box;min-height:50px;margin:0;font-size:20px}.mx .f button{border-radius:12px;font-weight:800;border:2px solid var(--ink)}.mx p{font-weight:800;font-size:19px;margin:6px 0 0}</style>
 <script>
-// V10: pago mix (una parte en efectivo y el resto por otra vía)
+// V11: pago mix libre: cada forma de pago con su importe
 const MXN={efectivo:'💵 Efectivo',tarjeta:'💳 Tarjeta',banco:'🏦 Banco',bizum:'📲 Bizum'};
-// reparte un importe: mx={c: efectivo por unidad, o: vía del resto}
+const cent=v=>Math.round(v*100)/100;
+// reparte un importe. mx={p:{forma:importe por unidad}}; las ventas V10 guardaban {c,o}
 function smParts(m,mx,total,qty){if(m!=='mix'||!mx)return [{m,a:total}];
-  const c=Math.min(Math.round((+mx.c||0)*(qty||1)*100)/100,total);return [{m:'efectivo',a:c},{m:mx.o,a:Math.round((total-c)*100)/100}]}
+  const q=qty||1;
+  const l=mx.p?Object.entries(mx.p).map(([k,v])=>[k,cent(v*q)]):[['efectivo',cent((+mx.c||0)*q)],[mx.o,total]];
+  let left=total;return l.map(([k,v],n)=>{const a=n===l.length-1?left:Math.min(v,left);left=cent(left-a);return {m:k,a}})}
 function smPayText(m,mx,total,qty){return smParts(m,mx,total,qty).map(p=>(MXN[p.m]||p.m)+(m==='mix'?' '+eur(p.a):'')).join(' + ')}
 addEventListener('DOMContentLoaded',()=>{
 const box=(formId,selId,dlgId,total,qty,saved)=>{
-  const form=$(formId),sel=$(selId),m=el('div','mx');let o='banco';
-  const i=el('input');i.type='number';i.min='0';i.step='0.01';i.inputMode='decimal';
-  const lab=el('label','','💵 Efectivo €');lab.append(i);
-  const w=el('div','w'),p=el('p'),er=el('p');er.style.color='var(--bad)';
-  const calc=()=>{er.textContent='';for(const b of w.children)b.setAttribute('aria-pressed',b.dataset.v===o);
-    p.textContent='💵 '+eur(+i.value||0)+' + '+MXN[o]+' '+eur(Math.max(0,total()-(+i.value||0)))};
-  for(const [v,c] of [['banco','#7a3fc4'],['bizum','#0b8a8f'],['tarjeta','#1f5fd0']]){const b=el('button','',MXN[v]);b.type='button';b.dataset.v=v;b.style.background=c;b.onclick=()=>{o=v;calc()};w.append(b)}
-  m.append(lab,el('b','','Resto por:'),w,p,er);form.querySelector('.pc').after(m);
+  const form=$(formId),sel=$(selId),m=el('div','mx'),p=el('p'),er=el('p'),I={};er.style.color='var(--bad)';
+  const sum=()=>cent(Object.values(I).reduce((t,i)=>t+(+i.value||0),0));
+  const calc=()=>{er.textContent='';const f=cent(total()-sum());
+    p.textContent=f===0&&total()>0?'✅ Completo: '+eur(total()):f>0?'⏳ Falta: '+eur(f):'⚠️ Sobra: '+eur(-f);p.style.color=f===0&&total()>0?'var(--ok)':'var(--bad)'};
+  m.append(el('b','','Escribe cuánto va por cada forma:'));
+  for(const [v,c] of [['efectivo','#1f8f4d'],['bizum','#0b8a8f'],['banco','#7a3fc4'],['tarjeta','#1f5fd0']]){
+    const row=el('div','f'),t=el('span','',MXN[v]),i=el('input'),r=el('button','','Resto');t.style.background=c;
+    i.type='number';i.min='0';i.step='0.01';i.inputMode='decimal';i.setAttribute('aria-label',MXN[v]);r.type='button';I[v]=i;
+    i.oninput=calc;r.onclick=()=>{const x=cent(total()-sum()+(+i.value||0));i.value=x>0?x:'';calc()};
+    row.append(t,i,r);m.append(row)}
+  m.append(p,er);form.querySelector('.pc').after(m);
   const show=()=>{m.classList.toggle('on',sel.value==='mix');calc()};
-  i.oninput=calc;form.addEventListener('input',e=>{if(e.target!==i)calc()});sel.addEventListener('change',show);
-  new MutationObserver(()=>{if($(dlgId).open){const s=saved();o=s.mx&&s.mx.o||'banco';i.value=s.mx?Math.round(s.mx.c*s.q*100)/100:'';show()}}).observe($(dlgId),{attributes:true,attributeFilter:['open']});
-  form.addEventListener('submit',e=>{const c=+i.value;
-    if(sel.value==='mix'&&!(c>0&&c<total())){e.preventDefault();e.stopImmediatePropagation();er.textContent='⚠️ Efectivo tiene que ser más de 0 y menos que el total ('+eur(total())+').';er.scrollIntoView({block:'center'})}},true);
-  return ()=>({c:(+i.value||0)/(qty()||1),o});
+  form.addEventListener('input',e=>{if(!m.contains(e.target))calc()});sel.addEventListener('change',show);
+  new MutationObserver(()=>{if($(dlgId).open){const s=saved();for(const i of Object.values(I))i.value='';
+    if(s.mx)for(const x of smParts('mix',s.mx,s.total,s.q))if(I[x.m]&&x.a)I[x.m].value=x.a;show()}}).observe($(dlgId),{attributes:true,attributeFilter:['open']});
+  form.addEventListener('submit',e=>{if(sel.value==='mix'&&!(total()>0&&sum()===cent(total()))){e.preventDefault();e.stopImmediatePropagation();
+    er.textContent='⚠️ La suma tiene que ser igual al total ('+eur(total())+').';er.scrollIntoView({block:'center'})}},true);
+  return ()=>{const o={},q=qty()||1;for(const [k,i] of Object.entries(I))if(+i.value>0)o[k]=+i.value/q;return {p:o}};
 };
-window.smMxSale=box('form','how','dlg',()=>+$('ps').value||0,()=>1,()=>({mx:editing&&editing.mx,q:1}));
-window.smMxBuy=box('sform','sbm','sd',()=>(+$('sb').value||0)*(+$('sq').value||0),()=>+$('sq').value,()=>({mx:sedit&&sedit.bmx,q:sedit&&sedit.qty||1}));
+window.smMxSale=box('form','how','dlg',()=>+$('ps').value||0,()=>1,()=>({mx:editing&&editing.mx,q:1,total:editing&&editing.sell}));
+window.smMxBuy=box('sform','sbm','sd',()=>cent((+$('sb').value||0)*(+$('sq').value||0)),()=>+$('sq').value,()=>({mx:sedit&&sedit.bmx,q:sedit&&sedit.qty||1,total:sedit&&cent(sedit.buy*sedit.qty)}));
 });
 </script>
 <style>
