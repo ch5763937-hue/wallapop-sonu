@@ -182,7 +182,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V05</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V06</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button><button type="button" id="wapdf">📲 Enviar PDF por WhatsApp</button></div>
 </header>
@@ -454,7 +454,7 @@ function monthRender(){
 }
 $('backup').onclick=async()=>{
   if(!col||!klcol){$('bkmsg').textContent='Los datos todavía se están cargando.';return}
-  const all={fecha:new Date().toISOString(),ventas:rows,stock:items,credit:credits,client:clients,wallet:moves};
+  const all={fecha:new Date().toISOString(),ventas:rows,stock:items,credit:credits,client:clients,wallet:moves,ingreso:window.smInc.list()};
   const dl=await window.claude.use('downloads');await dl.save({filename:'Copia Sants Mobil '+today()+'.json',data:new Blob([JSON.stringify(all,null,1)],{type:'application/json'})});
   $('bkmsg').textContent='Copia creada: '+rows.length+' ventas, '+clients.length+' clientes. Guárdala en Archivos y no la compartas.';
 };
@@ -1050,9 +1050,9 @@ $('wamsg').onclick=()=>{const r=editing;if(!r)return;let n=$('wanum').value.repl
   window.open('https://wa.me/'+n+'?text='+encodeURIComponent('Hola, te escribimos de Sants Mobil 359.\nArtículo: '+r.name+'\nPrecio: '+eur(+r.sell||0)+(rest>0?'\nPendiente: '+eur(rest):'')+'\n¡Gracias!'),'_blank','noopener')};
 const before=open_;open_=r=>{$('wabox').hidden=!r;$('wanum').value='';const k=r&&linked(r.id);if(k&&k.phone)$('wanum').value=k.phone;waSay('');before(r)};
 // Restore: checks the file, shows what would change, asks for the PIN, never deletes.
-const SETS=[['ventas','Ventas',()=>raw.ventas,()=>rows],['stock','Stock',()=>raw.stock2,()=>items],['credit','Créditos',()=>ccol,()=>credits],['client','Clientes',()=>klcol,()=>clients],['wallet','Wallet',()=>wcol,()=>moves]];
+const SETS=[['ventas','Ventas',()=>raw.ventas,()=>rows],['stock','Stock',()=>raw.stock2,()=>items],['credit','Créditos',()=>ccol,()=>credits],['client','Clientes',()=>klcol,()=>clients],['wallet','Wallet',()=>wcol,()=>moves],['ingreso','Otros ingresos',()=>window.smInc.col(),()=>window.smInc.list()]];
 let plan=null;
-const fine=(k,x)=>x&&typeof x==='object'&&typeof x.id==='string'&&x.id&&(k==='ventas'?typeof x.code==='string'&&typeof x.name==='string'&&typeof x.date==='string'&&isFinite(x.sell)&&isFinite(x.buy):k==='stock'?typeof x.name==='string'&&isFinite(x.buy)&&isFinite(x.qty):k==='credit'?typeof x.name==='string'&&typeof x.date==='string'&&isFinite(x.total):k==='client'?typeof x.name==='string':isFinite(x.amt)&&typeof x.date==='string');
+const fine=(k,x)=>x&&typeof x==='object'&&typeof x.id==='string'&&x.id&&(k==='ventas'?typeof x.code==='string'&&typeof x.name==='string'&&typeof x.date==='string'&&isFinite(x.sell)&&isFinite(x.buy):k==='stock'?typeof x.name==='string'&&isFinite(x.buy)&&isFinite(x.qty):k==='credit'?typeof x.name==='string'&&typeof x.date==='string'&&isFinite(x.total):k==='client'?typeof x.name==='string':isFinite(x.amt)&&typeof x.date==='string'&&(k!=='ingreso'||typeof x.note==='string'));
 $('restore').onclick=()=>{if(!admin())return;if(!ready||!col||!ccol){$('bkmsg').textContent='Los datos todavía se están cargando.';return}$('rfile').value='';$('rfile').click()};
 $('rfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('rerr').textContent='';
   try{const j=JSON.parse(await f.text());if(!Array.isArray(j.ventas)||!Array.isArray(j.stock))throw 0;
@@ -1185,6 +1185,147 @@ const xf=$('xform').onsubmit;$('xform').onsubmit=async e=>{const s=$('xg'),given
 });
 </script>
 <style>
+#ic,#bp{border:0;width:min(96vw,440px);max-height:92vh}
+.ysg{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);margin:10px 0}.ysg.two{grid-template-columns:repeat(2,1fr)}
+.ysg button{min-height:44px;border-radius:10px;border:1px solid var(--line);font-weight:700}.ysg button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#8881;margin-bottom:6px;font-weight:600}.kv b{font-size:19px;white-space:nowrap}
+.kv.tot{background:var(--accent);color:#fff}.kv small{display:block;font-weight:400;opacity:.75}
+.bpr{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}.bpr .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.bpr .cmp span{font-size:12.5px;color:var(--mute)}.bpr .cmp b{display:block;font-size:18px;color:var(--ink)}.bpr input{width:100%;box-sizing:border-box;min-height:44px}
+.bpr .f{display:flex;justify-content:space-between;align-items:center;gap:8px}.bpr .f button{min-height:44px;padding:0 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:700}
+#incbtns{margin-bottom:10px}#bbp{color:var(--ink)!important;border:1px solid var(--line)}
+.kv.sav{background:#278259;color:#fff}
+</style>
+<div id="incbtns"><button type="button" class="btn pri" id="bic">💵 Ingresos y cuentas</button><button type="button" class="btn" id="bbp">🏷️ Precios de compra</button></div>
+<dialog id="ic"><h2>💵 Ingresos y cuentas</h2>
+<div class="ysg" id="icp"><button type="button" data-p="d">Hoy</button><button type="button" data-p="m">Este mes</button><button type="button" data-p="a">Todo</button></div>
+<div id="ick"></div>
+<h2 style="margin-top:14px">➕ Otros ingresos</h2><p class="meta">Reparación, accesorios, recargas…</p>
+<form id="icf"><label>Concepto<input id="icn" required maxlength="60" placeholder="Ej.: cambio de pantalla"></label>
+<label style="display:block;margin-top:8px">Importe €<input id="ica" type="number" inputmode="decimal" step="0.01" min="0.01" required></label>
+<button class="btn pri">Añadir ingreso</button></form><p id="ice" role="alert" style="color:var(--bad);margin:0"></p><div id="icl"></div>
+<button type="button" class="btn" id="icx">Cerrar</button></dialog>
+<dialog id="bp"><h2>🏷️ Precios de compra</h2><div class="ysg two" id="bpf"><button type="button" data-p="miss">Faltan</button><button type="button" data-p="all">Comparar todas</button></div>
+<div id="bps"></div><div id="bpl"></div><p id="bpe" role="alert" style="color:var(--bad);margin:0"></p><button type="button" class="btn" id="bpx">Cerrar</button></dialog>
+<script>
+// V06: ingresos y cuentas + precios de compra
+addEventListener('DOMContentLoaded',()=>{
+$('wpq').firstElementChild.after($('incbtns'));
+const SWP=['wp02','wp06','wp07','wp09'],isSw=x=>/^wx/.test(x.id)||SWP.includes(x.id)||/^wx/.test(x.sid||'')||SWP.includes(x.sid)||/intercambio/i.test(x.name); // como en los totales del mes
+let incomes=[],icol=null,per='m',mode='miss';
+window.smInc={col:()=>icol,list:()=>incomes};
+const seg=(box,v)=>{for(const b of $(box).children)b.setAttribute('aria-pressed',b.dataset.p===v)};
+const inP=d=>per==='a'||(per==='d'?d===today():(d||'2026-12').slice(0,7)===today().slice(0,7));
+const kv=(t,v,cls,sub)=>{const d=el('div','kv '+(cls||'')),l=el('span','',t);if(sub)l.append(el('small','',sub));d.append(l,el('b','',v));return d};
+function icdraw(){seg('icp',per);
+  const all=rows.filter(r=>inP(r.date)),s=all.filter(r=>!isSw(r)),sw=all.filter(isSw),o=incomes.filter(x=>inP(x.date)),known=all.filter(r=>r.buy>0);
+  const sales=sum(s,r=>r.sell),other=sum(o,x=>x.amt);
+  const bought=(cents(sum(items.filter(x=>x.qty>0&&!isSw(x)&&inP(x.date)),x=>(+x.buy||0)*x.qty))+cents(sum(rows.filter(r=>!isSw(r)&&(per==='a'||(r.bdate&&inP(r.bdate)))),r=>+r.buy||0)))/100;
+  $('ick').replaceChildren(
+    kv('🛒 Total compras',eur(bought)),
+    kv('📱 Total ventas',eur(sales),'',s.length+' ventas · cobrado '+eur(sum(s,r=>r.paid?r.sell:0))),
+    kv('💰 Ahorro (ganancia)',signed((cents(sum(known,profit))+cents(other))/100),'sav','Beneficio de ventas + otros ingresos'+(all.length-known.length?' · ⚠️ faltan '+(all.length-known.length)+' precios':'')),
+    kv('➕ Otros ingresos',eur(other),'',o.length+' apuntados'),
+    kv('Total ingresos',eur((cents(sales)+cents(other))/100),'tot'),
+    kv('⏳ Por cobrar',eur(sum(s,r=>r.paid?0:r.sell))),
+    kv('🔄 Intercambios',eur(sum(sw,r=>r.sell)),'',sw.length+' · no suman en el total'),
+    kv('📈 Beneficio de ventas',signed(sum(known,profit)),'',all.length-known.length?'⚠️ '+(all.length-known.length)+' ventas sin precio de compra: no cuentan':'Todas las ventas cuentan'));
+  $('icl').replaceChildren(...[...o].sort((a,b)=>b.id.localeCompare(a.id)).map(x=>{const d=kv(x.note,eur(+x.amt),'',day(x.date)+(x.by?' · '+x.by:''));
+    const b=el('button','','✕');b.type='button';b.setAttribute('aria-label','Borrar '+x.note);b.style.cssText='min-width:44px;min-height:44px';
+    b.onclick=async()=>{if(!await askPin('Borrar ingreso: '+x.note))return;try{await icol.doc(x.id).delete()}catch(e){$('ice').textContent='No se pudo borrar.'}};d.append(b);return d}))}
+function bpdraw(){seg('bpf',mode);
+  const miss=rows.filter(r=>!(r.buy>0)),known=rows.filter(r=>r.buy>0),list=mode==='miss'?miss:rows;
+  $('bbp').textContent='🏷️ Precios de compra'+(miss.length?' (faltan '+miss.length+')':' ✅');
+  if(!$('bp').open)return;
+  if($('bpl').contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+  $('bps').replaceChildren(kv('Faltan',miss.length+' ventas','',eur(sum(miss,r=>r.sell))+' vendidos sin precio'),kv('Beneficio conocido',signed(sum(known,profit)),'',known.length+' ventas'));
+  $('bpl').replaceChildren(...list.map(r=>{const d=el('div','bpr'),g=el('div','cmp'),a=el('span','','Venta'),c=el('span','','Compra €'),i=el('input');
+    a.append(el('b','',eur(+r.sell)));i.type='number';i.inputMode='decimal';i.step='0.01';i.min='0';i.value=r.buy>0?r.buy:'';i.setAttribute('aria-label','Precio de compra de '+r.name);c.append(i);g.append(a,c);
+    const f=el('div','f'),m=el('b'),ok=el('button','','Guardar');ok.type='button';
+    const calc=()=>{const v=+i.value;if(!(v>0)){m.textContent='Beneficio: –';m.style.color='var(--mute)';return}const n=(cents(r.sell)-cents(v))/100;m.textContent='Beneficio: '+signed(n);m.style.color='var(--'+(n<0?'bad':'ok')+')'};
+    i.oninput=calc;calc();
+    ok.onclick=async()=>{const v=+i.value;if(!(v>0)){i.focus();return}ok.disabled=true;$('bpe').textContent='';
+      try{i.blur();await col.doc(r.id).set({...data(r),buy:v})}catch(e){$('bpe').textContent='No se pudo guardar. Inténtalo otra vez.';ok.disabled=false}};
+    f.append(m,ok);d.append(el('div','name',r.code+' · '+r.name),el('div','meta','Vendido: '+day(r.date)),g,f);return d}))}
+const before=render;render=()=>{before();bpdraw();if($('ic').open)icdraw()};
+$('bic').onclick=async()=>{if(!await askPin('Ingresos y cuentas'))return;per='m';$('ic').showModal();icdraw()};
+$('bbp').onclick=async()=>{if(!await askPin('Precios de compra'))return;mode='miss';$('bp').showModal();bpdraw()};
+for(const b of $('icp').children)b.onclick=()=>{per=b.dataset.p;icdraw()};
+for(const b of $('bpf').children)b.onclick=()=>{mode=b.dataset.p;bpdraw()};
+$('icx').onclick=()=>$('ic').close();$('bpx').onclick=()=>$('bp').close();
+$('icf').onsubmit=async e=>{e.preventDefault();const amt=+$('ica').value,note=$('icn').value.trim();if(!(amt>0)||!note)return;$('ice').textContent='';
+  try{await icol.doc('i'+Date.now()).set({amt,note,date:today(),by:localStorage.getItem('sm359quien')||''});$('icf').reset()}catch(x){$('ice').textContent='No se pudo guardar.'}};
+bpdraw();
+(async()=>{const db=await window.claude.use('db');if(isWorker()){$('incbtns').hidden=true;return}
+  icol=db.collection('ingreso');icol.onSnapshot(s=>{incomes=s.docs.map(d=>({...d.data(),id:d.id}));window.smInc.paint&&window.smInc.paint();if($('ic').open)icdraw()},()=>{$('ice').textContent='No se pudieron cargar los ingresos.'})})();
+});
+</script>
+<style>#bd,#bdc{border:0;width:min(96vw,440px);max-height:92vh}
+.ck{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;min-height:52px}.ck input{width:24px;height:24px;margin:0;flex:none}.ck span{flex:1}.ck small{display:block;color:var(--mute)}.ck.on{border-color:var(--bad);background:#d2433d18}
+#bdq{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#bdq button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13px}
+#bdgo{position:sticky;bottom:0;background:#c0362f;color:#fff}#bdgo:disabled{opacity:.45}</style>
+<button type="button" id="bbd" hidden>🗑️</button>
+<dialog id="bd"><h2>🗑️ Borrar registros</h2><div class="ysg" id="bdt"><button type="button" data-p="v">Ventas</button><button type="button" data-p="s">Stock</button><button type="button" data-p="o">Otros ingresos</button></div>
+<input id="bds" type="search" placeholder="🔍 Buscar..." style="width:100%;box-sizing:border-box;min-height:44px">
+<div id="bdq"><button type="button" data-q="all">☑️ Seleccionar todo</button><button type="button" data-q="buy">Sin precio de compra</button><button type="button" data-q="date">Sin fecha</button><button type="button" data-q="none">Quitar selección</button></div>
+<div id="bdl"></div><p id="bde" role="alert" style="color:var(--bad);margin:0"></p><button type="button" class="btn" id="bdgo">Borrar</button><button type="button" class="btn" id="bdx">Cerrar</button></dialog>
+<dialog id="bdc"><h2>⚠️ ¿Borrar del todo?</h2><p id="bdm" style="white-space:pre-line"></p><button type="button" class="btn" id="bdy" style="background:#c0362f;color:#fff">💾 Guardar copia y borrar</button><button type="button" class="btn" id="bdn">No, volver</button></dialog>
+<script>
+// V06: borrar varios registros. Siempre PIN y copia antes; "Restaurar copia" los devuelve.
+addEventListener('DOMContentLoaded',()=>{
+let tab='v';const sel=new Set();
+const all=()=>tab==='v'?rows:tab==='s'?items:window.smInc.list();
+const label=r=>tab==='v'?[r.code+' · '+r.name,day(r.date)+' · '+eur(+r.sell||0)]:tab==='s'?[r.name,(day(r.date)||'sin fecha')+' · '+eur(+r.buy||0)+' × '+r.qty]:[r.note,day(r.date)+' · '+eur(+r.amt)];
+const shown=()=>{const q=$('bds').value.trim().toLowerCase();return all().filter(r=>label(r).join(' ').toLowerCase().includes(q))};
+const count=()=>{$('bdgo').textContent='🗑️ Borrar seleccionados ('+sel.size+')';$('bdgo').disabled=!sel.size};
+function draw(){for(const b of $('bdt').children)b.setAttribute('aria-pressed',b.dataset.p===tab);
+  $('bdq').children[1].hidden=tab==='o';
+  $('bdl').replaceChildren(...shown().map(r=>{const d=el('label','ck'+(sel.has(r.id)?' on':'')),c=el('input'),t=el('span'),[a,b]=label(r);c.type='checkbox';c.checked=sel.has(r.id);
+    c.onchange=()=>{c.checked?sel.add(r.id):sel.delete(r.id);d.classList.toggle('on',c.checked);count()};t.append(a,el('small','',b));d.append(c,t);return d}));count()}
+for(const b of $('bdt').children)b.onclick=()=>{tab=b.dataset.p;sel.clear();$('bds').value='';draw()};
+$('bds').oninput=()=>{sel.clear();draw()}; // nunca queda seleccionado algo que no se ve
+for(const b of $('bdq').children)b.onclick=()=>{sel.clear();const q=b.dataset.q;for(const r of shown())if(q==='all'||(q==='buy'&&!(r.buy>0))||(q==='date'&&!r.date))sel.add(r.id);draw()};
+$('bbd').onclick=async()=>{if(!await askPin('Borrar registros'))return;tab='v';sel.clear();$('bds').value='';$('bde').textContent='';$('bd').showModal();draw()};
+$('bdx').onclick=()=>$('bd').close();$('bdn').onclick=()=>$('bdc').close();
+$('bdgo').onclick=()=>{$('bdm').textContent='Se van a borrar '+sel.size+' registros de '+{v:'Ventas',s:'Stock',o:'Otros ingresos'}[tab]+'.\nAntes se guarda una copia. Con «Restaurar copia» pueden volver.';$('bdc').showModal()};
+$('bdy').onclick=async()=>{const ids=[...sel];$('bdc').close();if(!await askPin('Borrar '+ids.length+' registros'))return;$('bde').textContent='';
+  try{const copy={fecha:new Date().toISOString(),ventas:rows,stock:items,credit:credits,client:clients,wallet:moves,ingreso:window.smInc.list()};
+    const dl=await window.claude.use('downloads');await dl.save({filename:'Copia antes de borrar '+today()+'.json',data:new Blob([JSON.stringify(copy,null,1)],{type:'application/json'})})}
+  catch(e){$('bde').textContent='No se ha guardado la copia, así que no se ha borrado nada.';return}
+  $('bdgo').disabled=true;let done=0;const t=tab;
+  try{for(const id of ids){if(t==='v'){await col.doc(id).delete();await dropSaleCredit(id)}else if(t==='s')await scol.doc(id).delete();else await window.smInc.col().doc(id).delete();sel.delete(id);done++}
+    $('bde').textContent='✅ Borrados: '+done}
+  catch(e){$('bde').textContent='Se ha parado: '+done+' de '+ids.length+' borrados.'}
+  draw()};
+});
+</script>
+<style>#gmes{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:#278259;color:#fff;margin:0 0 10px}#gmes b{display:block;font-size:30px;line-height:1.3}#gmes small{display:block;opacity:.9}
+#pv{border:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0 10px 10px;background:#4a4f57}#pv .bar{position:sticky;top:0;background:#4a4f57;padding:10px 0;z-index:2}#pv .bar .btn{margin:0}#pv img{width:100%;display:block;margin-bottom:10px;background:#fff}body.w #gmes,body.w #incbtns,body.w #vpdf,body.w #bbd{display:none!important}</style>
+<button type="button" id="gmes"><small>💰 Ganancia del mes</small><b id="gmv">–</b><small id="gmn"></small></button>
+<dialog id="pv"><div class="bar"><button type="button" class="btn" id="pvx">✕ Cerrar</button></div><div id="pvl"></div></dialog>
+<script>
+// V06: ganancia del mes junto a compras y ventas + ver el PDF sin enviarlo
+addEventListener('DOMContentLoaded',()=>{
+$('wpq').firstElementChild.after($('gmes'));
+const btn=el('button',$('wapdf').className,'👁 Ver PDF en pantalla');btn.type='button';btn.id='vpdf';btn.style.cssText=$('wapdf').style.cssText;$('wapdf').before(btn);
+const month=()=>($('wpmonth')||{}).value||today().slice(0,7);
+function paint(){const m=month(),s=rows.filter(r=>(r.date||'2026-12').slice(0,7)===m),miss=s.filter(r=>!(r.buy>0)).length;
+  const o=window.smInc.list().filter(x=>(x.date||'').slice(0,7)===m);
+  $('gmv').textContent=signed((cents(sum(s,profit))+cents(sum(o,x=>x.amt)))/100);
+  $('gmn').textContent=(o.length?'Con '+eur(sum(o,x=>x.amt))+' de otros ingresos. ':'')+(miss?'⚠️ Faltan '+miss+' precios de compra':'✅ Todas las ventas con precio')}
+window.smInc.paint=paint;
+const before=render;render=()=>{before();paint()};
+$('wpmonth')&&$('wpmonth').addEventListener('change',paint);
+$('gmes').onclick=()=>$('bic').click();
+btn.onclick=()=>{if(isWorker())return;const real=window.pdfFromCanvases;let pages;
+  try{window.pdfFromCanvases=l=>l;pages=report()}catch(e){alert('No se ha podido crear la vista.');return}finally{window.pdfFromCanvases=real}
+  $('pvl').replaceChildren(...pages.map((c,i)=>{const im=el('img');im.src=c.toDataURL('image/jpeg',0.9);im.alt='Página '+(i+1);return im}));$('pv').showModal();$('pv').scrollTop=0};
+$('pvx').onclick=()=>$('pv').close();
+paint();
+(async()=>{await window.claude.use('db');if(isWorker())$('gmes').hidden=true})();
+});
+</script>
+<style>
 .mhide{display:none!important}.mt0>:nth-child(1),.mt1>:nth-child(2),.mt2>:nth-child(3){display:none!important}
 #mbtn{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:20;width:50px;height:50px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line);box-shadow:0 3px 12px #0003;display:grid;place-items:center;margin:0 0 10px}
 #mback{position:fixed;inset:0;background:#0008;z-index:40}
@@ -1207,9 +1348,9 @@ addEventListener('DOMContentLoaded',()=>{
 const q=s=>document.querySelector(s),wpq=$('wpq'),search=wpq.nextElementSibling,tables=search.nextElementSibling,fin=$('aubox').previousElementSibling;
 // id | group | label | element | what a tap in the menu does: 'click' the button, 'go' to the section | class for table parts
 const I=[['buy','Añadir','+ Nueva compra',$('wqbuy'),'click'],['sell','Añadir','+ Nueva venta',$('wqsell'),'click'],['swap','Añadir','🔄 Intercambio',$('wqx'),'click'],['plus','Añadir','➕ Botón redondo +',$('add'),'click'],
-['kpi','Ver','💶 Totales del mes',wpq.firstElementChild,'go'],['search','Ver','🔍 Buscar modelo',search,'go'],['tb','Ver','🛒 Compras',tables,'go','mt0',0],['ts','Ver','💰 Ventas',tables,'go','mt1',1],['tx','Ver','🔄 Intercambios',tables,'go','mt2',2],['fin','Ver','📊 Resumen final',fin,'go'],['stock','Ver','📦 Stock',q('[data-v=stock]'),'click'],['hist','Ver','🕘 Historial',$('hist'),'click'],
+['kpi','Ver','💶 Totales del mes',wpq.firstElementChild,'go'],['search','Ver','🔍 Buscar modelo',search,'go'],['tb','Ver','🛒 Compras',tables,'go','mt0',0],['ts','Ver','💰 Ventas',tables,'go','mt1',1],['tx','Ver','🔄 Intercambios',tables,'go','mt2',2],['fin','Ver','📊 Resumen final',fin,'go'],['gmes','Ver','💰 Ganancia del mes',$('gmes'),'go'],['vpdf','PDF','👁 Ver PDF en pantalla',$('vpdf'),'click'],['ing','Ver','💵 Ingresos y cuentas',$('bic'),'click'],['bprice','Ver','🏷️ Precios de compra',$('bbp'),'click'],['stock','Ver','📦 Stock',q('[data-v=stock]'),'click'],['hist','Ver','🕘 Historial',$('hist'),'click'],
 ['pdf','PDF','🖨️ Guardar PDF',$('pdf'),'click'],['wapdf','PDF','📲 Enviar PDF por WhatsApp',$('wapdf'),'click'],['sel','PDF','🌐 Idioma, tipo de PDF y mes',$('wplang').parentElement,'go'],['doc','PDF','📄 Datos del documento',q('.hd .doc'),'go'],
-['aviso','Ajustes','🔔 Aviso por WhatsApp',$('aubox'),'go'],['backup','Ajustes','💾 Copia de seguridad',$('backup'),'click'],['restore','Ajustes','📂 Restaurar copia',$('restore'),'click'],['share','Ajustes','🔗 Enlace para otro teléfono',$('share').closest('.box'),'go'],['theme','Ajustes','🌙 Modo claro / oscuro',$('theme'),'click'],['lock','Ajustes','🔒 Bloquear',q('#home button[onclick="location.reload()"]'),'click'],['out','Ajustes','🚪 Cerrar sesión',q('#home .out'),'click']]
+['aviso','Ajustes','🔔 Aviso por WhatsApp',$('aubox'),'go'],['backup','Ajustes','💾 Copia de seguridad',$('backup'),'click'],['restore','Ajustes','📂 Restaurar copia',$('restore'),'click'],['share','Ajustes','🔗 Enlace para otro teléfono',$('share').closest('.box'),'go'],['theme','Ajustes','🌙 Modo claro / oscuro',$('theme'),'click'],['lock','Ajustes','🔒 Bloquear',q('#home button[onclick="location.reload()"]'),'click'],['bdel','Ajustes','🗑️ Borrar registros',$('bbd'),'click'],['out','Ajustes','🚪 Cerrar sesión',q('#home .out'),'click']]
  .map(([id,g,t,e,act,cls,n])=>({id,g,t,e,act,cls:cls||'mhide',n})).filter(x=>x.e);
 q('main').prepend($('mbtn'));
 const LK='sm359menu';let cfg={},edit=false,mcol=null,open=null,pass='';
