@@ -69,12 +69,13 @@ dialog::backdrop{background:#000a}dialog p{margin:0 0 10px;font-weight:500}dialo
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 // ---- Players: change names, faces and colours here ----
 const PL=[['Nadeem','😎','#c4203b'],['Sonu','🤠','#2568d8'],['Shakeel','🧔','#14833f'],['Tanveer','👳','#8a37c9'],['Waseem','🕶️','#b85a00'],['Jameel','🧢','#0a7d8c']];
-const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+// Several free relays at once: the game works as long as any one of them is reachable.
+const BROKERS=[['wss://broker.emqx.io:8084/mqtt'],['wss://broker.hivemq.com:8884/mqtt'],['wss://mqtt.eclipseprojects.io:443/mqtt'],['wss://public.cloud.shiftr.io:443',{username:'public',password:'public'}]];
 const SU=['♠','♥','♣','♦'],SN=['Spades','Hearts','Clubs','Diamonds'],BG=['#222','#d0112b','#14833f','#c56a00'];
 const LS={get(k){try{return localStorage.getItem('rang_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('rang_'+k,v)}catch{}}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>(x%36).toString(36)).join('');
 const su=c=>c/13|0,rk=c=>c%13+2,rt=r=>({11:'J',12:'Q',13:'K',14:'A'})[r]||r,col=s=>s%2?'r':'k',face=c=>`${rt(rk(c))}<span>${SU[su(c)]}</span>`;
-const dev=rid(8);let S=null,me=LS.get('name')||'',room=null,cl=null,conn=false,key=null,seen={},T,waitT=false;
+const dev=rid(8);let S=null,me=LS.get('name')||'',room=null,cl=[],conn=false,key=null,seen={},T,waitT=false;
 const av=s=>!s?'➕':s.bot?'🤖':(PL.find(p=>p[0]===s.name)||[0,'🙂'])[1];
 const mine=()=>S?S.seats.findIndex(s=>s&&s.name===me):-1;
 const online=s=>s.bot||s.name===me||Date.now()-(seen[s.name]||0)<25000;
@@ -106,28 +107,29 @@ const A={
 const enc=async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),b=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(o))));return btoa(String.fromCharCode(...iv,...b))};
 const dec=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))))};
 const top=x=>`rang-sm359/${room.id}/${x}`;
-const pub=async()=>{if(cl&&S){const m=await enc(S);cl.publish(top('s'),m,{qos:1,retain:true})}};
-const hi=async()=>{if(cl&&conn&&me)cl.publish(top('h'),await enc({n:me}))};
+const send=(t,m,o)=>cl.forEach(c=>c.up&&c.publish(t,m,o));
+const pub=async()=>{if(conn&&S)send(top('s'),await enc(S),{qos:1,retain:true})};
+const hi=async()=>{if(conn&&me)send(top('h'),await enc({n:me}),{qos:0})};
 const act=(f,...a)=>{if(!conn||!S)return;const s=structuredClone(S);f(s,...a);s.v++;s.by=dev;S=s;save();pub();draw()};
 const save=()=>LS.set('t_'+room.id,JSON.stringify(S));
 const newer=m=>!S||m.v>S.v||(m.v===S.v&&m.by<S.by);
-const onMsg=async(t,m)=>{let d;try{d=await dec(m.toString())}catch{return}
+const onMsg=async(t,m,pk)=>{if(!room||!t.includes(room.id))return;let d;try{d=await dec(m.toString())}catch{return}
  if(t.endsWith('/h')){const was=seen[d.n]&&Date.now()-seen[d.n]<25000;seen[d.n]=Date.now();if(!was){hi();draw()}return}
  if(!d||!Array.isArray(d.seats))return;
- if(newer(d)){S=d;save();back();draw()}else if(d.v<S.v&&d.by!==dev)pub()};
+ if(newer(d)){S=d;save();back();draw()}else if(d.v<S.v&&pk&&pk.retain)pub()};
 const back=()=>{const i=mine();if(i>=0&&S.seats[i].bot)act(s=>{s.seats[i].bot=false})};
-const connect=(bi,fail)=>{if(cl)cl.end(true);conn=false;
- cl=mqtt.connect(BROKERS[bi],{clientId:'rang_'+dev+rid(4),reconnectPeriod:2000,connectTimeout:8000,keepalive:30});
- const c=cl,ft=fail&&setTimeout(()=>{if(!conn&&c===cl)fail()},9000);
- c.on('connect',()=>{if(c!==cl)return;clearTimeout(ft);conn=true;c.subscribe([top('s'),top('h')],{qos:1},()=>{hi();setTimeout(()=>{if(S)pub();else{waitT=true;draw()}},S?.v===1?0:2500)});draw()});
- c.on('close',()=>{if(c===cl){conn=false;draw()}});c.on('message',onMsg)};
-const link=()=>location.href.split('#')[0]+`#${room.b}-${room.id}-${room.k}`;
-const enter=async(b,id,k,fresh)=>{room={b:+b,id,k};waitT=false;seen={};
+const hangUp=()=>{cl.forEach(c=>c.end(true));cl=[];conn=false};
+const connect=()=>{hangUp();const id=room.id,live=()=>{conn=cl.some(c=>c.up);draw()};
+ cl=BROKERS.map(([u,o])=>{const c=mqtt.connect(u,{clientId:'rang'+dev+rid(4),reconnectPeriod:4000,connectTimeout:10000,keepalive:30,queueQoSZero:false,...o});
+  c.on('connect',()=>{if(!room||room.id!==id)return;c.subscribe([top('s'),top('h')],{qos:1},()=>{c.up=true;live();hi();setTimeout(()=>{if(S)pub();else{waitT=true;draw()}},S?.v===1?0:2500)})});
+  c.on('close',()=>{if(c.up){c.up=false;if(cl.includes(c))live()}});c.on('error',()=>{});c.on('message',onMsg);return c})};
+const link=()=>location.href.split('#')[0]+`#0-${room.id}-${room.k}`;
+const enter=async(b,id,k,fresh)=>{hangUp();room={id,k};waitT=false;seen={};
  key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)),'AES-GCM',false,['encrypt','decrypt']);
  S=null;try{S=JSON.parse(LS.get('t_'+id))}catch{}
  if(fresh)S={v:1,by:dev,ph:'lobby',rule:'team',seats:[{name:me,bot:false},null,null,null],wins:[0,0]};
  history.replaceState(null,'',link());LS.set('last',location.hash);if(S)save();
- connect(room.b,fresh?()=>{room.b=1-room.b;history.replaceState(null,'',link());LS.set('last',location.hash);connect(room.b,()=>draw())}:null);draw()};
+ connect();draw()};
 const parse=h=>(h||'').match(/^#([01])-([a-z0-9]{10})-([a-z0-9]{16})$/);
 
 // ---- Drawing ----
@@ -171,7 +173,7 @@ const setName=n=>{n=n.trim().slice(0,12);if(!n)return;me=n;LS.set('name',n);if(S
 const H={
  name:v=>setName(PL[v][0]),other:()=>setName($('other').value),who(){me='';draw()},
  new:()=>enter(0,rid(10),rid(16),true),last(){const p=parse(LS.get('last'));if(p)enter(p[1],p[2],p[3])},
- home(){if(cl)cl.end(true);cl=null;room=null;S=null;conn=false;history.replaceState(null,'',location.pathname+location.search);draw()},
+ home(){hangUp();room=null;S=null;history.replaceState(null,'',location.pathname+location.search);draw()},
  async copy(_,b){try{await navigator.clipboard.writeText(link());b.textContent='✅ Copied'}catch{b.textContent=link()}},
  sit,bot:i=>act(s=>{if(!s.seats[i])s.seats[i]={name:'Computer '+(i+1),bot:true}}),kick:i=>act(s=>{s.seats[i]=null}),
  rule:()=>act(s=>{s.rule=s.rule==='one'?'team':'one'}),start(){if(S.seats.every(Boolean)&&mine()>=0)act(s=>deal(s,crypto.getRandomValues(new Uint8Array(1))[0]%4))},
@@ -183,7 +185,7 @@ $('app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&
 $('bInv').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('🃏 Rang! Tap to join: '+link()),'_blank');
 $('bHelp').onclick=()=>$('help').showModal();$('bOk').onclick=()=>$('help').close();
 setInterval(()=>{hi();if(room&&S)draw()},9000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cl){if(!conn)cl.reconnect();else hi()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){cl.forEach(c=>c.up||c.reconnect());hi()}});
 addEventListener('hashchange',()=>{const p=parse(location.hash);if(p&&(!room||room.id!==p[2]))enter(p[1],p[2],p[3])});
 const p=parse(location.hash);p?enter(p[1],p[2],p[3]):draw();
 }</script></body></html>
