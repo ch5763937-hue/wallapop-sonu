@@ -182,9 +182,9 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V01</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V02</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
-<div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button></div>
+<div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button><button type="button" id="wapdf">📲 Enviar PDF por WhatsApp</button></div>
 </header>
 <p id="pmsg" role="status" class="meta" style="text-align:center;margin:0 0 8px" hidden></p>
 <section id="home">
@@ -213,6 +213,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <p class="meta" style="text-align:center">Nº PDF: DOC-WLP-359-001 · Sants Mobil 359</p>
 <h2 style="margin:20px 0 8px">📅 Resumen por mes</h2><div id="months"></div>
 <button type="button" class="btn pri" id="backup" style="margin-top:14px">💾 Copia de seguridad</button><p class="meta" id="bkmsg" role="status"></p>
+<button type="button" class="btn" id="restore">📂 Restaurar copia</button><input id="rfile" type="file" accept=".json,application/json" hidden>
 <button type="button" class="btn pri adm" id="preview" style="margin-top:10px">👁 Ver como trabajador</button>
 <button type="button" class="btn adm" id="wkhist" style="margin-top:10px">👷 Movimientos del trabajador</button>
 <div class="box" id="wkbox"><h2>👷 Qué ve el trabajador</h2><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wk_totals" style="width:22px;height:22px;margin:0">Totales del panel</label><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wk_buy" style="width:22px;height:22px;margin:0">Precio de compra y beneficio</label><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wk_stock" style="width:22px;height:22px;margin:0">Stock</label><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wk_credit" style="width:22px;height:22px;margin:0">Crédito</label><p class="meta" id="wkmsg" role="status">Wallet, Historial, borrar y copia: solo el administrador.</p></div>
@@ -279,6 +280,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <p id="err" role="alert" style="color:var(--bad);margin:0"></p>
 <button class="btn pri">Guardar cambios</button>
 <button type="button" class="btn" id="cancel">Cancelar</button>
+<div id="wabox"><b>📲 WhatsApp al cliente</b><button type="button" class="btn wa" id="warc">🧾 Enviar recibo PDF</button><label>Número del cliente (no se guarda)<input id="wanum" type="tel" inputmode="tel" autocomplete="off" placeholder="600 000 000"></label><button type="button" class="btn wa" id="wamsg">💬 Abrir chat con mensaje</button><p class="meta" id="waerr" role="status"></p></div>
 <button type="button" class="btn" id="rcpt">🧾 Recibo PDF</button>
 <button type="button" class="btn" id="ret">↩ Devolución (vuelve al stock)</button>
 <button type="button" class="btn bad" id="del">Eliminar venta</button>
@@ -327,7 +329,7 @@ let col=null,rows=[],filter='all',editing=null,armed=false,scol=null,items=[],se
 const eur=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'});
 const cents=n=>Math.round(n*100);
 const sum=(a,f)=>a.reduce((t,r)=>t+cents(f(r)),0)/100;
-const profit=r=>(cents(r.sell)-cents(r.buy))/100;
+const profit=r=>r.buy>0?(cents(r.sell)-cents(r.buy))/100:0; // sin precio de compra no hay beneficio conocido
 const signed=n=>(n>0?'+':'')+eur(n);
 const day=d=>d?d.split('-').reverse().join('/'):'';
 const now=()=>new Date().toTimeString().slice(0,5);
@@ -912,7 +914,7 @@ const table=(title,color,data,swap)=>{const box=el2('div',undefined,'wt');box.st
   const t=el2('table'),head=t.createTHead().insertRow();for(const x of ['#',swap?'Tipo':'Fecha','Modelo','€'])head.append(el2('th',x));
   const body=t.createTBody(),term=q2.value.trim().toLowerCase();
   data.forEach((d,i)=>{if(term&&!d.name.toLowerCase().includes(term))return;const tr=body.insertRow(),day_=d.date?d.date.slice(8,10)+'/'+d.date.slice(5,7):'-';
-    for(const x of [i+1,swap?d.t+' '+day_:day_,d.name+(d.n>1?' ×'+d.n:''),d.v>0?eur(d.v):'-'])tr.append(el2('td',String(x)));tr.onclick=()=>openRef(d)});
+    for(const x of [i+1,swap?d.t+' '+day_:day_,d.name+(d.n>1?' ×'+d.n:''),d.v>0?eur(d.v):'-'])tr.append(el2('td',String(x)));const noBuy=d.kind==='sale'?!(d.cost>0):!(d.v>0),lack=[noBuy?'⚠️ Falta precio de compra':'',d.date?'':'⚠️ Falta fecha'].filter(Boolean);for(const x of lack)tr.cells[2].append(el2('div',x,'lack'));tr.onclick=()=>openRef(d)});
   const f=t.createTFoot().insertRow(),c=el2('td','Total: '+cnt(data));c.colSpan=3;if(swap){c.colSpan=4;c.textContent='⬇️ '+eur(tot(data.filter(d=>d.t==='⬇️')))+'  ·  ⬆️ '+eur(tot(data.filter(d=>d.t==='⬆️')));f.append(c)}else f.append(c,el2('td',eur(tot(data))));
   box.append(t);return box};
 let sig='';
@@ -973,6 +975,7 @@ const D={ // Spanish: [English, Urdu]
 'Resumen total':['Total summary','کل خلاصہ'],'1. Compra':['1. Bought','1. خرید'],'2. Venta':['2. Sold','2. فروخت'],'Coste Total':['Total cost','کل لاگت'],'📅 Resumen por mes':['📅 Monthly summary','📅 ماہانہ خلاصہ'],
 '💾 Copia de seguridad':['💾 Backup','💾 بیک اپ'],'🚪 Cerrar sesión':['🚪 Log out','🚪 لاگ آؤٹ'],
 '🛍️ Comprado (en stock)':['🛍️ Bought (in stock)','🛍️ خریداری (اسٹاک میں)'],'✅ Vendido':['✅ Sold','✅ فروخت'],'🔄 Intercambio':['🔄 Exchange','🔄 تبادلہ'],'Recibido (en stock)':['Received (in stock)','وصول (اسٹاک میں)'],'Vendido':['Sold','فروخت'],'Nada todavía':['Nothing yet','ابھی کچھ نہیں'],
+'⚠️ Falta precio de compra':['⚠️ No buy price','⚠️ خرید قیمت نہیں'],'⚠️ Falta fecha':['⚠️ No date','⚠️ تاریخ نہیں'],'📲 Enviar PDF por WhatsApp':['📲 Send PDF by WhatsApp','📲 PDF واٹس ایپ پر بھیجیں'],'📲 WhatsApp al cliente':['📲 WhatsApp to customer','📲 گاہک کو واٹس ایپ'],'🧾 Enviar recibo PDF':['🧾 Send receipt PDF','🧾 رسید PDF بھیجیں'],'Número del cliente (no se guarda)':['Customer number (not saved)','گاہک کا نمبر (محفوظ نہیں ہوتا)'],'💬 Abrir chat con mensaje':['💬 Open chat with message','💬 پیغام کے ساتھ چیٹ کھولیں'],'📂 Restaurar copia':['📂 Restore backup','📂 بیک اپ بحال کریں'],'Añadir solo lo que falta':['Add only what is missing','صرف جو کم ہے وہ ڈالیں'],'Volver a los datos de la copia':['Go back to the backup data','بیک اپ والا ڈیٹا واپس لائیں'],
 'Guardar':['Save','محفوظ کریں'],'Cancelar':['Cancel','منسوخ'],'Eliminar':['Delete','ڈیلیٹ'],'Añadir al stock':['Add to stock','اسٹاک میں ڈالیں'],'Editar stock':['Edit stock','اسٹاک بدلیں'],'PDF guardado.':['PDF saved.','PDF محفوظ ہو گئی۔']};
 const low=new Map(Object.entries(D).map(([k,v])=>[k.toLowerCase(),v]));
 const P=[[/^(⚠️ |📅 )Comprado: (\S+ · \d+) días?$/,'Bought:','خرید:'],[/^(\d\. )?Beneficio( \(.*\))$/i,'Profit','منافع'],[/^(\d\. )?Recibidos( \(.*\))$/i,'Received','وصول'],[/^(\d\. )?Pendientes( \(.*\))$/i,'Pending','باقی'],[/^()Todas( \(.*\))$/,'All','سب'],[/^()Total vendido(: .*)$/,'Total sold','کل فروخت'],[/^()Total(: .*)$/,'Total','کل']];
@@ -993,6 +996,83 @@ const inc=pick('wpinc',[['1',names()[0]],['0',names()[1]]],localStorage.getItem(
 const mon=[];const now=new Date();for(let d=new Date(now.getFullYear(),now.getMonth(),1);d>=new Date(2026,9,1);d.setMonth(d.getMonth()-1)){const v=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');mon.push([v,'📅 '+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()])}
 pick('wpmonth',mon,mon[0][0],()=>{});
 document.getElementById('pmsg').before(bar);walk(document.body);
+});
+</script>
+<style>
+.lack{display:table;margin-top:5px;padding:2px 8px;border-radius:99px;background:#fdecc8;color:#7a4300;font-weight:700;font-size:11.5px}
+.hd .hb{flex-wrap:wrap}.hd .hb #pdf{flex:1 1 0;min-width:0}#wapdf{flex:1 0 100%!important;background:#128c4a!important;color:#fff!important;min-height:48px}
+#wabox{border:2px solid #128c4a;border-radius:14px;padding:12px;margin:14px 0 4px}#wabox .btn{margin-top:10px}#wabox label{margin-top:12px}
+.btn.wa{background:#128c4a;color:#fff;border-color:#128c4a}
+</style>
+<dialog id="rd"><h2>📂 Restaurar copia</h2><p id="rinfo" style="white-space:pre-line;margin:0 0 10px"></p>
+<button type="button" class="btn pri" id="radd">Añadir solo lo que falta</button>
+<button type="button" class="btn bad" id="rall">Volver a los datos de la copia</button>
+<button type="button" class="btn" id="rno">Cancelar</button><p id="rerr" role="alert" style="color:var(--bad);margin:8px 0 0"></p></dialog>
+<script>
+// V02: WhatsApp + restaurar copia
+addEventListener('DOMContentLoaded',()=>{
+const admin=()=>{if(isWorker()){no();return false}return true};
+// Opens the phone's share sheet (WhatsApp is chosen there). On a computer the PDF is downloaded instead.
+async function sendPdf(blob,name,tell){
+  const f=new File([blob],name,{type:'application/pdf'});
+  if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f]});tell('');return}catch(e){if(e.name==='AbortError'){tell('');return}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+  tell('PDF descargado. Adjúntalo en WhatsApp.');
+}
+$('wapdf').onclick=()=>{if(!admin())return;
+  if(!col||(!rows.length&&!items.length)){say('Todavía no hay datos cargados. Espera un momento.');return}
+  try{sendPdf(report(),'Sants-Mobil-359-Wallapop-'+today()+'.pdf',say)}catch(e){say('No se ha creado el PDF. Inténtalo otra vez.')}};
+// Customer receipt: never shows the purchase price or the profit.
+function receiptPdf(r){
+  const W=874,H=1240,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F=(z,b)=>g.font=(b?'bold ':'')+z+'px -apple-system,Arial,sans-serif';
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#0d1326';g.fillRect(0,0,W,210);
+  g.fillStyle='#fff';F(46,1);g.fillText('SANTS MOBIL 359',50,82);F(23);g.fillStyle='#c9cfdd';
+  g.fillText('Carrer de Sants 359 Local 2, 08028 Barcelona',50,126);g.fillText('WhatsApp: +34 657 43 21 02',50,162);
+  g.fillStyle='#111';F(34,1);g.fillText('Recibo',50,276);F(22);g.fillStyle='#667';g.fillText('No es factura',50,310);
+  let y=375;const row=(k,v)=>{if(!v)return;F(22);g.fillStyle='#667';g.fillText(k,50,y);y+=36;F(29,1);g.fillStyle='#111';
+    let line='';for(const w of String(v).split(' ')){const n=line?line+' '+w:w;if(line&&g.measureText(n).width>W-100){g.fillText(line,50,y);y+=38;line=w}else line=n}g.fillText(line,50,y);y+=52};
+  const k=linked(r.id);
+  row('Referencia',r.code);row('Fecha',day(r.date));row('Cliente',k&&k.name);row('Artículo',r.name);row('IMEI',r.imei);row('Estado',r.cond);row('Batería',r.bat?r.bat+'%':'');
+  g.fillStyle='#e9f5ee';g.fillRect(50,y,W-100,96);g.fillStyle='#14532d';F(30,1);g.fillText('Total',76,y+60);g.textAlign='right';F(38,1);g.fillText(eur(+r.sell||0),W-76,y+62);g.textAlign='left';y+=140;
+  if(k){row('Pagado',eur(paidOf(k)));row('Pendiente',eur(owed(k)))}
+  F(22);g.fillStyle='#667';g.fillText('Gracias por tu compra.',50,H-60);
+  return pdfFromCanvases([c]);
+}
+const waSay=t=>{$('waerr').textContent=t};
+$('warc').onclick=()=>{const r=editing;if(!r)return;sendPdf(receiptPdf(r),'Recibo '+r.code.replace(/[^\w-]/g,'')+' '+(r.date||today())+'.pdf',waSay)};
+$('wamsg').onclick=()=>{const r=editing;if(!r)return;let n=$('wanum').value.replace(/[^0-9+]/g,'');
+  if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('+'))n=n.slice(1);else if(n.length===9)n='34'+n;
+  if(!/^\d{10,15}$/.test(n)){waSay('Escribe un número válido (9 cifras, o con prefijo).');return}
+  const k=linked(r.id),rest=k?owed(k):0;waSay('');
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent('Hola, te escribimos de Sants Mobil 359.\nArtículo: '+r.name+'\nPrecio: '+eur(+r.sell||0)+(rest>0?'\nPendiente: '+eur(rest):'')+'\n¡Gracias!'),'_blank','noopener')};
+const before=open_;open_=r=>{$('wabox').hidden=!r;$('wanum').value='';const k=r&&linked(r.id);if(k&&k.phone)$('wanum').value=k.phone;waSay('');before(r)};
+// Restore: checks the file, shows what would change, asks for the PIN, never deletes.
+const SETS=[['ventas','Ventas',()=>raw.ventas,()=>rows],['stock','Stock',()=>raw.stock2,()=>items],['credit','Créditos',()=>ccol,()=>credits],['client','Clientes',()=>klcol,()=>clients],['wallet','Wallet',()=>wcol,()=>moves]];
+let plan=null;
+const fine=(k,x)=>x&&typeof x==='object'&&typeof x.id==='string'&&x.id&&(k==='ventas'?typeof x.code==='string'&&typeof x.name==='string'&&typeof x.date==='string'&&isFinite(x.sell)&&isFinite(x.buy):k==='stock'?typeof x.name==='string'&&isFinite(x.buy)&&isFinite(x.qty):k==='credit'?typeof x.name==='string'&&typeof x.date==='string'&&isFinite(x.total):k==='client'?typeof x.name==='string':isFinite(x.amt)&&typeof x.date==='string');
+$('restore').onclick=()=>{if(!admin())return;if(!ready||!col||!ccol){$('bkmsg').textContent='Los datos todavía se están cargando.';return}$('rfile').value='';$('rfile').click()};
+$('rfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('rerr').textContent='';
+  try{const j=JSON.parse(await f.text());if(!Array.isArray(j.ventas)||!Array.isArray(j.stock))throw 0;
+    plan=[];const lines=[];
+    for(const [k,name,ref,cur] of SETS){const list=j[k]||[];if(!Array.isArray(list)||!list.every(x=>fine(k,x)))throw 0;
+      const have=new Map(cur().map(x=>[x.id,x]));let a=0,c=0;
+      for(const x of list){const o=have.get(x.id),d=data(x);if(!o){a++;plan.push([k,ref,x.id,d,true])}else if(norm(data(o))!==norm(d)){c++;plan.push([k,ref,x.id,d,false])}}
+      if(list.length)lines.push(name+': '+list.length+' en la copia · '+a+' faltan aquí · '+c+' distintos')}
+    const add=plan.filter(p=>p[4]).length;
+    $('rinfo').textContent='Copia del '+new Date(j.fecha).toLocaleString('es-ES')+'\n\n'+lines.join('\n')+'\n\n'+(plan.length?'Antes de seguir, haz una copia de los datos de hoy. No se borra nada, pero un producto que ya vendiste puede volver a salir en el stock.':'Todo está igual que en la copia. No hay nada que restaurar.');
+    $('radd').hidden=!add;$('rall').hidden=!plan.length||add===plan.length;$('rd').showModal();
+  }catch(x){$('bkmsg').textContent='Este archivo no es una copia válida. No se ha cambiado nada.'}};
+async function run(list,label){
+  if(!await askPin(label+' ('+list.length+')'))return;
+  $('radd').disabled=$('rall').disabled=true;let done=0;
+  try{for(const [,ref,id,d] of list){await ref().doc(id).set(d);done++}
+    $('rd').close();$('bkmsg').textContent='Copia restaurada ✓ '+done+' registros.'}
+  catch(e){$('rerr').textContent='Se ha parado: '+done+' de '+list.length+' restaurados. Vuelve a elegir el archivo para seguir.'}
+  finally{$('radd').disabled=$('rall').disabled=false}}
+$('radd').onclick=()=>run(plan.filter(p=>p[4]),'Añadir lo que falta');
+$('rall').onclick=()=>run(plan,'Volver a la copia');
+$('rno').onclick=()=>$('rd').close();
 });
 </script>
 </body>
