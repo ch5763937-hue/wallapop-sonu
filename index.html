@@ -182,7 +182,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V02</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V03</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button><button type="button" id="wapdf">📲 Enviar PDF por WhatsApp</button></div>
 </header>
@@ -976,6 +976,7 @@ const D={ // Spanish: [English, Urdu]
 '💾 Copia de seguridad':['💾 Backup','💾 بیک اپ'],'🚪 Cerrar sesión':['🚪 Log out','🚪 لاگ آؤٹ'],
 '🛍️ Comprado (en stock)':['🛍️ Bought (in stock)','🛍️ خریداری (اسٹاک میں)'],'✅ Vendido':['✅ Sold','✅ فروخت'],'🔄 Intercambio':['🔄 Exchange','🔄 تبادلہ'],'Recibido (en stock)':['Received (in stock)','وصول (اسٹاک میں)'],'Vendido':['Sold','فروخت'],'Nada todavía':['Nothing yet','ابھی کچھ نہیں'],
 '⚠️ Falta precio de compra':['⚠️ No buy price','⚠️ خرید قیمت نہیں'],'⚠️ Falta fecha':['⚠️ No date','⚠️ تاریخ نہیں'],'📲 Enviar PDF por WhatsApp':['📲 Send PDF by WhatsApp','📲 PDF واٹس ایپ پر بھیجیں'],'📲 WhatsApp al cliente':['📲 WhatsApp to customer','📲 گاہک کو واٹس ایپ'],'🧾 Enviar recibo PDF':['🧾 Send receipt PDF','🧾 رسید PDF بھیجیں'],'Número del cliente (no se guarda)':['Customer number (not saved)','گاہک کا نمبر (محفوظ نہیں ہوتا)'],'💬 Abrir chat con mensaje':['💬 Open chat with message','💬 پیغام کے ساتھ چیٹ کھولیں'],'📂 Restaurar copia':['📂 Restore backup','📂 بیک اپ بحال کریں'],'Añadir solo lo que falta':['Add only what is missing','صرف جو کم ہے وہ ڈالیں'],'Volver a los datos de la copia':['Go back to the backup data','بیک اپ والا ڈیٹا واپس لائیں'],
+'📲 Avisar por WhatsApp':['📲 Notify by WhatsApp','📲 واٹس ایپ پر اطلاع دیں'],'Ahora no':['Not now','ابھی نہیں'],'Número que recibe el aviso':['Number that gets the notice','اطلاع کس نمبر پر جائے'],'✅ Venta guardada':['✅ Sale saved','✅ فروخت محفوظ ہو گئی'],'✅ Compra guardada':['✅ Purchase saved','✅ خرید محفوظ ہو گئی'],'✅ Intercambio guardado':['✅ Exchange saved','✅ تبادلہ محفوظ ہو گیا'],
 'Guardar':['Save','محفوظ کریں'],'Cancelar':['Cancel','منسوخ'],'Eliminar':['Delete','ڈیلیٹ'],'Añadir al stock':['Add to stock','اسٹاک میں ڈالیں'],'Editar stock':['Edit stock','اسٹاک بدلیں'],'PDF guardado.':['PDF saved.','PDF محفوظ ہو گئی۔']};
 const low=new Map(Object.entries(D).map(([k,v])=>[k.toLowerCase(),v]));
 const P=[[/^(⚠️ |📅 )Comprado: (\S+ · \d+) días?$/,'Bought:','خرید:'],[/^(\d\. )?Beneficio( \(.*\))$/i,'Profit','منافع'],[/^(\d\. )?Recibidos( \(.*\))$/i,'Received','وصول'],[/^(\d\. )?Pendientes( \(.*\))$/i,'Pending','باقی'],[/^()Todas( \(.*\))$/,'All','سب'],[/^()Total vendido(: .*)$/,'Total sold','کل فروخت'],[/^()Total(: .*)$/,'Total','کل']];
@@ -1073,6 +1074,107 @@ async function run(list,label){
 $('radd').onclick=()=>run(plan.filter(p=>p[4]),'Añadir lo que falta');
 $('rall').onclick=()=>run(plan,'Volver a la copia');
 $('rno').onclick=()=>$('rd').close();
+});
+</script>
+<style>
+.sug{border:2px solid var(--accent);border-radius:14px;margin:8px 0 4px;max-height:330px;overflow-y:auto;background:var(--card,#fff)}
+.sug .sh{position:sticky;top:0;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;padding:7px 12px}
+.sug button{display:block;width:100%;text-align:left;padding:12px;min-height:46px;border:0;border-bottom:1px solid #8883;background:none;color:inherit;font-size:15px}
+#av{border:0}#av .txt{white-space:pre-line;background:#e2f6e9;color:#0f3d23;border-radius:14px;padding:14px;margin:10px 0 14px;font-weight:600}
+</style>
+<div class="box" id="aubox"><h2>🔔 Aviso automático por WhatsApp <span id="aust" style="display:block;margin-top:4px">⚪ Sin activar</span></h2>
+<label>Mi número<input id="aun" type="tel" inputmode="tel" autocomplete="off" placeholder="600 000 000"></label>
+<label style="display:block;margin-top:10px">Clave de CallMeBot<input id="auk" autocomplete="off" placeholder="123456"></label>
+<label style="display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px"><input type="checkbox" id="aup" style="width:22px;height:22px;margin:0">Incluir precios en el aviso</label>
+<button type="button" class="btn wa" id="aus">Guardar y probar</button><button type="button" class="btn" id="auoff" hidden>Desactivar</button>
+<p class="meta" id="auer" role="status"></p><p class="meta">Los avisos pasan por CallMeBot, un servicio externo. <a href="https://www.callmebot.com/?p=4333" target="_blank" rel="noopener">Cómo conseguir la clave</a></p></div>
+<dialog id="av"><h2 id="avt"></h2><div class="txt" id="avm"></div>
+<label>Número que recibe el aviso<input id="avn" type="tel" inputmode="tel" autocomplete="off" placeholder="600 000 000"></label>
+<p class="meta">Se guarda solo en este teléfono. Vacío: eliges el contacto o grupo en WhatsApp.</p><p id="ave" role="alert" style="color:var(--bad);margin:0"></p>
+<button type="button" class="btn wa" id="avs">📲 Avisar por WhatsApp</button><button type="button" class="btn" id="avx">Ahora no</button></dialog>
+<script>
+// V03: catálogo de modelos + aviso de compra/venta
+addEventListener('DOMContentLoaded',()=>{
+$('backup').before($('aubox'));
+// model | storage | colours. iPhone: support.apple.com/es-es/108044. Galaxy: samsung.com
+const S22='Phantom Black,Phantom White,Green,Pink Gold,Graphite,Sky Blue,Cream,Violet,Bora Purple',S23='Phantom Black,Cream,Green,Lavender,Graphite,Lime',S24='Onyx Black,Marble Gray,Cobalt Violet,Amber Yellow,Jade Green,Sapphire Blue,Sandstone Orange',S25='Icyblue,Navy,Silver Shadow,Mint,Blueblack,Coralred,Pinkgold',S26='Cobalt Violet,Sky Blue,Black,White,Silver Shadow,Pink Gold';
+const P18='Negro,Plata,Azul Glacial (Glacier),Burdeos',P17='Plata,Naranja Cósmico,Azul Oscuro',T16='Titanio Negro,Titanio Blanco,Titanio Natural,Titanio Desierto',T15='Titanio Negro,Titanio Blanco,Titanio Azul,Titanio Natural',N16='Negro,Blanco,Rosa,Verde Azulado,Azul Ultramar',N15='Negro,Azul,Verde,Amarillo,Rosa',P14='Plata,Oro,Negro Espacial,Morado Oscuro',N14='Medianoche,Blanco Estrella,Rojo,Azul,Morado,Amarillo',P13='Grafito,Oro,Plata,Azul Sierra,Verde Alpino',N13='Rojo,Blanco Estrella,Medianoche,Azul,Rosa,Verde',P12='Plata,Grafito,Oro,Azul Pacífico',N12='Negro,Blanco,Rojo,Verde,Azul,Morado',P11='Plata,Gris Espacial,Oro,Verde Noche';
+const a='128GB,256GB,512GB',b='256GB,512GB,1TB',c='128GB,256GB,512GB,1TB',d='256GB,512GB,1TB,2TB',e='256GB,512GB',f='64GB,128GB,256GB',h='64GB,256GB,512GB',l='128GB,256GB';
+const M=[['iPhone 18 Pro Max',d,P18],['iPhone 18 Pro',d,P18],['iPhone Duo',d,'Cielo Nocturno,Blanco Estelar'],['iPhone 17 Pro Max',d,P17],['iPhone 17 Pro',b,P17],['iPhone 17',e,'Negro,Blanco,Azul Neblina,Verde Salvia,Lavanda'],['iPhone 17e',e,'Negro,Blanco,Rosa Palo'],['iPhone Air',b,'Negro Espacial,Blanco Nube,Dorado Claro,Azul Cielo'],
+['iPhone 16 Pro Max',b,T16],['iPhone 16 Pro',c,T16],['iPhone 16 Plus',a,N16],['iPhone 16',a,N16],['iPhone 16e',a,'Negro,Blanco'],['iPhone 15 Pro Max',b,T15],['iPhone 15 Pro',c,T15],['iPhone 15 Plus',a,N15],['iPhone 15',a,N15],['iPhone 14 Pro Max',c,P14],['iPhone 14 Pro',c,P14],['iPhone 14 Plus',a,N14],['iPhone 14',a,N14],
+['iPhone 13 Pro Max',c,P13],['iPhone 13 Pro',c,P13],['iPhone 13',a,N13],['iPhone 13 mini',a,N13],['iPhone 12 Pro Max',a,P12],['iPhone 12 Pro',a,P12],['iPhone 12',f,N12],['iPhone 12 mini',f,N12],['iPhone 11 Pro Max',h,P11],['iPhone 11 Pro',h,P11],['iPhone 11',f,'Malva,Verde,Amarillo,Negro,Blanco,Rojo'],['iPhone SE (3.ª gen)',f,'Rojo,Blanco Estrella,Medianoche'],['iPhone SE (2.ª gen)',f,'Blanco,Negro,Rojo'],
+['Samsung Galaxy S26 Ultra',b,S26],['Samsung Galaxy S26+',e,S26],['Samsung Galaxy S26',e,S26],['Samsung Galaxy S26 FE',l,'Pistacho,Arándano,Grafito'],
+['Samsung Galaxy S25 Ultra',b,'Titanium Silverblue,Titanium Black,Titanium Gray,Titanium Whitesilver,Titanium Jetblack,Titanium Jadegreen,Titanium Pinkgold'],['Samsung Galaxy S25 Edge',e,'Titanium Icyblue,Titanium Jetblack,Titanium Silver'],['Samsung Galaxy S25+',e,S25],['Samsung Galaxy S25',a,S25],['Samsung Galaxy S25 FE',a,'Icyblue,Jetblack,Navy,White'],
+['Samsung Galaxy S24 Ultra',b,'Titanium Black,Titanium Gray,Titanium Violet,Titanium Yellow,Titanium Blue,Titanium Green,Titanium Orange'],['Samsung Galaxy S24+',e,S24],['Samsung Galaxy S24',a,S24],['Samsung Galaxy S24 FE',a,'Blue,Graphite,Mint,Gray,Yellow'],
+['Samsung Galaxy S23 Ultra',b,S23+',Sky Blue,Red'],['Samsung Galaxy S23+',e,S23],['Samsung Galaxy S23',a,S23],['Samsung Galaxy S23 FE',l,'Mint,Cream,Graphite,Purple,Indigo,Tangerine'],
+['Samsung Galaxy S22 Ultra',c,'Phantom Black,Phantom White,Burgundy,Green,Graphite,Red,Sky Blue'],['Samsung Galaxy S22+',l,S22],['Samsung Galaxy S22',l,S22],
+['Samsung Galaxy Z Fold8 Ultra',b,'Violeta Nocturno,Grafito,Blanco,Verde Nocturno'],['Samsung Galaxy Z Fold8',b,'Lavanda,Grafito,Blanco,Pistacho'],['Samsung Galaxy Z Flip8',e,'Rosa,Crema,Grafito,Menta'],['Samsung Galaxy Z Fold7',b,'Blue Shadow,Silver Shadow,Jet Black,Mint'],['Samsung Galaxy Z Flip7',e,'Blue Shadow,Jet Black,Coral Red,Mint'],['Samsung Galaxy Z Flip7 FE',l,'Black,White'],['Samsung Galaxy Z Fold6',b,'Silver Shadow,Pink,Navy,Crafted Black,White'],['Samsung Galaxy Z Flip6',e,'Blue,Silver Shadow,Yellow,Mint,Crafted Black,White,Peach'],
+['Samsung Galaxy A57',a,'Azul Oscuro,Gris,Azul Claro,Lila'],['Samsung Galaxy A56',l,'Graphite,Light Gray,Olive,Pink'],['Samsung Galaxy A55',l,'Navy,Ice Blue,Lilac,Lemon'],['Samsung Galaxy A37',l,'Verde Oscuro,Gris,Lavanda,Blanco'],['Samsung Galaxy A36',l,'Lavender,Black,White,Lime'],['Samsung Galaxy A35',l,'Navy,Ice Blue,Lilac,Lemon'],['Samsung Galaxy A26',l,'Black,White,Mint,Peach Pink']];
+// Models whose exact colours are not checked: offered by GB, then with common colours. brand | GB | names
+const HI='256GB,512GB,1TB',MID='128GB,256GB,512GB',LOW='64GB,128GB,256GB';
+const G=[['Samsung Galaxy',LOW,'A27,A18,A17,A16,A08,A07s,A07,A06'],['Samsung Galaxy',MID,'M56,M55,M35,XCover 7 Pro,XCover 7'],
+['Xiaomi',HI,'18 Pro Max,18 Pro,18,18 Fold,17 Ultra,17 Max,17 Pro Max,17 Pro,17,17T Pro,17T,15 Ultra,15,15T Pro,15T,14T Pro,14T'],
+['Xiaomi Redmi',MID,'Note 18 Pro Max,Note 18 Pro,Note 18,Note 17 Pro Max,Note 17 Pro,Note 17,Note 15 Pro+,Note 15 Pro,Note 15,Note 14 Pro+,Note 14 Pro,Note 14'],['Xiaomi Redmi',LOW,'17,17C,15,15C,15A,A7 Pro,A5'],
+['Xiaomi POCO',HI,'F9 Ultra,F9 Pro,F8 Ultra,F8 Pro,F7 Ultra,F7 Pro,F7,X8 Pro Max,X8 Pro,X8 Power,X8s,X8,X7 Pro,X7'],['Xiaomi POCO',LOW,'M8 Pro,M8 Power,M8,M8s,M7 Plus,M7,C85,C81 Pro,C81,C71'],
+['Honor',HI,'Magic 9 Pro Max,Magic 9 Super,Magic 9,Magic V6,Magic V5,Magic 8 Pro Air,Magic 8 Pro,Magic 8,Magic 7 Pro,700 Pro,700,600 Pro,600,400 Pro,400,Robot Phone'],['Honor',MID,'Magic 8 Lite,Magic 7 Lite,600 Lite,600 Smart,500 Smart,400 Lite,400 Smart,X9e Pro,X9d,X9c,X8e,X8d,X8c,X7e,X7d,X6c,X5d Plus,X5d'],
+['Google Pixel',HI,'11 Pro Fold,11 Pro XL,11 Pro,11,10 Pro Fold,10 Pro XL'],['Google Pixel',c,'10 Pro,10,10a,9 Pro XL,9 Pro,9,9a,8 Pro,8,8a'],
+['OPPO',HI,'Find X10 Pro Max,Find X10,Find X9 Ultra,Find X9 Pro,Find X9s,Find X9,Reno 16 Pro,Reno 16,Reno 15 Pro Max,Reno 15 Pro,Reno 15,Reno 14 Pro,Reno 14'],['OPPO',MID,'Reno 16 F,Reno 15 F,Reno 14 F,A7 Pro Max,A7 Pro,A6 Pro,A6,A6x'],
+['Realme',MID,'GT 8 Pro,GT 7 Pro,GT 7,16 Pro+,16 Pro,16,16T,15 Pro,15,15T,14 Pro+,14 Pro,14,Note 70'],['Realme',LOW,'C100,C85 Pro,C85,C75,C71'],
+['Motorola',MID,'Signature,Razr 70 Ultra,Razr 70 Plus,Razr 70,Razr 60 Ultra,Razr 60,Edge 70 Max,Edge 70 Pro+,Edge 70 Pro,Edge 70 Fusion,Edge 70 Neo,Edge 70,Edge 60 Pro,Edge 60 Fusion,Edge 60 Neo,Edge 60'],['Motorola',LOW,'Moto G87,Moto G86,Moto G77,Moto G67,Moto G57 Power,Moto G56,Moto G47,Moto G37 Power,Moto G37,Moto G17 Power,Moto G17,Moto G06 Power,Moto G06'],
+['Nothing Phone',MID,'(4a) Pro,(4a),(3),(3a) Pro,(3a),(2a) Plus,(2a)'],['OnePlus',HI,'15,15R,13,13R,Nord 5,Nord CE5,Nord 4'],['Huawei',HI,'Pura 90 Pro Max,Pura 80 Ultra,Pura 80 Pro,Pura 80,Mate X6,Nova 14 Pro,Nova 14'],['Vivo',HI,'X300 Ultra,X300 Pro,X300,X200 Pro,V60,V50']];
+const GC='Negro,Blanco,Gris,Azul,Verde,Rojo,Rosa,Morado,Plata,Dorado,Naranja,Amarillo'.split(',');
+const SY=[['negro','black medianoche'],['black','negro'],['blanco','white'],['white','blanco'],['azul','blue'],['blue','azul'],['navy','azul blue'],['verde','green'],['green','verde'],['mint','verde menta'],['rojo','red product'],['red','rojo'],['plata','silver'],['silver','plata'],['oro','gold'],['gold','oro'],['dorado','gold oro'],['gris','gray grey'],['gray','gris grey'],['grafito','graphite'],['graphite','grafito'],['morado','purple violeta'],['purple','morado'],['violet','violeta morado'],['lavender','lavanda morado'],['malva','purple morado'],['rosa','pink'],['pink','rosa'],['amarillo','yellow'],['yellow','amarillo'],['naranja','orange'],['orange','naranja'],['cósmico','cosmic'],['burdeos','burgundy borgoña rojo'],['medianoche','midnight negro black'],['titanio','titanium'],['titanium','titanio'],['cream','crema'],['oscuro','deep dark'],['cielo','sky'],['lime','lima'],['coralred','rojo coral'],['icy','azul hielo']];
+const syn=k=>{const low=k.toLowerCase();return SY.filter(x=>low.includes(x[0])).flatMap(x=>flat(x[1]))};
+// "s23ultra256gb" -> s23 ultra 256 gb; one letter + number ("a57", "17e") stays together
+const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\+/g,' plus ').replace(/(\d)([a-z]{2,})/g,'$1 $2').replace(/([a-z]{2,})(\d)/g,'$1 $2').split(/[^a-z0-9]+/).filter(Boolean);
+const wide=ws=>ws.flatMap(w=>/^[a-z]\d+$/.test(w)?[w,w.slice(1)]:[w]);
+const CAT=[];let ord=0;
+const add_=(m,g,k,loose)=>{const mw=flat(m);CAT.push({n:m+' '+g+(k?' '+k:''),base:m+g,loose,k,o:ord,mw,cw:k?[...flat(k),...syn(k)]:[],w:[...wide(mw),...flat(g),g.toLowerCase()]})};
+for(const [m,gs,cs] of M){ord++;for(const g of gs.split(','))for(const k of cs.split(','))add_(m,g,k,false)}
+for(const [br,gs,ns] of G)for(const n of ns.split(',')){ord++;for(const g of gs.split(','))for(const k of ['',...GC])add_(br+' '+n,g,k,true)}
+window.smModels=ord;
+const COMMON=['iphone','samsung','galaxy','xiaomi','redmi','poco','honor','google','pixel','oppo','realme','motorola','moto','nothing','phone','oneplus','huawei','vivo'];
+window.smFind=t=>{const q=flat(t);if(q.join('').length<2)return[];
+  const hit=(z,y,i)=>/^\d/.test(y)&&i<q.length-1?z===y:z.startsWith(y);
+  let r=CAT.filter(x=>q.every((y,i)=>x.w.some(z=>hit(z,y,i))||x.cw.some(z=>y.length>1&&z.startsWith(y))));
+  // unchecked models: show the colours only when one or two versions are left, or a colour was typed
+  const colour=x=>q.some((y,i)=>!x.w.some(z=>hit(z,y,i))),few=new Set(r.filter(x=>x.loose&&!x.k).map(x=>x.base)).size<=2;
+  r=r.filter(x=>!x.loose||!x.k||few||colour(x));
+  return r.map(x=>({x,extra:x.mw.reduce((n,z)=>n+(COMMON.includes(z)||q.some(y=>wide([z]).includes(y))?0:q.some(y=>z.startsWith(y))?.5:1),0)}))
+    .sort((p,s)=>p.extra-s.extra||p.x.o-s.x.o).map(p=>p.x.n)};
+for(const id of ['sn','name','xr','xgn']){
+  const i=$(id),box=el('div','sug');box.hidden=true;i.closest('label').after(box);i.autocomplete='off';i.placeholder='Ej.: S23 Ultra 256';
+  const show=()=>{const r=smFind(i.value),n=i.value.trim();box.replaceChildren();box.hidden=!r.length||r.includes(n);if(box.hidden)return;
+    box.append(el('div','sh',r.length+' opciones'+(r.length>60?' · escribe GB o color':'')));
+    for(const t of r.slice(0,60)){const o=el('button','',t);o.type='button';o.onclick=()=>{i.value=t;box.hidden=true;i.dispatchEvent(new Event('change'))};box.append(o)}box.scrollTop=0};
+  i.addEventListener('input',show);i.closest('dialog').addEventListener('focusin',e=>{if(e.target!==i&&/^(INPUT|SELECT)$/.test(e.target.tagName))box.hidden=true});i.closest('dialog').addEventListener('close',()=>{box.hidden=true});
+}
+// Aviso
+const NK='sm359aviso';let text='',auto=null,acol=null;
+const phone=v=>{let n=v.replace(/[^0-9+]/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('+'))n=n.slice(1);else if(n.length===9)n='34'+n;return n};
+const toast=t=>{const d=el('div','',t);d.style.cssText='position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 14px);z-index:60;background:#128c4a;color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:700;box-shadow:0 6px 20px #0005';document.body.append(d);setTimeout(()=>d.remove(),4500)};
+// The reply of the notice service cannot be read from a web page, so this only knows that the request left the phone.
+const push=m=>fetch('https://api.callmebot.com/whatsapp.php?phone='+auto.n+'&text='+encodeURIComponent(m)+'&apikey='+encodeURIComponent(auto.k),{mode:'no-cors',keepalive:true,referrerPolicy:'no-referrer'});
+const paint=()=>{$('aun').value=auto?'+'+auto.n:'';$('auk').value=auto?auto.k:'';$('aup').checked=!!(auto&&auto.p);$('aust').textContent=auto?'✅ Activado':'⚪ Sin activar';$('auoff').hidden=!auto};
+(async()=>{const db=await window.claude.use('db');acol=db.collection('aviso');acol.onSnapshot(s=>{const d=s.docs.find(x=>x.id==='main');auto=d&&d.data().k?d.data():null;paint()},()=>{$('auer').textContent='No se pudo cargar el aviso automático.'})})();
+$('aus').onclick=async()=>{const n=phone($('aun').value),k=$('auk').value.trim();$('auer').textContent='';
+  if(!/^\d{10,15}$/.test(n)||!/^\w{4,20}$/.test(k)){$('auer').textContent='Revisa el número y la clave.';return}
+  try{await acol.doc('main').set({n,k,p:$('aup').checked})}catch(e){$('auer').textContent='No se pudo guardar.';return}
+  try{await push('✅ Aviso de prueba. Sants Mobil 359');$('auer').textContent='Guardado. Mira tu WhatsApp: el mensaje de prueba puede tardar un poco.'}catch(e){$('auer').textContent='Guardado, pero no se pudo enviar la prueba. Revisa internet.'}};
+$('auoff').onclick=async()=>{try{await acol.doc('main').set({n:'',k:'',p:false});$('auer').textContent='Aviso automático desactivado.'}catch(e){$('auer').textContent='No se pudo desactivar.'}};
+const plain=m=>m.split('\n').filter(x=>!/^(Compra|Precio): /.test(x)).map(x=>x.replace(/ \([^()]*€\)$/,'')).join('\n');
+async function notify(t,m){if(auto){try{await push(auto.p?m:plain(m));toast(t+' · 📲 Aviso enviado');return}catch(e){}}text=m;$('avt').textContent=t;$('avm').textContent=m;$('ave').textContent='';try{$('avn').value=localStorage.getItem(NK)||''}catch(e){}$('av').showModal()}
+const price=n=>eur(+n||0);
+$('avs').onclick=()=>{let n=$('avn').value.replace(/[^0-9+]/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('+'))n=n.slice(1);else if(n.length===9)n='34'+n;
+  if(n&&!/^\d{10,15}$/.test(n)){$('ave').textContent='Escribe un número válido (9 cifras, o con prefijo).';return}
+  try{localStorage.setItem(NK,$('avn').value.trim())}catch(e){}
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank','noopener');$('av').close()};
+$('avx').onclick=()=>$('av').close();
+const oldSave=save;save=async(id,d)=>{const fresh=!editing,ok=await oldSave(id,d);if(ok&&fresh)notify('✅ Venta guardada','🔴 VENDIDO\n'+d.name+'\nPrecio: '+price(d.sell)+'\nFecha: '+day(d.date)+'\nSants Mobil 359');return ok};
+const buyForm=$('sform').onsubmit;$('sform').onsubmit=async e=>{const fresh=!sedit;await buyForm(e);
+  if(fresh&&!$('sd').open)notify('✅ Compra guardada','🟢 MÓVIL NUEVO\n'+$('sn').value.trim()+(+$('sq').value>1?' ×'+$('sq').value:'')+'\nCompra: '+price($('sb').value)+'\nFecha: '+day($('sdt').value)+'\nSants Mobil 359')};
+const xf=$('xform').onsubmit;$('xform').onsubmit=async e=>{const s=$('xg'),given=s.value?s.selectedOptions[0].textContent:$('xgn').value.trim();await xf(e);
+  if(!$('xd').open)notify('✅ Intercambio guardado','🔄 INTERCAMBIO\nEntregado: '+given+' ('+price($('xgv').value)+')\nRecibido: '+$('xr').value.trim()+' ('+price($('xrv').value)+')\nFecha: '+day($('xdt').value)+'\nSants Mobil 359')};
 });
 </script>
 </body>
