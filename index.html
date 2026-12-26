@@ -182,7 +182,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V01</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button></div>
 </header>
@@ -528,7 +528,9 @@ function stockRender(){
   $('su').textContent=a.reduce((t,r)=>t+r.qty,0)+' unidades · '+a.length+' productos';
   const show=a.filter(r=>(r.name+' '+(r.sku||'')+' '+(r.imei||'')).toLowerCase().includes(q));
   $('slist').replaceChildren(...show.map(r=>{const c=el('div','row'),o=el('button','open'),top=el('div','line'),l=el('div'),v=el('button','act','Vender');
-    l.append(el('div','name',r.name),el('div','meta',document.body.classList.contains('nobuy')?r.qty+' unidades'+(r.sell?' · PVP '+eur(r.sell):''):r.qty+' × '+eur(r.buy)+(r.sell?' · PVP '+eur(r.sell):'')));{const n=r.date?Math.round((Date.parse(today())-Date.parse(r.date))/864e5):null,info=[r.bat?'🔋 '+r.bat+'%':'',r.cond||'',r.imei?'IMEI '+r.imei:'',n>=0&&n!==null?'⏳ '+n+' días en stock':''].filter(Boolean).join(' · ');if(info)l.append(el('div','meta',info))}top.append(l,el('div','price',document.body.classList.contains('nobuy')?(r.sell?eur(r.sell):''):eur(r.buy*r.qty)));o.append(top);o.onclick=()=>sopen(r);const ed=el('button','act undo edit','✎ Editar');ed.onclick=()=>sopen(r);
+    l.append(el('div','name',r.name),el('div','meta',document.body.classList.contains('nobuy')?r.qty+' unidades'+(r.sell?' · PVP '+eur(r.sell):''):r.qty+' × '+eur(r.buy)+(r.sell?' · PVP '+eur(r.sell):'')));{const n=r.date?Math.round((Date.parse(today())-Date.parse(r.date))/864e5):null,info=[r.bat?'🔋 '+r.bat+'%':'',r.cond||'',r.imei?'IMEI '+r.imei:''].filter(Boolean).join(' · ');if(info)l.append(el('div','meta',info));
+const old=n!==null&&n>=0,c2_=!old?'#667085':n>=30?'#c0392b':n>=15?'#b45309':'#1f7a50',tag=el('div','',old?(n>=30?'⚠️ ':'📅 ')+'Comprado: '+day(r.date)+' · '+n+(n===1?' día':' días'):'📅 Sin fecha de compra');
+tag.style.cssText='display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px;color:'+c2_+';border:2px solid '+c2_;l.append(tag)}top.append(l,el('div','price',document.body.classList.contains('nobuy')?(r.sell?eur(r.sell):''):eur(r.buy*r.qty)));o.append(top);o.onclick=()=>sopen(r);const ed=el('button','act undo edit','✎ Editar');ed.onclick=()=>sopen(r);
     v.onclick=()=>{open_(null);pick(r)};const two=el('div','two');two.append(v,ed);c.append(o,two);return c}));
   $('smsg').textContent=show.length?'':(a.length?'Nada coincide con la búsqueda.':'No hay stock. Pulsa + para añadir.');
 }
@@ -958,7 +960,7 @@ $('xform').onsubmit=async e=>{e.preventDefault();$('xsave').disabled=true;
 addEventListener('DOMContentLoaded',()=>{
 const D={ // Spanish: [English, Urdu]
 '⬆️ Entrego (vendido)':['⬆️ I give (sold)','⬆️ دیا ہوا (فروخت)'],'⬇️ Recibo (entra al stock)':['⬇️ I receive (to stock)','⬇️ آیا ہوا (اسٹاک میں)'],'Elegir del stock':['Choose from stock','اسٹاک سے چنیں'],'Modelo que entrego':['Model I give','دیا ہوا ماڈل'],'Modelo que recibo':['Model I receive','آیا ہوا ماڈل'],'Precio venta (€)':['Sale price (€)','فروخت قیمت (€)'],'Precio compra (€)':['Buy price (€)','خرید قیمت (€)'],'⬆️ Entregados (vendidos)':['⬆️ Given (sold)','⬆️ دیے ہوئے'],'⬇️ Recibidos':['⬇️ Received','⬇️ آئے ہوئے'],
-'Compras del mes':['Purchases this month','اس مہینے خرید'],'Ventas del mes':['Sales this month','اس مہینے فروخت'],'+ Nueva compra':['+ New purchase','+ نئی خرید'],'+ Nueva venta':['+ New sale','+ نئی فروخت'],'Nueva compra':['New purchase','نئی خرید'],'Batería %':['Battery %','بیٹری %'],'Estado':['Condition','حالت'],'Entrego (del stock)':['I give (from stock)','دے رہا ہوں (اسٹاک سے)'],'Recibo (modelo)':['I receive (model)','لے رہا ہوں (ماڈل)'],'Valor de lo que entrego (€)':['Value I give (€)','دی گئی چیز کی قیمت (€)'],'Valor de lo que recibo (€)':['Value I receive (€)','لی گئی چیز کی قیمت (€)'],'Fecha':['Date','تاریخ'],
+'📅 Sin fecha de compra':['📅 No purchase date','📅 خرید کی تاریخ نہیں'],'Compras del mes':['Purchases this month','اس مہینے خرید'],'Ventas del mes':['Sales this month','اس مہینے فروخت'],'+ Nueva compra':['+ New purchase','+ نئی خرید'],'+ Nueva venta':['+ New sale','+ نئی فروخت'],'Nueva compra':['New purchase','نئی خرید'],'Batería %':['Battery %','بیٹری %'],'Estado':['Condition','حالت'],'Entrego (del stock)':['I give (from stock)','دے رہا ہوں (اسٹاک سے)'],'Recibo (modelo)':['I receive (model)','لے رہا ہوں (ماڈل)'],'Valor de lo que entrego (€)':['Value I give (€)','دی گئی چیز کی قیمت (€)'],'Valor de lo que recibo (€)':['Value I receive (€)','لی گئی چیز کی قیمت (€)'],'Fecha':['Date','تاریخ'],
 'Fecha de compra':['Purchase date','خرید کی تاریخ'],'Fecha de compra (opcional)':['Purchase date (optional)','خرید کی تاریخ (اختیاری)'],
 '🖨️ Imprimir / Guardar PDF':['🖨️ Print / Save PDF','🖨️ PDF محفوظ کریں'],
 'Imprimir / Guardar PDF':['Print / Save PDF','PDF محفوظ کریں'],'Historial':['History','ہسٹری'],'TOTAL COMPRA':['Total bought','کل خرید'],
@@ -973,11 +975,11 @@ const D={ // Spanish: [English, Urdu]
 '🛍️ Comprado (en stock)':['🛍️ Bought (in stock)','🛍️ خریداری (اسٹاک میں)'],'✅ Vendido':['✅ Sold','✅ فروخت'],'🔄 Intercambio':['🔄 Exchange','🔄 تبادلہ'],'Recibido (en stock)':['Received (in stock)','وصول (اسٹاک میں)'],'Vendido':['Sold','فروخت'],'Nada todavía':['Nothing yet','ابھی کچھ نہیں'],
 'Guardar':['Save','محفوظ کریں'],'Cancelar':['Cancel','منسوخ'],'Eliminar':['Delete','ڈیلیٹ'],'Añadir al stock':['Add to stock','اسٹاک میں ڈالیں'],'Editar stock':['Edit stock','اسٹاک بدلیں'],'PDF guardado.':['PDF saved.','PDF محفوظ ہو گئی۔']};
 const low=new Map(Object.entries(D).map(([k,v])=>[k.toLowerCase(),v]));
-const P=[[/^(\d\. )?Beneficio( \(.*\))$/i,'Profit','منافع'],[/^(\d\. )?Recibidos( \(.*\))$/i,'Received','وصول'],[/^(\d\. )?Pendientes( \(.*\))$/i,'Pending','باقی'],[/^()Todas( \(.*\))$/,'All','سب'],[/^()Total vendido(: .*)$/,'Total sold','کل فروخت'],[/^()Total(: .*)$/,'Total','کل']];
+const P=[[/^(⚠️ |📅 )Comprado: (\S+ · \d+) días?$/,'Bought:','خرید:'],[/^(\d\. )?Beneficio( \(.*\))$/i,'Profit','منافع'],[/^(\d\. )?Recibidos( \(.*\))$/i,'Received','وصول'],[/^(\d\. )?Pendientes( \(.*\))$/i,'Pending','باقی'],[/^()Todas( \(.*\))$/,'All','سب'],[/^()Total vendido(: .*)$/,'Total sold','کل فروخت'],[/^()Total(: .*)$/,'Total','کل']];
 let lang=localStorage.getItem('wp_lang')||'es';
 const tr=s=>{const t=s.trim();if(lang==='es'||!t)return s;const i=lang==='en'?0:1;
   const hit=low.get(t.toLowerCase());if(hit)return s.replace(t,hit[i]);
-  for(const [re,en,ur] of P){const m=t.match(re);if(m)return s.replace(t,(m[1]||'')+(i?ur:en)+m[2].replace(/ventas/i,i?'فروخت':'sales'))}return s};
+  for(const [re,en,ur] of P){const m=t.match(re);if(m&&/Comprado/.test(m[0]))return s.replace(t,m[1]+(i?ur:en)+' '+m[2]+(i?' دن':' days'));if(m)return s.replace(t,(m[1]||'')+(i?ur:en)+m[2].replace(/ventas/i,i?'فروخت':'sales'))}return s};
 const node=n=>{if(n.parentElement&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName))return;
   if(n.nodeValue!==n.__out)n.__es=n.nodeValue;const v=tr(n.__es);n.__out=v;if(v!==n.nodeValue)n.nodeValue=v};
 const walk=r=>{if(r.nodeType===3)return node(r);const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)node(n)};
