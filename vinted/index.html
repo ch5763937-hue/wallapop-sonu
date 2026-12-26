@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Sants Mobil 359</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V07</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V08</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button></div>
 </header>
@@ -204,7 +204,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div class="chips"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="paid" aria-pressed="false">Recibidos</button><button type="button" data-f="pend" aria-pressed="false">Pendientes</button></div>
 <div class="chips"><select id="order" aria-label="Orden"><option value="code">Orden: Código</option><option value="date">Orden: Fecha</option><option value="gain">Orden: Beneficio</option><option value="sell">Orden: Venta</option></select><button type="button" id="new">+ Nueva Venta</button><button type="button" id="csv">📥 CSV</button><button type="button" id="reset">↺ Reset</button></div>
 </div>
-<div class="box tbox"><h2>Detalle de ventas e ingresos en cuenta</h2><p class="meta">Toca cualquier estado para anotar la fecha de ingreso en banco (*4434). Desliza la tabla para ver todo.</p>
+<div class="box tbox"><h2>Detalle de ventas e ingresos en cuenta</h2><p class="meta">Haz clic en cualquier estado para actualizar fecha de ingreso en banco (*4434). Desliza la tabla para ver todo.</p>
 <div class="scroll"><table><thead><tr><th>Código</th><th>Artículo y fecha venta</th><th class="or">Precio de compra</th><th>Precio de venta</th><th class="gn">Beneficio</th><th>Recibido en cuenta (*4434)</th></tr></thead>
 <tbody id="list"></tbody><tfoot><tr><td colspan="2">TOTAL</td><td id="fb"></td><td id="fs"></td><td id="fg"></td><td id="fr" style="text-align:left"></td></tr></tfoot></table></div></div>
 <div class="box"><h2>Resumen total</h2><div class="kpi o"><small>1. Compra</small><b id="rb">–</b><em>Coste Total</em></div><div class="kpi bl"><small>2. Venta</small><b id="rs">–</b><em id="rn"></em></div>
@@ -303,14 +303,24 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <p id="lerr" role="alert" style="color:var(--bad);margin:0"></p>
 <button class="btn pri">Guardar cliente</button><button type="button" class="btn" id="lx">Cancelar</button><button type="button" class="btn bad" id="ldel">Eliminar cliente</button></form></dialog>
 <dialog id="hd"><h2>Historial de movimientos</h2><p id="herr" role="alert" style="color:var(--bad);margin:0 0 8px"></p><div id="hl"></div><button type="button" class="btn" id="hx">Cerrar</button></dialog>
+<style>
+#pd{padding:0}#pd .phead{display:flex;justify-content:space-between;align-items:center;padding:18px;color:#fff;background:linear-gradient(90deg,#2e9e6a,#3248c6)}
+#pd .phead h2{margin:0;font-size:19px;color:#fff}#px{background:none;border:0;color:#fff;font-size:28px;line-height:1;padding:0 4px}
+#payform{padding:16px 18px calc(env(safe-area-inset-bottom) + 18px)}#payform .cap{font-size:13px;font-weight:700;text-transform:uppercase;opacity:.7;margin:14px 0 6px;display:block}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:12px 6px;border-radius:12px;border:2px solid #8884;background:none;color:inherit;font:inherit;font-weight:700;font-size:14px}
+#yes[aria-pressed=true]{border-color:#2e9e6a;background:#2e9e6a22;color:#2e9e6a}#no[aria-pressed=true]{border-color:#c0392b;background:#c0392b18;color:#c0392b}
+.foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.foot .btn{width:auto;margin:0;padding:12px 22px}
+</style>
 <dialog id="pd">
+<div class="phead"><h2>Actualizar Estado de Pago</h2><button type="button" id="px" aria-label="Cerrar">×</button></div>
 <form id="payform">
-<h2>¿Cuándo llegó el dinero?</h2>
-<p id="what" style="margin:0 0 12px"></p>
-<div class="two"><label>Fecha de cobro<input id="pdate" type="date" required></label><label>Hora<input id="ptime" type="time"></label></div>
-<p id="perr" role="alert" style="color:var(--bad);margin:0"></p>
-<button class="btn pri">Confirmar cobro</button>
-<button type="button" class="btn" id="pcancel">Cancelar</button>
+<p id="what" style="margin:0"></p><p style="margin:4px 0 0" class="meta">Importe de venta: <b id="pimp"></b></p>
+<span class="cap">Estado del ingreso</span>
+<div class="seg"><button type="button" id="yes">✅ Recibido en cuenta<br>(*4434)</button><button type="button" id="no">⏳ Pendiente de ingreso<br>(*4434)</button></div>
+<div id="pwhen"><label><span class="cap">Fecha de ingreso en banco (*)</span><input id="pdate" type="date"></label>
+<label><span class="cap">Hora (opcional, ej: 13:06h)</span><input id="ptime" type="time"></label></div>
+<p id="perr" role="alert" style="color:var(--bad);margin:8px 0 0"></p>
+<div class="foot"><button type="button" class="btn" id="pcancel">Cancelar</button><button class="btn pri">Guardar</button></div>
 </form>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -357,7 +367,7 @@ function render(){
   $('list').replaceChildren(...show.map(r=>{
     const tr=el('tr'),d=profit(r),ar=el('td','ar'),st=el('td','st '+(r.paid?'ok':'no'));
     const a=el('button');a.type='button';const ic=pic(r.name);ic.style.display='flex';a.append(ic,el('b','',r.name),el('small','','Vendido: '+day(r.date)));a.onclick=()=>open_(r);ar.append(a);
-    const sb_=el('button','',r.paid?'Recibido en cuenta\n(*4434)\n'+day(r.paid)+(r.paidTime?'\n('+r.paidTime+'h)':'')+' ✅  ✏️':'Pendiente de ingreso\n(*4434) ⏳  ✏️');sb_.type='button';sb_.style.whiteSpace='pre-line';sb_.onclick=()=>r.paid?open_(r):pay_(r);st.append(sb_);
+    const sb_=el('button','',r.paid?(r.method==='efectivo'?'Recibido en efectivo:':r.method==='credito'?'Recibido (crédito):':'Recibido en cuenta:')+'\n'+day(r.paid)+(r.paidTime?' ('+r.paidTime+'h)':'')+' ✅'+(r.method==='efectivo'||r.method==='credito'?'':' La Caixa: *4434')+'  ✏️':'Pendiente de ingreso\n(*4434) ⏳  ✏️');sb_.type='button';sb_.style.whiteSpace='pre-line';sb_.onclick=()=>r.paid&&r.method==='credito'?open_(r):pay_(r);sb_.style.minWidth='190px';sb_.style.textAlign='left';st.append(sb_);
     const be=el('td','be',signed(d));be.style.color='var(--'+(d<0?'bad':d>0?'ok':'mute')+')';
     tr.append(el('td','cd',r.code),ar,el('td','bu',eur(r.buy)),el('td','se',eur(r.sell)),be,st);return tr}));
   set('fb',eur(sum(show,r=>r.buy)));set('fs',eur(sum(show,r=>r.sell)));set('fg',signed(sum(show,profit)));
@@ -366,10 +376,12 @@ function render(){
   set('msg',!rows.length?'Todavía no hay ventas. Pulsa + para añadir la primera.':(!$('home').hidden&&!show.length?'Ninguna venta coincide con la búsqueda.':''));
 }
 async function save(id,d){try{await col.doc(id).set(d);$('dlg').close();return true}catch(e){$('err').textContent='No se pudo guardar. Inténtalo otra vez.';return false}}
-let paying=null;
-function pay_(r){const k=linked(r.id);if(r.method==='credito'&&k&&owed(k)>0){openPay(k);return}paying=r;$('perr').textContent='';$('what').textContent=r.name+' · '+eur(r.sell);$('pdate').value=today();$('ptime').value=now();$('pd').showModal()}
-$('pcancel').onclick=()=>$('pd').close();
-$('payform').onsubmit=async e=>{e.preventDefault();try{await col.doc(paying.id).set({...data(paying),paid:$('pdate').value,paidTime:$('ptime').value});$('pd').close()}catch(x){$('perr').textContent='No se pudo guardar. Inténtalo otra vez.'}};
+let paying=null,got=true;
+function seg(v){got=v;$('yes').setAttribute('aria-pressed',v);$('no').setAttribute('aria-pressed',!v);$('pwhen').hidden=!v;$('perr').textContent=''}
+function pay_(r){const k=linked(r.id);if(r.method==='credito'&&k&&owed(k)>0){openPay(k);return}paying=r;$('what').textContent=(r.code||'')+' — '+r.name;$('pimp').textContent=eur(r.sell);$('pdate').value=r.paid||today();$('ptime').value=r.paid?r.paidTime||'':now();seg(true);$('pd').showModal()}
+$('yes').onclick=()=>seg(true);$('no').onclick=()=>seg(false);
+$('pcancel').onclick=$('px').onclick=()=>$('pd').close();
+$('payform').onsubmit=async e=>{e.preventDefault();if(got&&!$('pdate').value){$('perr').textContent='Elige la fecha.';return}try{await col.doc(paying.id).set({...data(paying),paid:got?$('pdate').value:'',paidTime:got?$('ptime').value:''});$('pd').close()}catch(x){$('perr').textContent='No se pudo guardar. Inténtalo otra vez.'}};
 const moon='<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 const sun='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>';
 const root=document.documentElement;
@@ -642,7 +654,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V07',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V08',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -664,7 +676,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V07',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V08',14,y);
   return doc.output('blob');
 }
 const say=t=>{$('pmsg').textContent=t;$('pmsg').hidden=!t};
