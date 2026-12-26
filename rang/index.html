@@ -144,6 +144,7 @@ const drawScr=()=>{let h;
   <div class="g2">${[0,1,2,3].map(i=>{const s=S.seats[i];return`<div class="st ${i%2?'them':'us'}">${s?`<span><i>${av(s)}</i>${esc(s.name)}${s.bot?'':online(s)?' 🟢':' 🔴'}</span>${s.name===me?'':`<button data-a="kick" data-v="${i}" style="background:#0005">❌ Remove</button>`}`:`<button data-a="sit" data-v="${i}">🪑 Sit here</button>${m<0?'':`<button data-a="bot" data-v="${i}" style="background:#0005">🤖 Computer</button>`}`}</div>`}).join('')}</div>
   <p class="note">🔵 Blue is one team, 🟠 orange is the other.</p>
   <button data-a="rule" style="background:#0a7d8c">✋ Pick up when the ${S.rule==='one'?'same player':'same team'} wins 2 in a row<small>Tap to change</small></button>
+  ${full||m<0?'':'<button class="big" data-a="solo" style="background:#8a37c9">🤖 Play now with computer</button>'}
   <button class="big" data-a="start" ${full&&m>=0?'':'disabled style="background:#58777b"'}>${m<0?'🪑 Choose a seat':full?'▶️ Start game':`⏳ Waiting for ${S.seats.filter(s=>!s).length} more`}</button>`}
  if($('scr').dataset.h!==h){$('scr').innerHTML=h;$('scr').dataset.h=h}};
 const drawGame=()=>{const m=mine(),v=m<0?0:m,ps=p=>(p-v+4)%4,u=v%2,[a,b]=[S.sc[u],S.sc[1-u]],cls=p=>p%2?'them':'us',ic=t=>t?'🟠':'🔵',nm=p=>esc(S.seats[p].name);
@@ -157,9 +158,9 @@ const drawGame=()=>{const m=mine(),v=m<0?0:m,ps=p=>(p-v+4)%4,u=v%2,[a,b]=[S.sc[u
  const my=play&&!o&&S.turn===m,L=my?legal(m):[],h=m<0?[]:(S.ph==='call'?S.h[m].slice(0,5):[...S.h[m]]).sort((x,y)=>su(x)-su(y)||rk(y)-rk(x));
  $('hand').innerHTML=h.map(c=>`<button class="card ${col(su(c))} ${my?(L.includes(c)?'ok':'no'):''}" data-a="card" data-v="${c}" aria-label="${rt(rk(c))} ${SN[su(c)]}">${face(c)}</button>`).join('');
  const act=o?o.w:S.turn,tn=nm(act);
- $('msg').innerHTML=S.ph==='end'?'':[m<0?'👀 Table is full, you are watching':'',esc(S.ev||''),o?`👑 ${tn} wins this sir`:S.ph==='call'?(m===S.caller?'':`⏳ ${tn} is picking Rang`):my?'👇 Your turn':`⏳ ${tn}'s turn`].filter(Boolean).join(' • ');
+ $('msg').innerHTML=S.ph==='end'?'':[m<0?'👀 You are watching':'',esc(S.ev||''),o?`👑 ${tn} wins this sir`:S.ph==='call'?(m===S.caller?'':`⏳ ${tn} is picking Rang`):my?'👇 Your turn':`⏳ ${tn}'s turn`].filter(Boolean).join(' • ');
  const away=S.ph!=='end'&&!online(S.seats[act])&&m>=0;
- $('act').innerHTML=(o&&o.w===m?`<button class="big" data-a="done">${o.up?`✋ Pick up ${o.pile} sir - Done`:'✅ Done'}</button>`:'')+(away?`<button data-a="sub" data-v="${act}" style="background:#8a37c9">🔴 ${tn} is away. 🤖 Let computer play</button>`:'')};
+ $('act').innerHTML=(o&&o.w===m?`<button class="big" data-a="done">${o.up?`✋ Pick up ${o.pile} sir - Done`:'✅ Done'}</button>`:'')+(away?`<button data-a="sub" data-v="${act}" style="background:#8a37c9">🔴 ${tn} is away. 🤖 Let computer play</button>`:'')+(m<0?S.seats.map((s,i)=>s.bot?`<button data-a="take" data-v="${i}">🪑 Play in place of 🤖 ${esc(s.name)}</button>`:'').join(''):'')};
 const draw=()=>{const g=room&&me&&S&&S.ph!=='lobby';$('scr').hidden=!!g;$('game').hidden=!g;$('bInv').hidden=!g;$('net').hidden=!room||conn;g?drawGame():drawScr();drive()};
 // computer players and slow "Done" taps: the first phone moves things on, the others are backups
 const drive=()=>{clearTimeout(T);const m=mine();if(!S||m<0||!conn||!['call','play'].includes(S.ph))return;
@@ -177,6 +178,8 @@ const H={
  async copy(_,b){try{await navigator.clipboard.writeText(link());b.textContent='✅ Copied'}catch{b.textContent=link()}},
  sit,bot:i=>act(s=>{if(!s.seats[i])s.seats[i]={name:'Computer '+(i+1),bot:true}}),kick:i=>act(s=>{s.seats[i]=null}),
  rule:()=>act(s=>{s.rule=s.rule==='one'?'team':'one'}),start(){if(S.seats.every(Boolean)&&mine()>=0)act(s=>deal(s,crypto.getRandomValues(new Uint8Array(1))[0]%4))},
+ solo(){if(mine()>=0)act(s=>{s.seats=s.seats.map((x,i)=>x||{name:'Computer '+(i+1),bot:true});deal(s,crypto.getRandomValues(new Uint8Array(1))[0]%4)})},
+ take(i){if(mine()<0&&S.seats[i]&&S.seats[i].bot)act(s=>{s.seats[i]={name:me,bot:false}})},
  call(c){if(S.ph==='call'&&S.caller===mine())act(A.call,c)},
  card(c){const m=mine();if(S.ph==='play'&&S.tr.length<4&&S.turn===m&&legal(m).includes(c))act(A.play,m,c)},
  done(){if(S.tr.length===4)act(A.done)},next(){if(S.ph==='end')act(A.next)},lobby(){if(S.ph==='end')act(s=>{s.ph='lobby'})},
