@@ -67,6 +67,9 @@ body{background:radial-gradient(circle at 50% 0,#0f7480,#07424a 75%) fixed}
 .logo{text-align:center;height:150px;position:relative}.logo .card{position:absolute;width:74px;height:104px;left:calc(50% - 37px);top:24px;font-size:28px;transform-origin:50% 130%;border:2px solid var(--gold)}.logo .card span{font-size:36px}
 .coin{justify-self:center;background:#000a;color:#ffd766;border-radius:99px;padding:6px 20px;font-size:22px}
 .lk{border-radius:18px;padding:12px;text-align:center;font-size:19px;background:#ffc233;color:#2b1a00;border:4px solid #fff}.lk i{font-style:normal;font-size:38px;display:block;line-height:1.2}.lk.no{background:#33474b;color:#fff;border-color:#8aa}
+#bar{margin:8px 14px 0;height:14px;border-radius:99px;background:#0006;overflow:hidden}#bar b{display:block;height:100%;border-radius:99px;background:#2ecc5e;transition:width .25s linear}#bar.hot b{background:#ff2d45}
+.seat .tm{position:absolute;left:50%;top:-6px;margin-left:16px;background:#14833f;color:#fff;border:2px solid #fff;border-radius:99px;min-width:32px;padding:0 5px;font-size:16px;line-height:26px;z-index:3}.seat .tm.hot{background:#e01030;animation:p .4s infinite alternate}
+#fx .top{top:74px;background:#ffc233;color:#2b1a00;border:3px solid #fff;font-size:19px;white-space:normal;width:max-content;max-width:92vw;text-align:center;animation:gone 5s forwards}
 .bets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bets button{background:#0006;padding:4px;color:#ffd766}.bets button:disabled,#scr button:disabled{cursor:default}.bets .sel{background:#ffc233;color:#2b1a00}
 #menu{width:min(92vw,360px)}
 .row{display:flex;gap:12px;justify-content:space-between;border-top:2px solid #ddd;padding:6px 4px;font-size:18px}
@@ -96,7 +99,7 @@ dialog::backdrop{background:#000a}dialog h2{margin:0 0 8px;font-size:22px;text-a
 <header><h1>🃏 Rang</h1><button id="bInv" style="background:#1faa53" hidden>📲</button><button id="bLang" style="background:#8a37c9" aria-label="Language">🌐</button><button id="bSnd" style="background:#b85a00" aria-label="Sound on or off">🔊</button><button id="bMenu" style="background:#2568d8" aria-label="Menu" hidden>☰</button><button id="bHelp" style="background:#6a35b8">❓</button></header>
 <div id="net" hidden>🔌 Connecting…</div>
 <main id="scr"></main>
-<div id="game" style="display:contents" hidden><section id="score"></section><section id="table"></section><div id="msg" aria-live="polite"></div><div id="act"></div><section id="hand"></section></div>
+<div id="game" style="display:contents" hidden><section id="score"></section><section id="table"></section><div id="bar" hidden><b></b></div><div id="msg" aria-live="polite"></div><div id="act"></div><section id="hand"></section></div>
 </div>
 <div id="fx"></div><dialog id="fun"></dialog><dialog id="chat"><h2>💬 Chat</h2><p style="text-align:center">👥 All 4 players see this</p><div id="log" class="raw"></div><div class="qk" id="qk"></div><form id="cf"><input id="ct" maxlength="120" autocomplete="off" placeholder="💬 …"><button aria-label="Send">➤</button></form><button id="cx" style="background:#c4203b">👍 Close</button></dialog><dialog id="pics"></dialog><dialog id="crop"><p style="text-align:center">👆 Move the face into the circle</p><canvas id="cv" width="288" height="288"></canvas><p style="text-align:center;margin:10px 0 0">🔍 Zoom</p><input id="zm" type="range" min="1" max="4" step="0.01" value="1" class="ltr"><button id="cok">✅ Use photo</button><button id="cno" style="background:#c4203b">❌ Cancel</button></dialog><input id="pick" type="file" accept="image/*" hidden><dialog id="menu"></dialog>
 <dialog id="lang"><h2>🌐</h2><button data-g="pa" style="background:#14833f">🟢 پنجابی</button><button data-g="ur" style="background:#2568d8">🔵 اردو</button><button data-g="en" style="background:#c4203b">🔴 English</button></dialog>
@@ -109,6 +112,7 @@ dialog::backdrop{background:#000a}dialog h2{margin:0 0 8px;font-size:22px;text-a
 <section><b class="ltr">🔵🔵 → ✋</b><p data-l="pa">اوہدے بعد ہر واری 2 لگاتار جِتو تے چُک لوو۔ آخری سر والا باقی ساریاں چُکدا اے۔</p><p data-l="ur">اس کے بعد ہر بار 2 لگاتار جیتو اور اٹھا لو۔ آخری سر والا باقی سب اٹھاتا ہے۔</p><p data-l="en">After that: 2 in a row. The last sir takes what is left.</p></section>
 <section><b class="ltr">🏆 7 &nbsp; 🔥 13</b><p data-l="pa">7 سراں والے جِت گئے، اگلا رنگ اوہی چُنن گے۔ ہارن والے پتے ونڈن گے۔ 13 = کوٹ، ڈبل سکے 🪙</p><p data-l="ur">7 سروں والے جیت گئے، اگلا رنگ وہی چنیں گے۔ ہارنے والے پتے بانٹیں گے۔ 13 = کوٹ، ڈبل سکے 🪙</p><p data-l="en">7 sir wins and picks the next Rang. The losers deal. All 13 = KOT, double coins 🪙</p></section>
 <section><b class="ltr">🔔 🔊</b><p data-l="pa">تہاڈی واری آوے تے موبائل گھنٹی مارے گا۔</p><p data-l="ur">آپ کی باری آئے تو موبائل گھنٹی بجائے گا۔</p><p data-l="en">The phone rings when it is your turn.</p></section>
+<section><b class="ltr">⏱️ 30 &nbsp; 🤖</b><p data-l="pa">ہر واری لئی 30 سیکنڈ۔ وقت مُک جاوے یا بندہ چلا جاوے تے کمپیوٹر کھیڈدا اے۔ واپس آؤ تے سیٹ تہاڈی۔</p><p data-l="ur">ہر باری کے لیے 30 سیکنڈ۔ وقت ختم ہو یا کھلاڑی چلا جائے تو کمپیوٹر کھیلتا ہے۔ واپس آئیں تو سیٹ آپ کی۔</p><p data-l="en">30 seconds per turn. If time runs out or a player leaves, the computer plays. Come back and the seat is yours.</p></section>
 <section><b class="ltr">💬 🎤</b><p data-l="pa">گل بات تے آواز سارے 4 سُندے نیں۔ ساتھی نوں چھپ کے پتے دسنا چیٹنگ اے!</p><p data-l="ur">بات چیت اور آواز سب 4 سنتے ہیں۔ ساتھی کو چھپ کر پتے بتانا چیٹنگ ہے!</p><p data-l="en">Chat and voice are heard by all 4. Telling your partner your cards is cheating!</p></section>
 <button id="bTell" style="background:#1faa53">📲 Send rules to brothers</button>
 <button id="bOk">👍 OK</button></dialog>
@@ -169,7 +173,10 @@ const dec=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));return J
 const top=x=>`rang-sm359/${room.id}/${x}`;
 const send=(t,m,o)=>cl.forEach(c=>c.up&&c.publish(t,m,o));
 const pub=async()=>{if(conn&&S)send(top('s'),await enc(S),{qos:1,retain:true})};
-const hi=async()=>{if(conn&&me)send(top('h'),await enc({n:me}),{qos:0})};
+let bye=null;const left=Object.create(null);
+const hi=async()=>{if(conn&&me){send(top('h'),await enc({n:me}),{qos:0});bye=await enc({n:me,bye:Date.now()})}};
+// the goodbye is prepared in advance because a closing page has no time to encrypt it
+addEventListener('pagehide',()=>{if(room&&bye&&conn)send(top('h'),bye,{qos:0})});
 const keep=()=>LS.set('photos',JSON.stringify(ph));
 const pubPic=async n=>{if(conn&&ph[n])send(top('p/'+[...n].reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,7).toString(36)),await enc({n,...ph[n]}),{qos:1,retain:true})};
 // photos of the listed players and of whoever is seated go to the table, unless it already has newer ones
@@ -181,12 +188,12 @@ const onMsg=async(t,m,pk)=>{if(!room||!t.includes(room.id))return;let d;try{d=aw
  if(t.endsWith('/c')){if(!pk?.retain)heard(d);return}
  if(t.includes('/p/')){if(d&&typeof d.n==='string'&&d.n.length<=12&&okImg(d.img)&&d.ts<Date.now()+864e5){got[d.n]=Math.max(got[d.n]||0,d.ts);if(d.ts>(ph[d.n]?.ts||0)){ph[d.n]={img:d.img,ts:d.ts};keep();draw()}}return}
  if(t.endsWith('/e')){if(!pk?.retain)show(d);return}
- if(t.endsWith('/h')){const was=seen[d.n]&&Date.now()-seen[d.n]<25000;seen[d.n]=Date.now();if(!was){hi();draw()}return}
+ if(t.endsWith('/h')){if(typeof d.n!=='string')return;if(d.bye){if(d.n!==me&&Date.now()-d.bye<60000){left[d.n]=Date.now();seen[d.n]=0;draw()}return}delete left[d.n];const was=seen[d.n]&&Date.now()-seen[d.n]<25000;seen[d.n]=Date.now();if(!was){hi();draw()}return}
  if(!d||!Array.isArray(d.seats))return;
  if(newer(d)){S=d;if(d.ph==='gone'){gone();return}save();back();draw()}else if(d.v<S.v&&pk&&pk.retain)pub()};
-const back=()=>{if(nameTaken())return;if(me&&S.own&&owner()&&S.ownName!==me)act(s=>{s.ownName=me});const i=mine();if(i>=0&&S.seats[i].bot)act(s=>{s.seats[i].bot=false})};
+const back=()=>{if(nameTaken()||document.hidden)return;if(me&&S.own&&owner()&&S.ownName!==me)act(s=>{s.ownName=me});const i=mine();if(i>=0&&S.seats[i].bot&&conn){hi();act(s=>{s.seats[i].bot=false})}};
 const hangUp=()=>{cl.forEach(c=>c.end(true));cl=[];conn=false};
-const connect=()=>{hangUp();const id=room.id,live=()=>{conn=cl.some(c=>c.up);draw()};
+const connect=()=>{hangUp();const id=room.id,live=()=>{const w=conn;conn=cl.some(c=>c.up);if(conn&&!w)alive=Date.now();draw()};
  cl=BROKERS.map(([u,o])=>{const c=mqtt.connect(u,{clientId:'rang'+dev+rid(4),reconnectPeriod:4000,connectTimeout:10000,keepalive:30,queueQoSZero:false,...o});
   c.on('connect',()=>{if(!room||room.id!==id)return;c.subscribe([top('s'),top('h'),top('e'),top('c'),top('p/+')],{qos:1},()=>{c.up=true;live();hi();setTimeout(()=>{if(S){pub();sharePics()}else{waitT=true;draw()}},S?.v===1?0:2500)})});
   c.on('close',()=>{if(c.up){c.up=false;if(cl.includes(c))live()}});c.on('error',()=>{});c.on('message',onMsg);return c})};
@@ -217,7 +224,7 @@ const W=[
 [/✅ Done/,'✅ ٹھیک اے','✅ ٹھیک ہے'],[/🔴 (.+?) is away\. 🤖 Let computer play/,'🔴 $1 ہے نئیں۔ 🤖 کمپیوٹر کھیڈے','🔴 $1 موجود نہیں۔ 🤖 کمپیوٹر کھیلے'],[/Play in place of 🤖 (.+)/,'🤖 $1 دی تھاں کھیڈو','🤖 $1 کی جگہ کھیلیں'],[/Sir: /,'سراں: ','سریں: '],
 [/ win 🔥 KOT!/,' جِت گئے 🔥 کوٹ!',' جیت گئے 🔥 کوٹ!'],[/ win$/,' جِت گئے',' جیت گئے'],[/Next game/,'اگلی بازی','اگلی بازی'],[/Change players/,'بندے بدلو','کھلاڑی بدلیں'],
 [/Menu/,'مینیو','مینیو'],[/This name belongs to the table admin\. Pick your own name\./,'ایہہ ناں ٹیبل دے ایڈمن دا اے۔ اپنا ناں چُنو۔','یہ نام ٹیبل کے ایڈمن کا ہے۔ اپنا نام چنیں۔'],[/⏳ (.+?) will start the game/,'⏳ $1 گیم شروع کرے گا','⏳ $1 گیم شروع کرے گا'],[/Tap to lock this table/,'تالا لاؤن لئی ایتھے دباؤ','تالا لگانے کے لیے یہاں دبائیں'],[/LOCKED - You are the admin/,'تالا لگا اے، ایڈمن تسیں او','تالا لگا ہے، ایڈمن آپ ہیں'],[/^LOCKED$/,'تالا لگا اے','تالا لگا ہے'],[/Only you can change this table/,'صرف تسیں ای ٹیبل بدل سکدے او','صرف آپ ہی ٹیبل بدل سکتے ہیں'],[/Only (.+?) can change this table/,'صرف $1 ای ٹیبل بدل سکدا اے','صرف $1 ہی ٹیبل بدل سکتا ہے'],[/Admin/,'ایڈمن','ایڈمن'],[/Chat and voice: ON/,'گل بات تے آواز: چالو','بات چیت اور آواز: آن'],[/Chat and voice: OFF/,'گل بات تے آواز: بند','بات چیت اور آواز: بند'],[/All 4 players see this/,'ایہہ سارے 4 بندے ویکھدے نیں','یہ سب 4 کھلاڑی دیکھتے ہیں'],[/💬 Chat$/,'💬 گل بات','💬 بات چیت'],[/Voice did not work/,'آواز نئیں گئی','آواز نہیں گئی'],[/Speak, then tap 🎤 again/,'بولو، فیر 🎤 دوبارہ دباؤ','بولیں، پھر 🎤 دوبارہ دبائیں'],[/Allow the microphone for this page/,'مائیک دی اجازت دیو','مائیک کی اجازت دیں'],[/Tap a player to add a photo/,'فوٹو پاؤن لئی بندے تے دباؤ','فوٹو لگانے کے لیے کھلاڑی پر دبائیں'],[/Remove photo/,'فوٹو ہٹاؤ','فوٹو ہٹائیں'],[/Photos/,'فوٹواں','فوٹو'],[/Move the face into the circle/,'شکل نوں گول وچ لے آؤ','چہرے کو گول میں لائیں'],[/Zoom/,'وڈا چھوٹا','بڑا چھوٹا'],[/Use photo/,'ایہہ فوٹو لاؤ','یہ فوٹو لگائیں'],[/Cancel/,'رہن دیو','رہنے دیں'],[/This photo did not open\. Try another one\./,'ایہہ فوٹو نئیں کھلی، کوئی ہور پاؤ۔','یہ فوٹو نہیں کھلی، کوئی اور لگائیں۔'],[/😀 Free/,'😀 مفت','😀 مفت'],[/🎯 Throw at/,'🎯 کیہنوں مارنا اے؟','🎯 کس کو مارنا ہے؟'],[/🪙 5 each/,'🪙 5 سکے دا اک','🪙 5 سکے کا ایک'],[/Stop this game/,'ایہہ بازی روکو','یہ بازی روکیں'],[/Clear 🏆 wins/,'🏆 جِتاں صاف کرو','🏆 جیت صاف کریں'],[/Rules/,'اصول','اصول'],[/Leave table/,'ٹیبل توں نکلو','ٹیبل سے نکلیں'],[/Delete table/,'ٹیبل ختم کرو','ٹیبل ختم کریں'],[/Close/,'بند کرو','بند کریں'],[/Sure\? Tap again/,'پکا؟ دوبارہ دباؤ','پکا؟ دوبارہ دبائیں'],[/This table was deleted/,'ایہہ ٹیبل ختم کر دِتی گئی','یہ ٹیبل ختم کر دی گئی'],
-[/How to play/,'کیویں کھیڈنا اے','کیسے کھیلنا ہے'],[/Send rules to brothers/,'بھائیاں نوں اصول بھیجو','بھائیوں کو اصول بھیجیں'],[/👍 OK/,'👍 ٹھیک اے','👍 ٹھیک ہے'],[/Other name/,'کوئی ہور ناں','کوئی اور نام'],[/Computer/g,'کمپیوٹر','کمپیوٹر']];
+[/How to play/,'کیویں کھیڈنا اے','کیسے کھیلنا ہے'],[/Send rules to brothers/,'بھائیاں نوں اصول بھیجو','بھائیوں کو اصول بھیجیں'],[/👍 OK/,'👍 ٹھیک اے','👍 ٹھیک ہے'],[/Other name/,'کوئی ہور ناں','کوئی اور نام'],[/🤖 (.+?) is away, computer is playing/,'🤖 $1 چلا گیا، کمپیوٹر کھیڈ رہیا اے','🤖 $1 چلا گیا، کمپیوٹر کھیل رہا ہے'],[/🚪 (.+?) left, computer is playing/,'🚪 $1 نکل گیا، کمپیوٹر کھیڈ رہیا اے','🚪 $1 نکل گیا، کمپیوٹر کھیل رہا ہے'],[/✅ (.+?) is back/,'✅ $1 واپس آ گیا','✅ $1 واپس آ گیا'],[/🪑 (.+?) joined the game/,'🪑 $1 گیم وچ آ گیا','🪑 $1 گیم میں آ گیا'],[/Computer/g,'کمپیوٹر','کمپیوٹر']];
 const say=t=>lang==='en'?t:W.reduce((x,w)=>x.replace(w[0],w[lang==='pa'?1:2]),t),org=new WeakMap();
 const swap=n=>{if(n.nodeType===3){if(!n.data.trim()||n.parentElement?.closest('[data-l],#lang,.raw,script,style'))return;const o=org.get(n),src=o&&o.out===n.data?o.src:n.data,out=say(src);org.set(n,{src,out});if(out!==n.data)n.data=out}
  else if(n.nodeType===1){if(n.id==='other')n.placeholder=say('Other name');n.childNodes.forEach(swap)}};
@@ -225,6 +232,23 @@ new MutationObserver(l=>l.forEach(m=>m.type==='characterData'?swap(m.target):m.a
 const setLang=l=>{lang=l;LS.set('lang',l);document.documentElement.lang=l==='pa'?'pa-Arab':l;document.body.className=l+(l==='en'?'':' rtl');document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('sel',b.dataset.g===l));swap(document.body)};
 $('bLang').onclick=()=>$('lang').showModal();
 $('lang').onclick=e=>{const b=e.target.closest('[data-g]');if(b){setLang(b.dataset.g);$('lang').close();$('scr').dataset.h='';draw()}};
+
+// ---- 30 second turns, and a computer that sits in for whoever has gone ----
+const TURN=30,AWAY=25;let tv=-1,t0=0,alive=Date.now(),beat=Date.now(),tick=-1;
+const human=i=>S.seats[i]&&!S.seats[i].bot,timed=()=>S&&['call','play'].includes(S.ph)&&S.tr.length<4&&human(S.turn);
+const rankOf=m=>S.seats.map((x,i)=>!x.bot&&i!==S.turn&&online(x)?i:-1).filter(i=>i>=0).indexOf(m);
+const autoPlay=()=>{const p=S.turn;S.ph==='call'?act(A.call,botCall(p)):act(A.play,p,bot(p))};
+const clock=()=>{const now=Date.now();if(now-beat>8000)alive=now;beat=now;const g=timed()&&conn,b=$('bar');b.hidden=!g;if(!S||!room)return;if(S.v!==tv){tv=S.v;t0=now;tick=-1}
+ if(!g)return;const e=(now-t0)/1000,lf=Math.max(0,Math.ceil(TURN-e)),hot=lf<=8,m=mine(),x=document.querySelector('.seat.on .tm');
+ b.className=hot?'hot':'';b.firstChild.style.width=Math.max(0,100-e/TURN*100)+'%';if(x){x.textContent=lf;x.className='tm'+(hot?' hot':'')}
+ if(hot&&lf!==tick&&S.turn===m&&lf>0){tick=lf;tone([lf<4?1200:900],.06,.4,'square')}
+ if(m<0||document.hidden)return;if(S.turn===m){if(e>=TURN)autoPlay()}else{const k=rankOf(m);if(k>=0&&e>=TURN+3+k*3)autoPlay()}};
+const watch=()=>{if(room&&S&&conn&&me)back();const m=mine(),now=Date.now();if(m<0||!conn||document.hidden||!['call','play'].includes(S.ph))return;const k=Math.max(0,S.seats.map((x,i)=>!x.bot&&online(x)?i:-1).filter(i=>i>=0).indexOf(m))*3000;
+ const i=S.seats.findIndex(x=>!x.bot&&x.name!==me&&(left[x.name]?now-left[x.name]>4000+k:now-Math.max(seen[x.name]||0,alive)>AWAY*1000+k));if(i>=0)act(s=>{s.seats[i].bot=true})};
+setInterval(clock,250);setInterval(watch,2000);
+const news=t=>{const e=el('p','top',t);e.style.animationDuration='5s';tone([600,450],.14,.4,'sine')};
+let crew=null;const roll=()=>{const c=S&&room&&['call','play'].includes(S.ph)?{r:room.id,s:S.seats.map(x=>({...x}))}:null;
+ if(c&&crew&&crew.r===c.r)c.s.forEach((x,i)=>{const o=crew.s[i];if(o.name===x.name){if(!o.bot&&x.bot)news(`🤖 ${x.name} is away, computer is playing`);else if(o.bot&&!x.bot)news(`✅ ${x.name} is back`)}else if(!o.bot&&x.bot)news(`🚪 ${o.name} left, computer is playing`);else if(!x.bot)news(`🪑 ${x.name} joined the game`)});crew=c};
 
 // ---- Sound and vibration ----
 let ac=null,mute=LS.get('mute')==='1',was={k:'',v:-1,tr:0,ph:''},rem,own=false,lock=null;
@@ -248,7 +272,7 @@ const cues=()=>{const m=mine();if(S?.coins?.[me]!=null)LS.set('coin_'+me,S.coins
 // ---- Emoji and things to throw (5 play coins) ----
 const FREE=['😂','🤣','😜','😡','😭','👏','🔥','🙏'],PAY={'👊':'💥','🌹':'🌸','🍅':'🔴','👟':'💫','🥚':'🍳','💦':'💧','❤️':'💖','🎂':'🎉'},COST=5;
 const done=new Set();let aim=-1,lastFun=0;
-const el=(tag,cls,txt,x,y)=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;if(x!=null){e.style.left=x+'px';e.style.top=y+'px'}$('fx').append(e);setTimeout(()=>e.remove(),2500);return e};
+const el=(tag,cls,txt,x,y)=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;if(x!=null){e.style.left=x+'px';e.style.top=y+'px'}$('fx').append(e);setTimeout(()=>e.remove(),cls==='top'?5000:2500);return e};
 const face0=n=>{const i=S?S.seats.findIndex(x=>x&&x.name===n):-1,e=i<0?null:document.querySelector(`#table [data-p="${i}"] i`);if(!e)return null;const b=e.getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2,e}};
 const show=d=>{if(!d||done.has(d.id)||!S||!(FREE.includes(d.x)||Object.hasOwn(PAY,d.x)))return;done.add(d.id);const a=face0(d.f),b=d.t&&face0(d.t);if(!a)return;
  if(!b){el('b','pop',d.x,a.x,a.y);tone(d.x==='😡'?[180,150]:[660,880,660],.09,.35);return}
@@ -314,7 +338,7 @@ const drawScr=()=>{let h;
 let drawn=-1;const drawGame=()=>{const m=mine(),v=m<0?0:m,ps=p=>(p-v+4)%4,u=v%2,[a,b]=[S.sc[u],S.sc[1-u]],cls=p=>p%2?'them':'us',ic=t=>t?'🟠':'🔵',nm=p=>esc(S.seats[p].name);
  $('score').innerHTML=`<div class="${cls(u)}">${ic(u)} Your team<b>${a}</b>🏆 ${S.wins[u]}</div><div id="rb">Rang<b class="${col(S.rang)}">${S.rang<0?'?':SU[S.rang]}</b></div><div class="${cls(1-u)}">${ic(1-u)} Other team<b>${b}</b>🏆 ${S.wins[1-u]}</div>`;
  const o=S.tr.length===4?outcome(S):null,play=S.ph==='play',need=S.taken?2:3,fresh=drawn!==S.v;drawn=S.v;
- let t=S.seats.map((s,p)=>`<div data-p="${p}" ${m>=0&&p!==m?`data-a="fun" data-v="${p}"`:''} class="seat p${ps(p)} ${S.ph!=='end'&&(o?o.w:S.turn)===p?'on':''}"><i class="${cls(p)}">${av(s)}</i>${nm(p)}${S.own&&s.name===S.ownName?' 🔒':''}${s.bot||online(s)?'':' 🔴'}${S.last===p&&S.st?' 👑':''}<br><em>🪙 ${coin(s.name)}</em>${p===m||S.ph==='end'?'':`<div class="bk">${'<u></u>'.repeat(S.ph==='call'?5:S.h[p].length)}</div>`}</div>`).join('')
+ let t=S.seats.map((s,p)=>`<div data-p="${p}" ${m>=0&&p!==m?`data-a="fun" data-v="${p}"`:''} class="seat p${ps(p)} ${S.ph!=='end'&&(o?o.w:S.turn)===p?'on':''}"><i class="${cls(p)}">${av(s)}</i>${(o?o.w:S.turn)===p&&!o&&!s.bot&&S.ph!=='end'?'<span class="tm"></span>':''}${nm(p)}${S.own&&s.name===S.ownName?' 🔒':''}${s.bot||online(s)?'':' 🔴'}${S.last===p&&S.st?' 👑':''}<br><em>🪙 ${coin(s.name)}</em>${p===m||S.ph==='end'?'':`<div class="bk">${'<u></u>'.repeat(S.ph==='call'?5:S.h[p].length)}</div>`}</div>`).join('')
  +S.tr.map(x=>`<div class="card ${fresh&&x===S.tr.at(-1)?'new':''} c${ps(x.p)} ${col(su(x.c))} ${o&&x.p===o.w?'win':''}">${face(x.c)}</div>`).join('')+`${m<0||S.ph==='end'?'':'<button id="funb" data-a="fun" aria-label="Emoji">😂</button>'+(S.talk===false?'':`<button id="cht" class="rnd" data-a="chat" aria-label="Chat">💬${unread?`<u>${unread}</u>`:''}</button><button id="mic" class="rnd ${rec?'rec':''}" data-a="mic" aria-label="Voice">🎤</button>`)}<div id="pot">🪙 ${bet(S)*4}</div><div id="pile">🂠 Sir: ${S.pile}<br>${(S.last<0?'':ic(S.last%2)).repeat(Math.min(S.st,need))}${'⚪'.repeat(Math.max(0,need-S.st))}</div>`;
  if(S.ph==='call'&&S.caller===m)t+=`<div id="ask"><p>🎨 Pick your Rang</p><div id="suits" class="g2">${SU.map((s,i)=>`<button data-a="call" data-v="${i}" style="background:${BG[i]}"><span>${s}</span>${SN[i]}</button>`).join('')}</div></div>`;
  if(S.ph==='end'){const won=a>6,kot=Math.max(a,b)===13;t+=`<div id="ask"><p style="font-size:44px">${m<0?'🏁':won?'🎉':'😔'}</p><div class="duo">${S.seats.map((s,i)=>i%2===(S.sc[0]>6?0:1)?`<span>${av(s)}</span>`:'').join('')}</div><p>${ic(S.sc[0]>6?0:1)} ${S.seats.map((s,i)=>i%2===(S.sc[0]>6?0:1)?esc(s.name):0).filter(Boolean).join(' + ')} win${kot?' 🔥 KOT!':''}</p><p class="ltr">${a} - ${b}</p>${m<0?'':`<p class="ltr" style="color:#ffd766;font-size:30px">🪙 ${won?'+':'-'}${S.win??bet(S)}</p>`}${won&&fresh&&m>=0?Array.from({length:16},(_,i)=>`<span class="fly" style="--x:${Math.cos(i*.4)*170|0}px;--y:${Math.sin(i*.4)*190|0}px;animation-delay:${i*50}ms">🪙</span>`).join(''):''}${m<0?'':'<button class="big" data-a="next">▶️ Next game</button>'+(owner()?'<button data-a="lobby" style="background:#8a37c9">👥 Change players</button>':'')}</div>`}
@@ -327,7 +351,7 @@ let drawn=-1;const drawGame=()=>{const m=mine(),v=m<0?0:m,ps=p=>(p-v+4)%4,u=v%2,
  $('msg').className=my?'me':'';$('msg').innerHTML=S.ph==='end'?'':[m<0?'👀 You are watching':'',esc(S.ev||''),o?`👑 ${tn} wins this sir`:S.ph==='call'?(m===S.caller?'':`⏳ ${tn} is picking Rang`):my?'👇 YOUR TURN':`⏳ ${tn}'s turn`].filter(Boolean).join(' • ');
  const away=S.ph!=='end'&&!online(S.seats[act])&&m>=0;
  $('act').innerHTML=(o&&o.w===m?`<button class="big" data-a="done">${o.up?`✋ Pick up ${o.pile} sir - Done`:'✅ Done'}</button>`:'')+(away?`<button data-a="sub" data-v="${act}" style="background:#8a37c9">🔴 ${tn} is away. 🤖 Let computer play</button>`:'')+(m<0?S.seats.map((s,i)=>s.bot?`<button data-a="take" data-v="${i}">🪑 Play in place of 🤖 ${esc(s.name)}</button>`:'').join(''):'')};
-const draw=()=>{if(nameTaken()){me='';note='👑 This name belongs to the table admin. Pick your own name.'}const g=room&&me&&S&&!['lobby','gone'].includes(S.ph);$('scr').hidden=!!g;$('game').hidden=!g;$('bHelp').hidden=!!g;$('bInv').hidden=!g;$('bMenu').hidden=!room||!S;$('net').hidden=!room||conn;g?drawGame():drawScr();cues();drive()};
+const draw=()=>{if(nameTaken()){me='';note='👑 This name belongs to the table admin. Pick your own name.'}const g=room&&me&&S&&!['lobby','gone'].includes(S.ph);$('scr').hidden=!!g;$('game').hidden=!g;$('bHelp').hidden=!!g;$('bInv').hidden=!g;$('bMenu').hidden=!room||!S;$('net').hidden=!room||conn;g?drawGame():drawScr();cues();roll();clock();drive()};
 // computer players and slow "Done" taps: the first phone moves things on, the others are backups
 const drive=()=>{clearTimeout(T);const m=mine();if(!S||m<0||!conn||!['call','play'].includes(S.ph))return;
  const r=S.seats.map((s,i)=>!s.bot&&online(s)?i:-1).filter(i=>i>=0).indexOf(m),v=S.v,go=(ms,f)=>T=setTimeout(()=>{if(S.v===v)f()},ms+r*2500);
@@ -383,7 +407,7 @@ $('bHelp').onclick=M.help;$('bTell').onclick=()=>{const t=[...document.querySele
 $('bOk').onclick=()=>$('help').close();
 setLang(lang);
 setInterval(()=>{hi();if(room&&S)draw()},9000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){cl.forEach(c=>c.up||c.reconnect());hi()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){alive=Date.now();cl.forEach(c=>c.up||c.reconnect());hi();if(S&&room&&conn)back()}});
 addEventListener('hashchange',()=>{const p=parse(location.hash);if(p&&(!room||room.id!==p[2]))enter(p[1],p[2],p[3])});
 const p=parse(location.hash);p?enter(p[1],p[2],p[3]):draw();
 }</script></body></html>
