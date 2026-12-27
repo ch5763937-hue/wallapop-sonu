@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><title>Punjab Peluquería caja</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://qqhyxsrxdtgrzgublbvo.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1f3fa8"><meta name="apple-mobile-web-app-title" content="Punjab Pelu"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10183a);--ink:light-dark(#14204f,#f3f5ff);--soft:light-dark(#eef1fb,#1b2654);--line:light-dark(#c9d1ee,#36437c);--bad:light-dark(#c01623,#ff9aa1);--good:light-dark(#0b7a43,#6fe0a4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Tahoma,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:6px 14px}
+button{cursor:pointer;font-weight:600}:is(button,input,select):focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+input,select{width:100%;font-size:16px}label{display:block;font-size:14px;font-weight:600}
+input[type=checkbox]{width:28px;min-height:28px;flex:none}
+.wrap{max-width:1240px;margin:auto;padding-inline:16px}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.blue{background:#1f3fa8}.red{background:#d3222f}.green{background:#0b7a43}.violet{background:#6a32b0}.orange{background:#b34a00}.slate{background:#46506f}
+.blue,.red,.green,.violet,.orange,.slate{color:#fff;border-color:transparent}
+.card{background:var(--soft);border-radius:16px;padding:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.view{display:none;padding-block:18px 100px}.view.on{display:block}.badc{color:var(--bad);font-weight:800}.goodc{color:var(--good);font-weight:800}
+[hidden]{display:none!important}
+header{background:#1f3fa8;color:#fff}.pole{height:18px;background:repeating-linear-gradient(120deg,#d3222f 0 22px,#fff 22px 44px,#3f66e0 44px 66px,#fff 66px 88px)}
+header .wrap{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.25;overflow-wrap:anywhere}
+.lang{display:flex;gap:8px;flex-wrap:wrap}.lang button{background:transparent;color:#fff;border:2px solid #fff;padding:2px 14px}.lang button.on{background:#fff;color:#14204f}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding-block:8px}
+nav button{padding:6px 0;line-height:1.3;opacity:.62;font-size:clamp(12.5px,3.4vw,16px)}nav button.on{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--ink)}nav b{display:block;font-size:22px}
+#warn button{width:100%;margin-top:10px;text-align:start}
+.sell{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;margin:8px 0 18px}
+.tile{padding:12px 8px;line-height:1.35;min-height:118px;border-radius:16px}.tile i{font-style:normal;font-size:30px;display:block}.tile strong{font-size:20px;display:block}.tile:disabled{opacity:.4}
+.who button.on{background:var(--ink);color:var(--bg)}
+.line{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.line span:first-child{flex:1}.line button{padding:0;width:44px}
+.line label{width:92px;font-size:12.5px;line-height:1.5;text-align:center}.line input{padding:4px 6px;text-align:center;font-weight:800;border:2px solid #f2a900}.line s{opacity:.6}
+.tot{font-size:38px;font-weight:800;line-height:1.3}
+.wal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.wal div{border-radius:18px;padding:16px}.wal b{display:block;font-size:clamp(24px,7vw,34px);line-height:1.35}.wal .neg{background:#fff;color:#c01623;border-radius:8px;padding:0 6px}
+.mxr{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px;align-items:center;margin:10px 0}.mxr button{padding:4px 10px;font-size:14px}
+.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:10px}.pay button{min-height:70px;padding:4px;font-size:17px}.pay button:disabled{opacity:.45}
+#bar{position:fixed;bottom:0;inset-inline:0;padding:10px 16px;display:none}#bar button{width:100%;min-height:54px;font-size:18px}
+.list>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.list .g{flex:1 1 170px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;margin:10px 0}
+.qty{font-size:24px;font-weight:800;min-width:44px;text-align:center}.add{width:92px}
+.make{width:100%;min-height:76px;font-size:21px;margin:12px 0}.new{outline:4px solid #f2a900;outline-offset:4px;border-radius:12px}.now{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:18px}.now div{border-radius:12px;padding:8px 6px;text-align:center;font-size:14px;line-height:1.4}.now b{display:block;font-size:clamp(15px,4.2vw,24px)}.hb{width:100%;margin-bottom:16px}#hs>div{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}#hs i{flex:none;font-style:normal;font-size:26px;width:56px;height:56px;border-radius:14px;display:grid;place-items:center}#hs p{font-size:17px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;align-items:start;margin-top:24px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.big div{border-radius:16px;padding:14px}.big b{display:block;font-size:28px;line-height:1.4}
+.bars>div{margin:12px 0}.bars i{display:block;height:16px;border-radius:8px;margin-top:4px}
+dialog{border:0;padding:16px;border-radius:20px;background:var(--soft);color:var(--ink);width:min(94vw,390px);max-height:94vh}dialog::backdrop{background:#0a1130c9}
+.paper{background:#fff;color:#000;direction:ltr;text-align:left;font:13px/1.45 "Courier New",monospace;padding:12px 10px;margin:auto;width:72mm;max-width:100%}
+.paper.p58{width:48mm;font-size:11px}
+.paper h3{text-align:center;font-size:18px;overflow-wrap:anywhere}.paper p{text-align:center;overflow-wrap:anywhere}.paper hr{border:0;border-top:1px dashed #000;margin:7px 0}.paper div{display:flex;justify-content:space-between;gap:8px}.paper div span:last-child{white-space:nowrap}.paper .T{font-size:19px;font-weight:700}
+@media(max-width:760px){.sell{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#bar.on{display:block}}
+@media print{@page{margin:0}html,body{background:#fff!important;direction:ltr}dialog::backdrop{display:none}body>*:not(#dlg),#dlg>*:not(#paper){display:none!important}#dlg{display:block;position:static;margin:0;padding:0;border-radius:0;background:#fff;width:auto;max-width:none;max-height:none;overflow:visible}.paper{margin:0;padding:2mm}}
+#mb{flex:none;width:60px;height:60px;font-size:30px;line-height:1;padding:0;background:#fff;color:#1f3fa8;border:0;border-radius:16px}
+header .wrap{flex-wrap:nowrap}header h1{flex:1}header .lang{flex-wrap:nowrap}@media(max-width:860px){header .lang{display:none}}
+#menu{margin:0;margin-inline-end:auto;height:100vh;height:100dvh;max-height:none;width:min(88vw,360px);border-radius:0;padding:0;background:var(--bg)}
+#menu .me{background:#1f3fa8;color:#fff;padding:18px 16px;display:flex;gap:12px;align-items:center}#menu .me button{margin-inline-start:auto;background:transparent;border:2px solid #fff;width:46px;padding:0}
+.av{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-size:24px;font-weight:800}
+#menu .in{padding:14px 16px 40px;display:grid;gap:10px}#menu .in>button{min-height:58px;font-size:19px;text-align:start}#menu .lang button{color:var(--ink);border-color:var(--line);flex:1;padding:2px 6px;font-size:15px}#menu .lang button.on{background:#1f3fa8;color:#fff}
+.sw{display:flex;align-items:center;gap:12px;font-size:16px;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}.sw span{flex:1}
+.sw input{appearance:none;width:54px;min-height:30px;height:30px;border-radius:99px;background:#9aa3bd;border:0;padding:0;position:relative;cursor:pointer}.sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.15s}.sw input:checked{background:#0b7a43}.sw input:checked::after{inset-inline-start:27px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}.team .card{display:grid;gap:10px;align-content:start}.team .gone{opacity:.55}.team .st{display:grid;grid-template-columns:1fr 1fr;gap:8px}.team .st div{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:14px}.team .st b{display:block;font-size:19px}
+.wa{background:#0b7a43;color:#fff;border-radius:12px;min-height:46px;display:grid;place-items:center;font-weight:700;text-decoration:none;padding:6px 14px;flex:1 1 150px}
+#lock{display:none;min-height:100vh;background:#1f3fa8;color:#fff}.locked>:not(#lock):not(#toast):not(#work):not(script){display:none!important}.locked #lock{display:block}
+#lock form,#lcode{background:var(--bg);color:var(--ink);border-radius:20px;padding:20px;display:grid;gap:12px}#lock .in{width:min(92vw,420px);margin:auto;padding-block:28px;display:grid;gap:18px}#lock h1{text-align:center}#lock .lang{justify-content:center}
+.code{font-size:32px;font-weight:800;text-align:center;letter-spacing:3px}
+#toast{position:fixed;top:12px;inset-inline:12px;margin:auto;max-width:460px;z-index:99;background:#c01623;color:#fff;border:0;border-radius:14px;padding:14px 18px;font-weight:800;text-align:center;font-size:17px}
+#toast:popover-open{display:block}.busy{cursor:progress}.busy button{pointer-events:none}.busy #work{display:block}#work{display:none;position:fixed;top:0;inset-inline:0;height:5px;z-index:98;background:#f2a900;animation:wk 1s infinite alternate}@keyframes wk{from{opacity:.3}}
+#wait{text-align:center;font-size:20px;font-weight:700}
+</style></head><body class="locked"><div id="toast" popover="manual" role="alert"></div><div id="work"></div>
+<div id="lock"><div class="pole"></div><div class="in"><h1>💈 <span id="lname"></span></h1><div class="lang"><button data-l="ur" lang="ur">🇵🇰 اردو</button><button data-l="en" lang="en">🇬🇧 English</button><button data-l="es" lang="es">🇪🇸 Español</button></div>
+<p id="wait"></p><form id="lf" hidden><h2 id="lt"></h2><p id="lh"></p><label id="l0"><span id="l0t"></span><input id="lcd" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="30" dir="ltr"></label><label id="l1"><span data-t="user"></span><input id="lu" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" maxlength="30" required dir="ltr"></label><label><span id="lpl"></span><input id="lp" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" autocomplete="current-password" required dir="ltr"></label><label id="l2"><span data-t="pass2"></span><input id="lp2" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" autocomplete="new-password" dir="ltr"></label><label class="row"><input type="checkbox" id="lshow"><span data-t="show"></span></label><p id="lerr" class="badc" role="alert"></p><button class="green" id="lgo"></button><button type="button" id="lfor" data-t="forgot"></button></form>
+<div id="lcode" hidden><h2 data-t="codet"></h2><p data-t="codeh"></p><p class="code n" id="lc"></p><p style="text-align:center"><span data-t="user"></span>: <b class="n" id="lcu"></b></p><button class="green" id="lcok" data-t="codeok"></button></div></div></div>
+<header><div class="pole"></div><div class="wrap"><button id="mb" aria-label="Menu">☰</button><h1>💈 <span id="hname"></span></h1><div class="lang"><button data-l="ur" lang="ur">🇵🇰 اردو</button><button data-l="en" lang="en">🇬🇧 English</button><button data-l="es" lang="es">🇪🇸 Español</button></div></div></header>
+<nav><div class="wrap"><button class="blue" data-v="sell"><b>✂️</b><span data-t="sell"></span></button><button class="violet" data-v="tix"><b>🧾</b><span data-t="tix"></span></button><button class="orange" data-v="stock"><b>📦</b><span data-t="stock"></span></button><button class="green" data-v="money"><b>💶</b><span data-t="money"></span></button><button class="slate" data-v="wallet"><b>👛</b><span data-t="wallet"></span></button></div></nav>
+<div class="wrap" id="warn"></div>
+<dialog id="menu"><div class="me"><span class="av" id="mav" style="background:#fff;color:#1f3fa8"></span><div><b id="mn"></b><br><small id="mr"></small></div><button id="mx" aria-label="✖">✖️</button></div><div class="in">
+<button class="blue" data-v="sell">✂️ <span data-t="sell"></span></button><button class="violet" data-v="tix">🧾 <span data-t="tix"></span></button><button class="orange" data-v="stock">📦 <span data-t="stock"></span></button><button class="green" data-v="money">💶 <span data-t="money"></span></button><button class="slate" data-v="wallet">👛 <span data-t="wallet"></span></button><button class="blue" data-v="staff">👥 <span data-t="staff"></span></button><button class="red" data-v="set">⚙️ <span data-t="set"></span></button>
+<div class="lang"><button data-l="ur" lang="ur">🇵🇰 اردو</button><button data-l="en" lang="en">🇬🇧 English</button><button data-l="es" lang="es">🇪🇸 Español</button></div>
+<div id="mt"><h2 data-t="showhide" style="margin-top:8px"></h2><p data-t="showhideh" style="font-size:14px"></p><div id="ml"></div></div>
+<button id="out" data-t="out"></button><small class="n" style="text-align:center;opacity:.6">V01</small></div></dialog>
+<main class="wrap">
+<section class="view" id="sell"><button class="hb" data-f="help" data-h="sell" data-t="help"></button><div class="now" id="now" data-f="now"></div><div class="sell"><div><h2 data-t="who"></h2><div class="row who" id="who" style="margin:8px 0 18px"></div><h2 data-t="svcs"></h2><div class="tiles" id="svc"></div><h2 data-t="prds" data-f="prds"></h2><div class="tiles" id="prd" data-f="prds"></div></div>
+<div class="card" id="cart"><h2 data-t="bill"></h2><div id="lines"></div>
+<div class="row" style="margin-top:12px"><label style="flex:1" id="dl"><span data-t="disc"></span><input id="disc" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label><label style="flex:1" data-f="given"><span data-t="given"></span><input id="given" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label></div>
+<div class="row sp"><b data-t="total"></b><span class="tot n" id="tot"></span></div><p id="chg" style="min-height:26px"></p>
+<div class="pay"><button class="green" data-pay="cash" data-t="cash"></button><button class="blue" data-f="card" data-pay="card" data-t="card"></button><button class="violet" data-f="bizum" data-pay="bizum" data-t="bizum"></button><button class="orange" data-f="mix" data-pay="mix" data-t="mix"></button></div>
+<button id="clr" data-t="clr" style="width:100%;margin-top:10px"></button></div></div><div id="bar"><button class="red" id="go"></button></div></section>
+
+<section class="view" id="tix"><button class="hb" data-f="help" data-h="tix" data-t="help"></button><h2 data-t="alltix"></h2><label style="max-width:380px;margin-top:8px"><span data-t="find"></span><input id="q" type="search"></label><div class="list" id="tl"></div></section>
+
+<section class="view" id="stock"><button class="hb" data-f="help" data-h="stock" data-t="help"></button><h2 data-t="shopstock"></h2><button class="orange make" data-new="prd" data-t="newp"></button><p id="made" class="goodc" role="status"></p><label id="sqw" style="max-width:380px"><span data-t="findp"></span><input id="sq" type="search"></label><p id="lowmsg"></p><p id="val"></p><div class="list" id="sl"></div>
+<div class="two"><div><div class="row sp"><h2 data-t="rates"></h2><button class="blue" data-new="svc" data-t="news"></button></div><div class="list" id="rl"></div></div><div><h2 data-t="log"></h2><div class="list" id="lg"></div></div></div></section>
+
+<section class="view" id="money"><button class="hb" data-f="help" data-h="money" data-t="help"></button><h2 data-t="inout"></h2><div class="row who" style="margin-top:8px"><span class="row" id="per"></span><label><span data-t="pick"></span><input id="pd" type="date"></label></div><div class="big" id="big"></div>
+<div class="two"><div><h2 data-t="how"></h2><div class="bars" id="bp"></div></div><div><h2 data-t="bywho"></h2><div class="bars" id="bb"></div></div></div>
+<div class="two"><div class="card"><h2 data-t="eod"></h2><label><span data-t="float"></span><input id="fl" type="number" inputmode="decimal" min="0" step="any"></label><div class="list" id="close"></div><label style="margin-top:12px"><span data-t="count"></span><input id="cnt" type="number" inputmode="decimal" min="0" step="any"></label><p id="dif" style="min-height:28px"></p><button class="green" id="cl" data-t="closeb"></button><h3 data-t="closes" style="margin-top:16px"></h3><div class="list" id="ch"></div></div>
+<div class="card"><h2 data-t="exp"></h2><button class="red" data-cat="other" data-t="takeout" style="width:100%;margin:10px 0"></button><div class="list" id="el"></div></div></div></section>
+
+<section class="view" id="set"><button class="hb" data-f="help" data-h="set" data-t="help"></button><div class="two" style="margin-top:0"><div class="card"><h2 data-t="shop"></h2>
+<label><span data-t="sname"></span><input dir="auto" data-s="name" maxlength="40"></label><label><span data-t="addr"></span><input dir="auto" data-s="addr" maxlength="80"></label><div class="form" style="margin:0"><label><span data-t="cp"></span><input data-s="cp" inputmode="numeric" maxlength="5" placeholder="08014" dir="ltr"></label><label><span data-t="city"></span><input dir="auto" data-s="city" maxlength="40" placeholder="Barcelona"></label></div><label data-f="nif"><span data-t="nif"></span><input data-s="nif" maxlength="20"></label><label><span data-t="tel"></span><input dir="ltr" data-s="tel" maxlength="20"></label><label><span data-t="msg"></span><input dir="auto" data-s="msg" maxlength="80"></label>
+<div class="form"><label><span data-t="iva"></span><input data-s="iva" type="number" min="0" max="50" step="any"></label><label><span data-t="width"></span><select data-s="paper"><option value="80">80 mm</option><option value="58">58 mm</option></select></label></div>
+<label class="row"><input type="checkbox" data-s="auto"><span data-t="auto" style="flex:1"></span></label></div>
+<form class="card" id="af"><h2 data-t="acct"></h2><label><span data-t="oldp"></span><input id="ao" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" autocomplete="current-password" required dir="ltr"></label><label><span data-t="user"></span><input id="au" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" maxlength="30" required dir="ltr"></label><label><span data-t="newpw"></span><input id="ap" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" autocomplete="new-password" required dir="ltr"></label><label><span data-t="pass2"></span><input id="ap2" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" autocomplete="new-password" required dir="ltr"></label><p id="am" role="status" style="min-height:26px"></p><button class="violet" data-t="save"></button></form>
+<div class="card"><h2 data-t="data"></h2><p data-t="datah" style="margin:8px 0"></p><div class="row"><button class="green" id="bk" data-t="bk"></button><button class="blue" id="csv" data-t="csv"></button></div></div><div class="card"><h2 data-t="trash"></h2><p data-t="trashh"></p><div class="list" id="tr"></div></div></div></section>
+
+<section class="view" id="staff"><button class="hb" data-f="help" data-h="staff" data-t="help"></button><h2 data-t="staffh"></h2><button class="blue make" id="nw" data-t="addb"></button><p id="wmade" class="goodc" role="status"></p><div class="team" id="bl"></div></section>
+<section class="view" id="wallet"><button class="hb" data-f="help" data-h="wallet" data-t="help"></button><h2 data-t="walleth" id="wht"></h2><div class="wal" id="wb"></div>
+<h2 data-t="outh" style="margin-top:20px"></h2><div class="tiles" id="wcat"></div>
+<div class="row" id="wmv"><button class="green" data-mv="in" data-t="mvin" style="flex:1 1 150px"></button><button class="blue" data-mv="c2b" data-t="mvc2b" style="flex:1 1 150px"></button><button data-mv="fix" data-t="mvfix" style="flex:1 1 150px"></button></div>
+<div class="two"><div id="wom"><h2 data-t="outm"></h2><div class="bars" id="wo2"></div></div><div><h2 data-t="whist"></h2><div class="list" id="wh"></div></div></div></section>
+</main>
+<dialog id="pd2"><form id="pf"><h2 id="pt"></h2><div class="form"><label style="grid-column:1/-1"><span id="pal"></span><input id="pa" type="number" inputmode="decimal" min="0" step="any" required></label><label id="pml"><span id="pmt"></span><select id="pm"><option value="cash" data-t="drawer2"></option><option value="bank" data-t="bank2"></option></select></label><label id="pwl"><span data-t="whichw"></span><select id="pw"></select></label><label id="pbl"><span data-t="whotook"></span><select id="pb"></select></label><label style="grid-column:1/-1"><span id="pnt"></span><input id="pn" dir="auto" maxlength="80"></label></div><p id="pe" class="badc" role="alert"></p><div class="row"><button class="green" data-t="save" style="flex:1"></button><button type="button" id="px" data-t="cancel" style="flex:1"></button></div></form></dialog>
+<dialog id="md"><form id="mf"><h2 data-t="mixh"></h2><div class="row sp"><b data-t="total"></b><span class="tot n" id="mto"></span></div><div id="mr1"></div><p id="ms" style="font-size:19px;min-height:32px"></p><div class="row"><button class="green" id="mgo" data-t="mixok" style="flex:1"></button><button type="button" id="mcx" data-t="cancel" style="flex:1"></button></div></form></dialog>
+<dialog id="wd" style="width:min(94vw,520px)"><form id="wf"><h2 id="wt"></h2><div class="form"><label style="grid-column:1/-1"><span data-t="fullname"></span><input id="wn" dir="auto" required maxlength="40"></label><label><span data-t="wtel"></span><input id="wp" type="tel" inputmode="tel" maxlength="20" dir="ltr"></label><label><span data-t="wstart"></span><input id="ws" type="date"></label><label><span data-t="wpct"></span><input id="wc" type="number" inputmode="decimal" min="0" max="100" step="any"></label><label style="grid-column:1/-1"><span data-t="wnote"></span><input id="wo" dir="auto" maxlength="120"></label></div>
+<div class="card" style="background:var(--bg)"><h3 data-t="wlogin"></h3><p data-t="wloginh" style="font-size:14px"></p><div class="form"><label><span data-t="user"></span><input id="wu" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="30" dir="ltr"></label><label><span id="wpl"></span><input id="wpw" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" dir="ltr"></label></div><h3 data-t="wcan"></h3><div id="wperm"></div></div>
+<label class="sw" style="margin-top:8px"><span data-t="wactive"></span><input type="checkbox" id="wa"></label><p id="we" class="badc" role="alert"></p>
+<div class="row" style="margin-top:10px"><button class="green" id="wsv" data-t="save" style="flex:1"></button><button type="button" id="wx" data-t="cancel" style="flex:1"></button><button type="button" id="wdel" data-t="del" style="flex:1"></button></div></form></dialog>
+<dialog id="dlg" aria-label="Ticket"><p id="dchg" class="goodc" style="font-size:22px;text-align:center"></p><div class="paper" id="paper"></div><div class="card" data-f="wa" style="background:var(--bg);margin-top:12px;padding:12px"><div class="row"><label style="flex:1 1 150px"><span data-t="wanum"></span><input id="wt1" type="tel" inputmode="tel" placeholder="612 345 678" dir="ltr" autocomplete="off"></label><a class="wa" id="wal" target="_blank" rel="noopener" href="https://wa.me/" data-t="wasend" style="align-self:end"></a></div><p id="wae" class="badc" role="alert"></p></div><div class="row" style="margin-top:12px"><button class="red" id="pdf" data-f="pdf" data-t="pdf" style="flex:1"></button><button class="blue" id="pr" data-f="print" data-t="print" style="flex:1"></button><button class="slate" id="ok" data-t="next" style="flex:1 1 100%"></button></div></dialog>
+<dialog id="hd"><h2 id="ht"></h2><div id="hs"></div><button class="green" id="hx" data-t="gotit" style="width:100%;margin-top:14px"></button></dialog>
+<dialog id="ed"><form id="ef2"><h2 id="et"></h2><div class="form"><label style="grid-column:1/-1"><span data-t="fullname"></span><input id="in" dir="auto" required maxlength="80"></label><label><span data-t="price"></span><input id="ip" type="number" inputmode="decimal" min="0.01" step="any" required></label><label class="po"><span data-t="cost"></span><input id="ic" type="number" inputmode="decimal" min="0" step="any"></label><label class="po"><span data-t="qty"></span><input id="iq" type="number" inputmode="numeric" min="0" step="1"></label><label><span data-t="pic"></span><select id="ie"></select></label><label class="po"><span data-t="lowat"></span><input id="il" type="number" inputmode="numeric" min="0" step="1"></label><label><span data-t="esname"></span><input id="is" maxlength="60"></label></div><label class="sw"><span data-t="inshow"></span><input type="checkbox" id="io"></label><p id="ee" class="badc" role="alert"></p>
+<div class="row"><button class="green" data-t="save" style="flex:1"></button><button type="button" id="ex" data-t="cancel" style="flex:1"></button><button type="button" id="idel" data-t="del" style="flex:1"></button></div></form></dialog>
+<script>
+{
+// Every text: [Urdu, English, Spanish]
+const TXT={
+ "sell":["سیل", "Sell", "Vender"],
+ "tix":["ٹکٹیں", "Tickets", "Tickets"],
+ "stock":["سٹاک", "Stock", "Stock"],
+ "money":["آمدنی", "Income", "Caja"],
+ "set":["سیٹنگ", "Settings", "Ajustes"],
+ "who":["👤 کام کس نے کیا؟", "👤 Who did the work?", "👤 ¿Quién atiende?"],
+ "svcs":["✂️ کام", "✂️ Services", "✂️ Servicios"],
+ "prds":["🧴 چیزیں", "🧴 Products", "🧴 Productos"],
+ "bill":["🛒 گاہک کا حساب", "🛒 Customer's bill", "🛒 Cuenta del cliente"],
+ "disc":["🎁 رعایت €", "🎁 Discount €", "🎁 Descuento €"],
+ "given":["💵 گاہک نے دیے €", "💵 Cash given €", "💵 Entregado €"],
+ "total":["کل", "Total", "Total"],
+ "cash":["💵 نقد", "💵 Cash", "💵 Efectivo"],
+ "card":["💳 کارڈ", "💳 Card", "💳 Tarjeta"],
+ "bizum":["📱 Bizum", "📱 Bizum", "📱 Bizum"],
+ "clr":["🗑️ حساب صاف کریں", "🗑️ Clear bill", "🗑️ Vaciar cuenta"],
+ "left":["باقی", "left", "quedan"],
+ "short":["کم ہیں", "missing", "faltan"],
+ "over":["زیادہ ہیں", "too much", "sobran"],
+ "back":["گاہک کو واپس دیں:", "Change to give:", "Cambio:"],
+ "take":["پیسے لیں", "Take payment", "Cobrar"],
+ "empty":["کام یا چیز کا بٹن دبائیں", "Tap a service or product", "Pulsa un servicio o producto"],
+ "alltix":["🧾 تمام ٹکٹیں", "🧾 All tickets", "🧾 Todos los tickets"],
+ "find":["🔎 نمبر، کام یا ورکر تلاش کریں", "🔎 Search number, service or barber", "🔎 Buscar número, servicio o barbero"],
+ "see":["🧾 دیکھیں", "🧾 View", "🧾 Ver"],
+ "void":["↩️ واپسی", "↩️ Refund", "↩️ Devolver"],
+ "voided":["واپس ہو گئی", "Refunded", "Devuelto"],
+ "refof":["واپسی، ٹکٹ", "Refund of ticket", "Devolución del ticket"],
+ "sure":["❗ پکا؟", "❗ Sure?", "❗ ¿Seguro?"],
+ "none":["ابھی کوئی ٹکٹ نہیں", "No tickets yet", "No hay tickets todavía"],
+ "shopstock":["📦 دکان کا مال", "📦 Shop stock", "📦 Stock de la tienda"],
+ "low":["⚠️ ختم ہونے والا:", "⚠️ Running low:", "⚠️ Queda poco:"],
+ "full":["✅ سارا مال پورا ہے", "✅ Stock is fine", "✅ Stock completo"],
+ "value":["کل مال کی قیمت (خرید)", "Stock value at cost", "Valor del stock (coste)"],
+ "newp":["➕ نئی چیز بنائیں", "➕ Create new product", "➕ Crear producto nuevo"],
+ "news":["➕ نیا کام بنائیں", "➕ Create service", "➕ Crear servicio"],
+ "edit":["✏️ بدلیں", "✏️ Edit", "✏️ Editar"],
+ "arr":["📥 مال آیا", "📥 Received", "📥 Entrada"],
+ "howm":["کتنے؟", "How many?", "¿Cuántos?"],
+ "sellp":["بیچ", "Price", "Venta"],
+ "buyp":["خرید", "Cost", "Coste"],
+ "gain":["بچت", "Margin", "Margen"],
+ "log":["📜 مال کب آیا، کب گیا", "📜 Stock movements", "📜 Movimientos de stock"],
+ "in":["📥 آیا", "📥 Received", "📥 Entrada"],
+ "sale":["🛒 بکا", "🛒 Sold", "🛒 Venta"],
+ "ref":["↩️ واپس", "↩️ Returned", "↩️ Devolución"],
+ "fix":["✏️ گنتی ٹھیک کی", "✏️ Count corrected", "✏️ Corrección"],
+ "nolog":["ابھی کچھ نہیں", "Nothing yet", "Nada todavía"],
+ "rates":["✂️ کام اور ریٹ", "✂️ Services and prices", "✂️ Servicios y precios"],
+ "name":["نام", "Name", "Nombre"],
+ "esname":["ٹکٹ پر سپینش نام", "Spanish name on the ticket", "Nombre en el ticket"],
+ "price":["بیچنے کا ریٹ €", "Selling price €", "Precio de venta €"],
+ "cost":["خرید کا ریٹ €", "Cost €", "Coste €"],
+ "qty":["تعداد", "Quantity", "Cantidad"],
+ "lowat":["کتنے رہ جائیں تو بتائے", "Warn when this many left", "Avisar cuando queden"],
+ "pic":["تصویر", "Icon", "Icono"],
+ "save":["✅ محفوظ کریں", "✅ Save", "✅ Guardar"],
+ "cancel":["✖️ بند کریں", "✖️ Close", "✖️ Cerrar"],
+ "del":["🗑️ حذف کریں", "🗑️ Delete", "🗑️ Borrar"],
+ "inout":["💶 آمدنی اور خرچہ", "💶 Income and expenses", "💶 Ingresos y gastos"],
+ "d":["آج", "Today", "Hoy"],
+ "w":["7 دن", "7 days", "7 días"],
+ "m":["یہ مہینہ", "This month", "Este mes"],
+ "pick":["📅 کوئی اور دن", "📅 Another day", "📅 Otro día"],
+ "inc":["💰 کل سیل", "💰 Total sales", "💰 Ventas"],
+ "cnt":["🧾 ٹکٹیں", "🧾 Tickets", "🧾 Tickets"],
+ "cogs":["📦 بکے مال کی خرید", "📦 Cost of goods sold", "📦 Coste productos"],
+ "exp":["➖ خرچہ", "➖ Expenses", "➖ Gastos"],
+ "net":["✅ باقی بچے", "✅ Left over", "✅ Queda"],
+ "how":["💳 پیسے کس طرح آئے", "💳 How customers paid", "💳 Formas de pago"],
+ "bywho":["👤 کس نے کتنا کام کیا", "👤 Sales by barber", "👤 Ventas por barbero"],
+ "eod":["🔐 شام کا حساب (آج)", "🔐 End-of-day count (today)", "🔐 Cierre de caja (hoy)"],
+ "float":["🌅 صبح کیش باکس میں کتنے تھے؟ €", "🌅 Cash in drawer this morning €", "🌅 Fondo inicial de hoy €"],
+ "cs":["💵 نقد سیل", "💵 Cash sales", "💵 Ventas en efectivo"],
+ "ce":["➖ کیش باکس سے خرچہ", "➖ Expenses from drawer", "➖ Gastos del cajón"],
+ "want":["🔐 اب کیش باکس میں ہونے چاہئیں", "🔐 Should be in drawer now", "🔐 Debe haber en el cajón"],
+ "count":["💶 گن کر کتنے نکلے؟ €", "💶 Cash counted €", "💶 Efectivo contado €"],
+ "okd":["✅ حساب پورا ہے", "✅ Count matches", "✅ Cuadra"],
+ "closeb":["🔒 آج کا حساب محفوظ کریں", "🔒 Save today's count", "🔒 Guardar cierre de hoy"],
+ "closes":["پچھلے حساب", "Previous counts", "Cierres anteriores"],
+ "much":["کتنا €", "Amount €", "Importe €"],
+ "from":["کہاں سے دیا", "Paid from", "Pagado desde"],
+ "drawer":["💵 کیش باکس سے", "💵 Cash drawer", "💵 Cajón"],
+ "bank":["🏦 بینک سے", "🏦 Bank", "🏦 Banco"],
+ "shop":["🏪 دکان کی معلومات (ٹکٹ پر)", "🏪 Shop details (on the ticket)", "🏪 Datos de la tienda (en el ticket)"],
+ "sname":["دکان کا نام", "Shop name", "Nombre de la tienda"],
+ "addr":["پتہ", "Address", "Dirección"],
+ "nif":["NIF / CIF", "NIF / CIF", "NIF / CIF"],
+ "tel":["💬 فون / WhatsApp", "💬 Phone / WhatsApp", "💬 Teléfono / WhatsApp"],
+ "msg":["ٹکٹ کے نیچے پیغام", "Message at the bottom", "Mensaje al final"],
+ "iva":["IVA %", "IVA %", "IVA %"],
+ "width":["ٹکٹ کا کاغذ", "Ticket paper", "Papel del ticket"],
+ "auto":["🖨️ سیل ہوتے ہی ٹکٹ خود پرنٹ ہو", "🖨️ Print the ticket after every sale", "🖨️ Imprimir ticket tras cada venta"],
+ "addb":["➕ نیا ورکر بنائیں", "➕ Create worker", "➕ Crear empleado"],
+ "barber":["کاریگر", "Barber", "Barbero"],
+ "data":["💾 ڈیٹا سنبھال کر رکھیں", "💾 Keep your data safe", "💾 Copia de seguridad"],
+ "datah":["حساب آن لائن محفوظ ہے، فون یا لیپ ٹاپ بدلنے سے نہیں مٹتا۔ پھر بھی ہر ہفتے بیک اپ نکال کر رکھیں۔", "Everything is stored online, so changing phone or laptop loses nothing. Still, save a backup every week.", "Todo se guarda en internet, no se pierde al cambiar de móvil u ordenador. Aun así, guarda una copia cada semana."],
+ "bk":["⬇️ بیک اپ نکالیں", "⬇️ Save backup", "⬇️ Guardar copia"],
+ "rs":["⬆️ بیک اپ واپس ڈالیں", "⬆️ Restore backup", "⬆️ Restaurar copia"],
+ "csv":["📊 gestor کے لیے فائل (Excel)", "📊 File for the gestor (Excel)", "📊 Archivo para el gestor (Excel)"],
+ "rsq":["❗ موجودہ ڈیٹا کی جگہ یہ بیک اپ آ جائے گا۔ تاریخ:", "❗ This backup will replace the current data. Date:", "❗ Esta copia reemplazará los datos actuales. Fecha:"],
+ "rsok":["✅ ہاں، واپس ڈالیں", "✅ Yes, restore it", "✅ Sí, restaurar"],
+ "rsbad":["یہ فائل اس سسٹم کا بیک اپ نہیں", "This file is not a backup from this system", "Este archivo no es una copia de este sistema"],
+ "wbk":["💾 7 دن سے بیک اپ نہیں نکالا", "💾 No backup for 7 days", "💾 Sin copia desde hace 7 días"],
+ "wsave":["🛑 ڈیٹا محفوظ نہیں ہو رہا! ابھی بیک اپ نکالیں", "🛑 Data is NOT being saved! Save a backup now", "🛑 ¡Los datos NO se guardan! Guarda una copia ya"],
+ "wrates":["✂️ پہلے ریٹ ٹھیک کریں، یہ صرف نمونہ ہیں", "✂️ Set your prices first, these are only examples", "✂️ Pon tus precios, estos son de ejemplo"],
+ "ratesok":["✅ ریٹ ٹھیک ہیں", "✅ Prices are right", "✅ Precios correctos"],
+ "print":["🖨️ پرنٹ", "🖨️ Print", "🖨️ Imprimir"],
+ "next":["✅ اگلا گاہک", "✅ Next customer", "✅ Siguiente cliente"],
+ "less":["کم کریں", "Less", "Menos"],
+ "more":["بڑھائیں", "More", "Más"],
+ "login":["🔑 لاگ اِن", "🔑 Log in", "🔑 Iniciar sesión"],
+ "mk":["👤 اپنا یوزر نیم اور پاسورڈ بنائیں", "👤 Create your username and password", "👤 Crea tu usuario y contraseña"],
+ "mkh":["یہ صرف ایک بار ہوگا، پھر ہر فون پر یہی چلے گا۔ پاسورڈ کم از کم 6 حروف کا ہو۔", "This happens only once. Use at least 6 characters.", "Solo la primera vez. Mínimo 6 caracteres."],
+ "user":["👤 یوزر نیم", "👤 Username", "👤 Usuario"],
+ "pass":["🔒 پاسورڈ", "🔒 Password", "🔒 Contraseña"],
+ "newpw":["🔒 نیا پاسورڈ", "🔒 New password", "🔒 Nueva contraseña"],
+ "oldp":["🔒 پرانا پاسورڈ", "🔒 Current password", "🔒 Contraseña actual"],
+ "pass2":["🔒 پاسورڈ دوبارہ لکھیں", "🔒 Repeat the password", "🔒 Repite la contraseña"],
+ "show":["👁️ پاسورڈ دکھائیں", "👁️ Show password", "👁️ Mostrar contraseña"],
+ "enter":["✅ اندر جائیں", "✅ Enter", "✅ Entrar"],
+ "forgot":["❓ پاسورڈ بھول گئے", "❓ Forgot password", "❓ Olvidé la contraseña"],
+ "code":["🔢 8 ہندسوں کا کوڈ", "🔢 8-digit code", "🔢 Código de 8 cifras"],
+ "codeq":["پہلی بار ملا ہوا کوڈ لکھیں اور نیا پاسورڈ بنائیں", "Enter the code you wrote down and choose a new password", "Escribe el código que apuntaste y elige una contraseña nueva"],
+ "codet":["📝 یہ کوڈ کاغذ پر لکھ لیں", "📝 Write this code on paper", "📝 Apunta este código en papel"],
+ "codeh":["پاسورڈ بھول گئے تو صرف اسی کوڈ سے کھلے گا۔ یہ دوبارہ نظر نہیں آئے گا۔", "If you forget the password, only this code opens the till. It is not shown again.", "Si olvidas la contraseña, solo este código abre la caja. No se vuelve a mostrar."],
+ "codeok":["✅ لکھ لیا، آگے چلیں", "✅ I wrote it down, continue", "✅ Apuntado, continuar"],
+ "wrong":["❌ یوزر نیم یا پاسورڈ غلط ہے", "❌ Wrong username or password", "❌ Usuario o contraseña incorrectos"],
+ "badcode":["❌ کوڈ غلط ہے", "❌ Wrong code", "❌ Código incorrecto"],
+ "min":["❌ پاسورڈ کم از کم 6 حروف کا ہو", "❌ Use at least 6 characters", "❌ Mínimo 6 caracteres"],
+ "nomatch":["❌ دونوں پاسورڈ ایک جیسے نہیں", "❌ The passwords do not match", "❌ Las contraseñas no coinciden"],
+ "match":["✅ دونوں پاسورڈ ایک جیسے ہیں", "✅ The passwords match", "✅ Las contraseñas coinciden"],
+ "help":["❓ کیسے کریں", "❓ How it works", "❓ Cómo se hace"],
+ "gotit":["✅ سمجھ آ گئی", "✅ Got it", "✅ Entendido"],
+ "dsale":["💰 آج", "💰 Today", "💰 Hoy"],
+ "fullname":["📝 پورا نام", "📝 Full name", "📝 Nombre completo"],
+ "findp":["🔎 چیز تلاش کریں", "🔎 Find a product", "🔎 Buscar producto"],
+ "noprd":["ابھی کوئی چیز نہیں۔ اوپر والا بڑا بٹن دبا کر پہلی چیز بنائیں۔", "No products yet. Tap the big button above to create the first one.", "Todavía no hay productos. Pulsa el botón grande de arriba para crear el primero."],
+ "madeh":["بن گئی! اور مال آئے تو تعداد لکھ کر «مال آیا» دبائیں", "created! When more arrives, type how many and tap Received", "¡creado! Cuando llegue más, escribe cuántos y pulsa Entrada"],
+ "dup":["❌ یہ نام پہلے سے موجود ہے", "❌ This name already exists", "❌ Este nombre ya existe"],
+ "rate":["ریٹ €", "Price €", "Precio €"],
+ "wnif":["⚠️ سیٹنگ میں NIF لکھیں، ٹکٹ پر چاہیے", "⚠️ Add the NIF in Settings, the ticket needs it", "⚠️ Pon el NIF en Ajustes, hace falta en el ticket"],
+ "staff":["ورکر", "Staff", "Equipo"],
+ "staffh":["👥 ورکر اور ان کے یوزر", "👥 Workers and their logins", "👥 Empleados y sus usuarios"],
+ "owner":["👑 مالک", "👑 Owner", "👑 Propietario"],
+ "worker":["💇 ورکر", "💇 Worker", "💇 Empleado"],
+ "showhide":["👁️ دکھائیں / چھپائیں", "👁️ Show / hide", "👁️ Mostrar / ocultar"],
+ "showhideh":["سبز = نظر آئے گا۔ بند کریں تو چھپ جائے گا، ڈیٹا نہیں مٹتا۔", "Green = visible. Switched off = hidden, nothing is deleted.", "Verde = visible. Apagado = oculto, no se borra nada."],
+ "f_tix":["🧾 ٹکٹوں والا صفحہ", "🧾 Tickets page", "🧾 Página de tickets"],
+ "f_stock":["📦 سٹاک والا صفحہ", "📦 Stock page", "📦 Página de stock"],
+ "f_money":["💶 آمدنی والا صفحہ", "💶 Income page", "💶 Página de caja"],
+ "f_now":["💰 آج کی سیل اوپر", "💰 Today's sales at the top", "💰 Ventas de hoy arriba"],
+ "f_prds":["🧴 سیل میں چیزیں", "🧴 Products when selling", "🧴 Productos al vender"],
+ "f_rate":["✏️ سیل پر ریٹ بدلنا", "✏️ Change price when selling", "✏️ Cambiar precio al vender"],
+ "f_disc":["🎁 رعایت", "🎁 Discount", "🎁 Descuento"],
+ "f_given":["💵 گاہک نے کتنے دیے", "💵 Cash given and change", "💵 Entregado y cambio"],
+ "f_card":["💳 کارڈ", "💳 Card", "💳 Tarjeta"],
+ "f_bizum":["📱 Bizum", "📱 Bizum", "📱 Bizum"],
+ "f_wa":["💬 WhatsApp ٹکٹ", "💬 WhatsApp ticket", "💬 Ticket por WhatsApp"],
+ "f_pdf":["📄 PDF ٹکٹ", "📄 PDF ticket", "📄 Ticket en PDF"],
+ "pdf":["📄 PDF", "📄 PDF", "📄 PDF"],
+ "f_print":["🖨️ پرنٹ", "🖨️ Print", "🖨️ Imprimir"],
+ "f_help":["❓ مدد کا بٹن", "❓ Help button", "❓ Botón de ayuda"],
+ "f_nif":["🔢 NIF (ٹکٹ پر)", "🔢 NIF (on the ticket)", "🔢 NIF (en el ticket)"],
+ "wtel":["📞 فون", "📞 Phone", "📞 Teléfono"],
+ "wstart":["📅 کب سے کام پر", "📅 Started on", "📅 Fecha de inicio"],
+ "wpct":["💵 کام میں حصہ %", "💵 Share of services %", "💵 Comisión de servicios %"],
+ "wnote":["📝 اور تفصیل", "📝 Notes", "📝 Notas"],
+ "wlogin":["🔑 ورکر کا اپنا لاگ اِن", "🔑 The worker's own login", "🔑 Acceso del empleado"],
+ "wloginh":["خالی چھوڑیں تو صرف نام بنے گا، لاگ اِن نہیں۔", "Leave empty to add only the name, without a login.", "Déjalo vacío para crear solo el nombre, sin acceso."],
+ "wnewp":["🔒 نیا پاسورڈ (خالی = پرانا رہے)", "🔒 New password (empty = keep)", "🔒 Nueva contraseña (vacío = igual)"],
+ "wcan":["ورکر کیا کر سکتا ہے؟", "What can this worker do?", "¿Qué puede hacer?"],
+ "p_tix":["🧾 اپنی ٹکٹیں دیکھے", "🧾 See own tickets", "🧾 Ver sus tickets"],
+ "p_price":["✏️ ریٹ کم کرے، رعایت دے", "✏️ Change prices and give discounts", "✏️ Cambiar precio y dar descuento"],
+ "p_refund":["↩️ واپسی کرے", "↩️ Make refunds", "↩️ Hacer devoluciones"],
+ "p_stock":["📦 سٹاک اور ریٹ بدلے", "📦 Manage stock and prices", "📦 Gestionar stock y precios"],
+ "p_money":["💶 ساری دکان کی آمدنی دیکھے", "💶 See the whole shop's income", "💶 Ver la caja de toda la tienda"],
+ "wactive":["✅ ابھی کام کرتا ہے", "✅ Works here now", "✅ Trabaja aquí ahora"],
+ "woff":["🚫 ابھی کام پر نہیں", "🚫 Not working now", "🚫 No trabaja ahora"],
+ "wnolog":["لاگ اِن نہیں بنا", "No login yet", "Sin acceso todavía"],
+ "wshare":["حصہ", "Share", "Comisión"],
+ "wtell":["یوزر نیم اور پاسورڈ ورکر کو بتا دیں", "tell the worker their username and password", "dile al empleado su usuario y contraseña"],
+ "udup":["❌ یہ یوزر نیم پہلے سے ہے", "❌ This username is taken", "❌ Ese usuario ya existe"],
+ "uneed":["❌ یوزر نیم بھی لکھیں", "❌ Type a username too", "❌ Escribe también el usuario"],
+ "pneed":["❌ پاسورڈ بھی لکھیں", "❌ Type a password too", "❌ Escribe también la contraseña"],
+ "hidden":["چھپی ہوئی", "hidden", "oculto"],
+ "inshow":["👁️ سیل میں نظر آئے", "👁️ Show when selling", "👁️ Mostrar al vender"],
+ "wanum":["💬 گاہک کا WhatsApp نمبر", "💬 Customer's WhatsApp", "💬 WhatsApp del cliente"],
+ "wasend":["💬 WhatsApp کریں", "💬 Send on WhatsApp", "💬 Enviar por WhatsApp"],
+ "wabad":["❌ نمبر ٹھیک نہیں", "❌ Check the number", "❌ Revisa el número"],
+ "wallet":["والیٹ", "Wallet", "Cartera"],
+ "walleth":["👛 کتنے پیسے ہیں؟", "👛 How much money is there?", "👛 ¿Cuánto dinero hay?"],
+ "indrawer":["💵 کیش باکس میں", "💵 In the cash drawer", "💵 En el cajón"],
+ "inbank":["🏦 بینک میں (کارڈ، Bizum)", "🏦 In the bank (card, Bizum)", "🏦 En el banco (tarjeta, Bizum)"],
+ "intotal":["👛 کل ملا کر", "👛 All together", "👛 En total"],
+ "outh":["➖ پیسے نکالیں: کس لیے؟", "➖ Take money out: what for?", "➖ Sacar dinero: ¿para qué?"],
+ "takeout":["➖ پیسے نکالیں", "➖ Take money out", "➖ Sacar dinero"],
+ "c_pay":["👷 ورکر کی تنخواہ", "👷 Worker's wages", "👷 Sueldo"],
+ "c_rent":["🏠 دکان کا کرایہ", "🏠 Shop rent", "🏠 Alquiler"],
+ "c_light":["💡 بجلی کا بل", "💡 Electricity", "💡 Luz"],
+ "c_water":["💧 پانی کا بل", "💧 Water", "💧 Agua"],
+ "c_goods":["📦 مال خریدا", "📦 Bought stock", "📦 Compra de productos"],
+ "c_own":["👑 مالک نے لیے", "👑 Owner took", "👑 Retirada del dueño"],
+ "c_other":["📝 اور خرچہ", "📝 Other expense", "📝 Otro gasto"],
+ "mvin":["➕ پیسے ڈالے", "➕ Put money in", "➕ Meter dinero"],
+ "mvc2b":["🏦 کیش بینک میں جمع", "🏦 Cash to bank", "🏦 Ingresar en el banco"],
+ "mvfix":["✏️ اصل رقم لکھیں", "✏️ Set the real amount", "✏️ Poner el importe real"],
+ "realam":["اب اصل میں کتنے ہیں؟ €", "How much is really there now? €", "¿Cuánto hay de verdad? €"],
+ "where":["کہاں؟", "Where?", "¿Dónde?"],
+ "drawer2":["💵 کیش باکس", "💵 Cash drawer", "💵 Cajón"],
+ "bank2":["🏦 بینک", "🏦 Bank", "🏦 Banco"],
+ "whichw":["👷 کس ورکر کو؟", "👷 Which worker?", "👷 ¿A qué empleado?"],
+ "needam":["❌ رقم لکھیں", "❌ Type the amount", "❌ Escribe el importe"],
+ "outm":["📊 اس مہینے کہاں خرچ ہوئے", "📊 Where it went this month", "📊 En qué se ha ido este mes"],
+ "whist":["📜 پیسے کب آئے، کب گئے", "📜 Money in and out", "📜 Entradas y salidas"],
+ "cm":["🔄 کیش ڈالا / نکالا", "🔄 Cash moved in or out", "🔄 Efectivo metido o ingresado"],
+ "paidm":["تنخواہ دی (یہ مہینہ)", "Wages paid (this month)", "Sueldo pagado (este mes)"],
+ "mix":["🔀 مکس", "🔀 Mixed", "🔀 Mixto"],
+ "mixh":["🔀 کس طرح کتنے دیے؟", "🔀 How much each way?", "🔀 ¿Cuánto de cada forma?"],
+ "rest":["باقی", "Rest", "Resto"],
+ "mixgood":["✅ پورے ہو گئے", "✅ Adds up", "✅ Cuadra"],
+ "mixok":["✅ سیل پکی کریں", "✅ Finish sale", "✅ Cobrar"],
+ "f_wallet":["👛 والیٹ والا صفحہ", "👛 Wallet page", "👛 Página de cartera"],
+ "f_mix":["🔀 مکس پیمنٹ", "🔀 Mixed payment", "🔀 Pago mixto"],
+ "c_net":["📶 انٹرنیٹ / فون", "📶 Internet / phone", "📶 Internet / teléfono"],
+ "c_gest":["📋 gestor / ٹیکس", "📋 Gestor / taxes", "📋 Gestor / impuestos"],
+ "c_fix":["🔧 مرمت / صفائی", "🔧 Repairs / cleaning", "🔧 Reparación / limpieza"],
+ "p_out":["💸 کیش باکس سے پیسے نکالے (وجہ لکھ کر)", "💸 Take cash out (must write why)", "💸 Sacar efectivo (escribiendo el motivo)"],
+ "whotook":["✍️ پیسے کس نے نکالے؟", "✍️ Who took the money?", "✍️ ¿Quién saca el dinero?"],
+ "whynote":["📝 کس لیے؟ (لکھنا ضروری ہے)", "📝 What for? (required)", "📝 ¿Para qué? (obligatorio)"],
+ "neednote":["❌ پہلے لکھیں کس لیے۔ بغیر لکھے پیسے نہیں نکلیں گے", "❌ Write what it is for first. Money can't be taken out without it", "❌ Escribe primero para qué. Sin motivo no se puede sacar dinero"],
+ "tookby":["نکالے:", "Taken by:", "Lo sacó:"],
+ "cp":["📮 پوسٹل کوڈ", "📮 Postcode", "📮 Código postal"],
+ "city":["شہر", "City", "Ciudad"],
+ "trash":["🗑️ ردی کی ٹوکری", "🗑️ Bin", "🗑️ Papelera"],
+ "trashh":["جو چیز حذف کی، یہاں سے واپس لائیں۔", "Anything deleted can be brought back here.", "Lo que borres se puede recuperar aquí."],
+ "trashe":["ٹوکری خالی ہے", "The bin is empty", "La papelera está vacía"],
+ "restore":["↩️ واپس لائیں", "↩️ Bring back", "↩️ Recuperar"],
+ "nonet":["📡 انٹرنیٹ نہیں چل رہا۔ دوبارہ کوشش کریں", "📡 No internet. Try again", "📡 Sin internet. Inténtalo otra vez"],
+ "wait":["⏳ بہت بار غلط لکھا۔ 15 منٹ بعد کوشش کریں", "⏳ Too many wrong tries. Wait 15 minutes", "⏳ Demasiados intentos. Espera 15 minutos"],
+ "gone":["❌ یہ چیز بدل گئی یا حذف ہو گئی۔ دوبارہ دیکھیں", "❌ This was changed or deleted. Look again", "❌ Esto ha cambiado o se ha borrado. Míralo otra vez"],
+ "nostock":["📦 اتنا مال نہیں ہے", "📦 Not enough stock", "📦 No hay suficiente stock"],
+ "pricechg":["✏️ ریٹ بدل گیا ہے۔ کل دیکھ کر دوبارہ دبائیں", "✏️ A price has changed. Check the total and tap again", "✏️ Ha cambiado un precio. Mira el total y pulsa otra vez"],
+ "perm":["🔒 مالک نے اس کی اجازت نہیں دی", "🔒 The owner has not allowed this", "🔒 El propietario no lo permite"],
+ "badx":["❌ نہیں ہوا۔ دوبارہ کوشش کریں", "❌ That did not work. Try again", "❌ No ha funcionado. Inténtalo otra vez"],
+ "again":["🔑 دوبارہ لاگ اِن کریں", "🔑 Please log in again", "🔑 Inicia sesión otra vez"],
+ "loading":["⏳ کھل رہا ہے...", "⏳ Opening...", "⏳ Abriendo..."],
+ "startcode":["🎟️ شروع کرنے کا کوڈ", "🎟️ Starting code", "🎟️ Código de inicio"],
+ "changed":["✅ بدل گیا", "✅ Changed", "✅ Cambiado"],
+ "chrome":["❌ یہ فائل Chrome میں کھولیں", "❌ Open this file in Chrome", "❌ Abre este archivo en Chrome"],
+ "out":["🚪 لاگ آؤٹ", "🚪 Log out", "🚪 Salir"],
+ "acct":["🔑 یوزر نیم اور پاسورڈ بدلیں", "🔑 Change username and password", "🔑 Cambiar usuario y contraseña"]};
+// Built-in services and products, by id. An item the shop edits (cu:1) uses its own names.
+const NAME={
+ "1":["بال کٹائی", "Haircut", "Corte"],
+ "2":["داڑھی", "Beard", "Barba"],
+ "3":["بال اور داڑھی", "Haircut and beard", "Corte y barba"],
+ "4":["بچے کے بال", "Kids' haircut", "Corte niño"],
+ "5":["رنگ", "Hair colour", "Tinte"],
+ "6":["فیشل", "Facial", "Facial"],
+ "11":["شیمپو", "Shampoo", "Champú"],
+ "12":["جیل / ویکس", "Gel / wax", "Cera"],
+ "13":["داڑھی کا تیل", "Beard oil", "Aceite de barba"],
+ "14":["کنگھی", "Comb", "Peine"]};
+const HELP={"sell": [["slate", "👤", "جس نے کام کیا، اس کا نام دبائیں", "Tap who did the work", "Pulsa quién ha atendido"],
+ ["blue", "✂️", "کام کا بٹن دبائیں، جیسے بال کٹائی۔ کوئی چیز بھی بکی ہے تو وہ بھی دبائیں", "Tap the service, such as Haircut. If a product was sold too, tap it as well", "Pulsa el servicio, por ejemplo Corte. Si también vendes un producto, púlsalo"],
+ ["red", "✏️", "ریٹ کم کرنا ہے؟ حساب میں پیلے خانے کا 12 مٹا کر 8 لکھیں۔ صرف اسی گاہک کے لیے بدلے گا", "Lower price? In the bill, change 12 to 8 in the yellow box. It changes only for this customer", "¿Rebajar el precio? En la cuenta, cambia 12 por 8 en la casilla amarilla. Solo para este cliente"],
+ ["orange", "💶", "گاہک نے نقد دیا؟ لکھیں کتنے دیے۔ نیچے خود آ جائے گا کتنے واپس کرنے ہیں", "Paid in cash? Type how much they gave. The change to give back appears below", "¿Paga en efectivo? Escribe cuánto te da. Abajo sale el cambio"],
+ ["green", "💵", "نقد، کارڈ یا Bizum دبائیں۔ بس، سیل ہو گئی اور ٹکٹ آ گئی", "Tap Cash, Card or Bizum. The sale is saved and the ticket appears", "Pulsa Efectivo, Tarjeta o Bizum. La venta queda guardada y sale el ticket"],
+ ["orange", "🔀", "آدھے نقد آدھے کارڈ؟ «مکس» دبائیں اور لکھیں کس طرح کتنے دیے", "Part cash, part card? Tap Mixed and type how much each way", "¿Parte efectivo, parte tarjeta? Pulsa Mixto y escribe cuánto de cada"],
+ ["slate", "💬", "گاہک کو ٹکٹ چاہیے؟ نمبر لکھ کر WhatsApp کریں، یا PDF بنائیں، یا پرنٹ کریں", "Customer wants the ticket? Send it on WhatsApp, save a PDF or print it", "¿Quiere el ticket? Envíalo por WhatsApp, guarda el PDF o imprímelo"],
+ ["violet", "💰", "سب سے اوپر آج کی سیل خود جمع ہوتی رہتی ہے", "Today's total at the top adds up by itself", "Arriba se va sumando solo el total de hoy"]],
+"tix": [["violet", "🧾", "ہر سیل کی ٹکٹ یہاں ہے۔ «دیکھیں» دبائیں تو کھلے گی اور دوبارہ پرنٹ ہو گی", "Every sale is here. Tap View to open it or print it again", "Aquí están todas las ventas. Pulsa Ver para abrir o reimprimir"],
+ ["red", "↩️", "سیل غلط ہو گئی؟ اس کے سامنے «واپسی» دو بار دبائیں۔ پیسے اور مال واپس ہو جائیں گے", "Wrong sale? Tap Refund twice. Money and stock both go back", "¿Venta equivocada? Pulsa Devolver dos veces. Vuelven el dinero y el stock"]],
+"stock": [["orange", "➕", "بڑا بٹن «نئی چیز بنائیں» دبائیں", "Tap the big Create new product button", "Pulsa el botón grande Crear producto nuevo"],
+ ["blue", "📝", "پورا نام لکھیں، پھر بیچنے کا ریٹ، خرید کا ریٹ اور کتنے ہیں۔ پھر «محفوظ کریں»", "Type the full name, selling price, cost and how many you have. Then Save", "Escribe el nombre completo, precio, coste y cuántos hay. Luego Guardar"],
+ ["green", "📥", "بعد میں اور مال آئے؟ اسی چیز کے سامنے تعداد لکھیں اور «مال آیا» دبائیں", "More arrives later? Type how many next to that product and tap Received", "¿Llega más? Escribe cuántos al lado del producto y pulsa Entrada"],
+ ["violet", "✏️", "نام، ریٹ یا تعداد غلط ہے؟ «بدلیں» دبائیں", "Wrong name, price or quantity? Tap Edit", "¿Nombre, precio o cantidad mal? Pulsa Editar"],
+ ["slate", "🛒", "چیز بکے گی تو تعداد خود کم ہو جائے گی", "When you sell it, the quantity goes down by itself", "Al venderlo, la cantidad baja sola"]],
+"money": [["blue", "💰", "کل سیل: گاہکوں سے کتنے پیسے آئے", "Total sales: money that came in from customers", "Ventas: dinero que entró de los clientes"],
+ ["red", "➖", "خرچہ ہوا؟ «پیسے نکالیں» دبائیں", "Spent money? Tap Take money out", "¿Un gasto? Pulsa Sacar dinero"],
+ ["green", "✅", "باقی بچے = سیل − مال کی خرید − خرچہ", "Left over = sales − cost of products − expenses", "Queda = ventas − coste de productos − gastos"],
+ ["orange", "🌅", "صبح: لکھیں کیش باکس میں کتنے پیسے رکھے", "Morning: type how much cash is in the drawer", "Mañana: escribe cuánto hay en el cajón"],
+ ["violet", "🔐", "شام: پیسے گن کر لکھیں۔ سسٹم بتائے گا پورے ہیں، کم ہیں یا زیادہ۔ پھر محفوظ کریں", "Evening: count the cash and type it. The till says if it matches. Then save", "Noche: cuenta el efectivo y escríbelo. El sistema dice si cuadra. Luego guarda"]],
+"set": [["slate", "🏪", "دکان کا نام اور پتہ لکھیں۔ یہی ٹکٹ پر آئے گا", "Type the shop name and address. They go on the ticket", "Escribe nombre y dirección. Salen en el ticket"],
+ ["blue", "☰", "اوپر ☰ دبائیں: ہر چیز دکھائیں یا چھپائیں", "Tap ☰ at the top to show or hide each part", "Pulsa ☰ arriba para mostrar u ocultar cada parte"],
+ ["green", "💾", "ہر ہفتے بیک اپ نکال کر USB پر رکھیں", "Every week, save a backup to a USB stick", "Cada semana guarda una copia en un USB"]],
+"wallet": [["green", "💵", "کیش باکس میں کتنے، بینک میں کتنے: ہر سیل کے بعد خود بدلتا ہے", "How much is in the drawer and in the bank. It updates after every sale", "Cuánto hay en el cajón y en el banco. Cambia solo con cada venta"],
+ ["slate", "✏️", "پہلی بار: «اصل رقم لکھیں» دبائیں اور لکھیں ابھی کتنے پیسے ہیں", "First time: tap Set the real amount and type what is there now", "La primera vez: pulsa Poner el importe real y escribe lo que hay"],
+ ["red", "➖", "تنخواہ، کرایہ یا بل دیا؟ بٹن دبائیں، رقم اور وجہ لکھیں۔ بغیر لکھے پیسے نہیں نکلتے", "Paid wages, rent or a bill? Tap its button, type the amount and the reason. It won't save without one", "¿Sueldo, alquiler o recibo? Pulsa el botón, escribe importe y motivo. Sin motivo no se guarda"],
+ ["blue", "🏦", "کیش بینک میں جمع کرایا؟ وہ بٹن دبائیں", "Took cash to the bank? Tap that button", "¿Has ingresado efectivo en el banco? Pulsa ese botón"]],
+"staff": [["blue", "➕", "«نیا ورکر بنائیں» دبائیں، نام اور فون لکھیں", "Tap Create worker, type name and phone", "Pulsa Crear empleado, escribe nombre y teléfono"],
+ ["violet", "🔑", "اس کا یوزر نیم اور پاسورڈ بنائیں اور اسے بتا دیں", "Choose a username and password and tell the worker", "Pon usuario y contraseña y díselo"],
+ ["orange", "🔘", "بٹن سے چنیں وہ کیا کیا کر سکتا ہے", "Use the switches to choose what they can do", "Elige con los botones qué puede hacer"],
+ ["green", "💵", "حصہ % لکھیں تو سسٹم بتائے گا اس کے کتنے پیسے بنے", "Enter a share % and the till works out their money", "Pon su % y el sistema calcula lo que le toca"],
+ ["slate", "🚪", "ورکر لاگ آؤٹ کے بعد اپنے یوزر سے اندر آئے", "After Log out, the worker enters with their own user", "Tras Salir, el empleado entra con su usuario"]]};
+const K='punjab-peluqueria-caja',LG=['ur','en','es'],C=['blue','red','green','violet','orange'];
+const PAY={cash:['Efectivo','green'],card:['Tarjeta','blue'],bizum:['Bizum','violet']};
+// a mixed sale keeps its split in s.parts; cash goes to the drawer, card and Bizum to the bank
+const paid=(s,k)=>s.pay==='mix'?s.parts[k]||0:s.pay===k?s.tot:0;
+const payES=s=>s.pay==='mix'?Object.keys(PAY).filter(k=>s.parts[k]).map(k=>PAY[k][0]+' '+eur(s.parts[k])).join(' + '):PAY[s.pay][0];
+// why money went out: icon, colour. 'goods' and 'own' are not counted again as expenses in the income page
+const CAT={pay:['👷','blue'],rent:['🏠','violet'],light:['💡','orange'],water:['💧','blue'],goods:['📦','green'],net:['📶','violet'],gest:['📋','slate'],fix:['🔧','orange'],own:['👑','slate'],other:['📝','red']};
+const cat=e=>CAT[e.cat]?e.cat:'other',running=e=>!['goods','own'].includes(cat(e));
+const cname=(e,i=li())=>TXT['c_'+cat(e)][i]+(e.bid?' · '+bn(S.staff.find(w=>w.id===e.bid)?.name??e.wn??'',i):'')+(e.n?' · '+e.n:'');
+// who took the money: the owner, or a worker
+const place=()=>[S.shop.cp,S.shop.city].filter(Boolean).join(' ');
+const byn=(e,i=li())=>e.by==null?'':e.by==='o'?S.acc.u:bn(S.staff.find(w=>w.id===e.by)?.name??e.bw??'',i);
+// what is in the drawer or the bank: sales in, money out, and moves between them
+const flow=(w,f=()=>true)=>(S.base?.[w]||0)+S.sales.reduce((a,s)=>f(s)?a+(w==='cash'?paid(s,'cash'):paid(s,'card')+paid(s,'bizum')):a,0)-S.exp.reduce((a,e)=>f(e)&&(e.m==='cash')===(w==='cash')?a+e.a:a,0)+S.mv.reduce((a,m)=>f(m)?a+m[w]:a,0);
+const ICON='✂️ 🧔 💈 👦 🎨 💆 💇 🪒 💅 🧖 👑 🧴 🫙 🫧 🪮 🧼 🧽 💧 🌿 🎁 📦 🥤'.split(' ');
+const $=i=>document.getElementById(i),qa=s=>document.querySelectorAll(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=c=>(c<0?'−':'')+(Math.abs(c)/100).toFixed(2).replace('.',',')+' €',E=c=>`<span class="n">${eur(c)}</span>`;
+const cents=v=>Math.round((parseFloat(String(v).replace(',','.'))||0)*100),int=v=>Math.max(0,Math.floor(+v||0));
+const pad=n=>String(n).padStart(2,'0'),day=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const when=t=>new Date(t).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+// what a worker may do; the owner may do everything
+const PERM={tix:true,price:true,refund:false,stock:false,out:false,money:false};
+// parts the owner can show or hide from the menu
+const FEAT=['tix','stock','money','wallet','now','prds','rate','disc','given','card','bizum','mix','wa','pdf','print','help','nif'];
+const API='https://qqhyxsrxdtgrzgublbvo.supabase.co/rest/v1/rpc/',KEY='sb_publishable_tVPf_I3t_XncvCNqQziUyQ_YQE13h6n';
+const S={v:'sell',b:0,per:'d',cart:[],disc:'',given:'',lang:'ur',seen:{},shop:{name:'Punjab Peluquería'},acc:{u:''},hide:{},staff:[],svc:[],prd:[],sales:[],exp:[],mv:[],log:[],floats:{},closes:{},trash:[],base:{cash:0,bank:0},rev:0};
+let want=0,edit=null,made=0,tok=null,old=null,sk=null;
+try{const o=JSON.parse(localStorage.getItem(K+'-ui')||'{}');if(o.lang)S.lang=o.lang;S.seen=o.seen||{};tok=localStorage.getItem(K+'-t')}catch(e){}
+const save=()=>{try{localStorage.setItem(K+'-ui',JSON.stringify({lang:S.lang,seen:S.seen}))}catch(e){}};
+const setTok=v=>{tok=v;try{v?localStorage.setItem(K+'-t',v):localStorage.removeItem(K+'-t')}catch(e){}};
+let tT;const toast=k=>{const e=$('toast');e.textContent=t(k);try{e.hidePopover()}catch(x){}try{e.showPopover()}catch(x){}clearTimeout(tT);tT=setTimeout(()=>{try{e.hidePopover()}catch(x){}},5000)};
+const rpc=async(fn,body)=>{const c=new AbortController(),h=setTimeout(()=>c.abort(),15000);try{const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});if(!r.ok)throw Error('http '+r.status);return await r.json()}finally{clearTimeout(h)}};
+const apply=st=>{Object.assign(S,st);cur=st.cur;if(!owner())S.b=cur};
+// what the server may refuse, and the message for it
+const ERR={changed:'pricechg',bad:'badx'};
+// changes go out one at a time; a sale carries its own key, so sending it again can never record it twice
+let chain=Promise.resolve(),busy=false;
+const call=(op,a={})=>chain=chain.then(async()=>{busy=true;document.body.classList.add('busy');try{let r;for(let i=1;;i++)try{r=await rpc('pelu_call',{t:tok,op,a});break}catch(e){if(op!=='sell'||i>2)throw e;await new Promise(f=>setTimeout(f,900))}
+ if(r.err==='auth'){enter(false);draw();toast('again');return null}
+ if(r.state)apply(r.state);if(r.err)r.msg=ERR[r.err]||(TXT[r.err]?r.err:'badx');return r}
+ catch(e){toast('nonet');return null}finally{busy=false;document.body.classList.remove('busy')}});
+// do it, show the result; true when it went through
+const go=async(op,a)=>{const r=await call(op,a);if(!r)return false;draw();if(r.err){toast(r.msg);return false}return r};
+// other phones' changes arrive here, but never while someone is typing or has a window open
+const poll=async()=>{if(!on||busy||document.hidden||document.querySelector('dialog[open]')||/INPUT|SELECT/.test(document.activeElement?.tagName))return;const at=tok;try{const r=await rpc('pelu_call',{t:tok,op:'get',a:{},rev:S.rev});if(at!==tok||busy)return;if(r.err==='auth'){enter(false);draw();return}
+ if(r.state&&!document.querySelector('dialog[open]')&&!/INPUT|SELECT/.test(document.activeElement?.tagName)){apply(r.state);draw()}}catch(e){}};
+const li=()=>Math.max(0,LG.indexOf(S.lang)),t=k=>TXT[k][li()];
+const nm=(x,i=li())=>x.cu?(i===2&&x.es||x.n):NAME[x.id]?.[i]??x.n??'?';
+const bn=(b,i=li())=>b.replace(/^کاریگر (?=\d+$)/,TXT.barber[i]+' ');
+const all=()=>[...S.svc,...S.prd],get=id=>all().find(x=>x.id===id),isP=x=>'q'in x;
+// l.p = price changed for this customer only
+const lp=l=>(can('price')&&vis('rate')?l.p:null)??get(l.id).p;
+const lineSum=l=>{const o=get(l.id).p;return(lp(l)!==o?`<s>${E(o*l.k)}</s> `:'')+E(lp(l)*l.k)};
+const sum=()=>S.cart.reduce((a,l)=>a+lp(l)*l.k,0),disc=()=>!(can('price')&&vis('disc'))?0:Math.min(sum(),Math.max(0,cents(S.disc))),tot=()=>sum()-disc();
+const left=x=>x.q-(S.cart.find(l=>l.id===x.id)?.k||0);
+
+let cur='o';const owner=()=>cur==='o',me=()=>S.staff.find(w=>w.id===cur),can=p=>owner()||!!me()?.perms[p],vis=k=>!S.hide[k];
+const open1=v=>v==='sell'||(v==='set'||v==='staff'?owner():v==='wallet'?(can('money')||can('out'))&&vis(v):can(v)&&vis(v));
+const team=()=>S.staff.filter(w=>!w.off),sname=s=>S.staff.find(w=>w.id===s.bid)?.name??s.b;
+const mine=s=>can('money')||s.bid===cur;
+const setv=(e,v)=>{if(document.activeElement!==e)e.value=v};
+const arm=b=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.className='red';b.textContent=t('sure');return false};
+const tile=(x,i)=>`<button class="tile ${C[(i+(isP(x)?3:0))%5]}" data-add="${x.id}" ${isP(x)&&left(x)<1?'disabled':''}><i>${esc(x.e)}</i>${esc(nm(x))}<strong class="n">${eur(x.p)}</strong>${isP(x)?`<small>📦 ${left(x)} ${t('left')}</small>`:''}</button>`;
+function totals(){const n=S.cart.reduce((a,l)=>a+l.k,0),g=vis('given')?cents(S.given):0,T=tot();$('tot').textContent=eur(T);
+ $('chg').innerHTML=!g||!n?'':g<T?`<span class="badc">⚠️ ${E(T-g)} ${t('short')}</span>`:`<span class="goodc">↩️ ${t('back')} ${E(g-T)}</span>`;
+ qa('[data-pay]').forEach(b=>b.disabled=!n);$('bar').className=n?'on':'';$('go').innerHTML=`🛒 ${n} · ${E(T)} — ${t('take')}`}
+// Login. The password goes to the server over https and is checked there; this page keeps only a token.
+let mode='in',on=false,ready=false;
+const enter=v=>{on=v;S.cart=[];S.disc=S.given='';sk=null;old=null;if(!v){setTok(null);cur='o';mode='in';ready=true;for(const k of['sales','exp','mv','log','staff','svc','prd','trash'])S[k]=[];S.rev=0}};
+function lock(){document.body.classList.toggle('locked',!on);if(on)return;$('lname').textContent=S.shop.name;$('wait').textContent=ready?'':t('loading');$('lf').hidden=!ready||!$('lcode').hidden;
+ $('lt').textContent=t({in:'login',new:'mk',code:'forgot'}[mode]);$('lh').textContent=mode==='new'?t('mkh'):mode==='code'?t('codeq'):'';$('lpl').textContent=t(mode==='in'?'pass':'newpw');$('l2').hidden=mode==='in';$('lgo').textContent=t(mode==='in'?'enter':'save');$('lfor').hidden=mode==='new';$('lfor').textContent=t(mode==='code'?'login':'forgot');
+ $('l0').hidden=mode==='in';$('l0t').textContent=t(mode==='new'?'startcode':'code');$('l1').hidden=mode==='code';$('lu').required=mode!=='code'}
+const showCode=c=>{$('lf').hidden=true;$('lcode').hidden=false;$('lc').textContent=c.slice(0,4)+' '+c.slice(4);$('lcu').textContent=S.acc.u};
+const wipe=()=>['lu','lp','lp2','lcd'].forEach(i=>$(i).value='');
+async function login(){const u=$('lu').value,p=$('lp').value,er=k=>{$('lerr').className='badc';$('lerr').textContent=t(k)};$('lerr').textContent='';
+ if(mode!=='in'){if(p.length<6)return er('min');if(p!==$('lp2').value)return er('nomatch')}
+ $('lgo').disabled=true;try{const r=await rpc('pelu_auth',{op:{in:'login',new:'setup',code:'recover'}[mode],a:{u,p,code:$('lcd').value}});if(r.err)return er(TXT[r.err]?r.err:'badx');
+ enter(true);setTok(r.t);apply(r.state);wipe();S.v='sell';if(r.code){on=false;ready=true;showCode(r.code);if(location.hash)history.replaceState(null,'',location.pathname)}else{draw();first()}
+ }catch(e){er('nonet')}finally{$('lgo').disabled=false}}
+async function change(){const m=(k,g)=>{$('am').className=g?'goodc':'badc';$('am').textContent=t(k)},p=$('ap').value;
+ if(p.length<6)return m('min');if(p!==$('ap2').value)return m('nomatch');const r=await call('pass',{old:$('ao').value,u:$('au').value,pw:p});if(!r)return;if(r.err)return m(r.msg);$('af').reset();draw();m('changed',1)}
+function draw(){
+ S.cart=S.cart.filter(l=>get(l.id));if(!team().some(w=>w.id===S.b))S.b=team()[0]?.id??0;if(on&&!open1(S.v))S.v='sell';save();
+ const h=document.documentElement;h.lang=LG[li()];h.dir=li()?'ltr':'rtl';document.title=S.shop.name+' · caja';$('hname').textContent=S.shop.name;
+ qa('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));qa('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===h.lang));lock();if(!on)return;setv($('au'),S.acc.u);$('am').textContent='';
+ qa('[data-f]').forEach(e=>e.hidden=!vis(e.dataset.f));qa('[data-v]').forEach(b=>b.hidden=!open1(b.dataset.v));$('dl').hidden=!(can('price')&&vis('disc'));$('mt').hidden=!owner();
+ $('mn').textContent=owner()?S.acc.u:bn(me().name);$('mr').textContent=t(owner()?'owner':'worker');$('mav').textContent=[...$('mn').textContent.replace(/^[@\s]+/,'')][0]?.toUpperCase()||'👤';
+ $('ml').innerHTML=FEAT.map(k=>`<label class="sw"><span>${t('f_'+k)}</span><input type="checkbox" data-tg="${k}" ${vis(k)?'checked':''}></label>`).join('');
+ qa('.view').forEach(v=>v.classList.toggle('on',v.id===S.v));qa('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.v));
+ const W=[];if(!S.ratesOk)W.push(['orange','wrates','stock']);if(vis('nif')&&!S.shop.nif.trim())W.push(['orange','wnif','set']);if(S.sales.length&&Date.now()-(S.bkAt||S.t0)>6048e5)W.push(['blue','wbk','bk']);
+ $('warn').innerHTML=(owner()?W:[]).map(w=>`<button class="${w[0]}" data-w="${w[2]}">${t(w[1])}</button>`).join('');
+ $('who').innerHTML=team().filter(w=>owner()||w.id===cur).map(w=>`<button data-b="${w.id}" class="${w.id===S.b?'on':''}">💇‍♂️ ${esc(bn(w.name))}</button>`).join('');
+ $('svc').innerHTML=S.svc.filter(x=>!x.off).map(tile).join('');$('prd').innerHTML=S.prd.filter(x=>!x.off).map(tile).join('')||(!can('stock')||!vis('stock')||S.prd.length?'':`<button class="orange tile" data-new="prd"><i>➕</i>${t('newp').replace('➕ ','')}</button>`);now();
+ $('lines').innerHTML=S.cart.map(l=>{const x=get(l.id);return`<div class="line"><span>${esc(x.e)} ${esc(nm(x))}<br><b id="ls${x.id}">${lineSum(l)}</b></span>${can('price')&&vis('rate')?`<label>✏️ ${t('rate')}<input id="lr${x.id}" data-lr="${x.id}" type="number" inputmode="decimal" min="0" step="any" value="${lp(l)/100}"></label>`:''}<button data-dec="${x.id}" aria-label="${t('less')}">➖</button><b class="n">${l.k}</b><button data-add="${x.id}" aria-label="${t('more')}" ${isP(x)&&left(x)<1?'disabled':''}>➕</button></div>`}).join('')||`<p style="padding:14px 0">👆 ${t('empty')}</p>`;
+ setv($('disc'),S.disc);setv($('given'),S.given);totals();if(can('tix'))tix();else $('tl').innerHTML='';if(can('stock'))stock();if(can('money'))money();if(can('money')||can('out'))wallet();staff();trash();
+ qa('[data-s]').forEach(e=>{const k=e.dataset.s;if(e.type==='checkbox')e.checked=S.shop[k];else setv(e,S.shop[k]??'')});
+}
+function trash(){const L=owner()?S.trash:[];$('tr').innerHTML=L.map(x=>`<div><span class="g">${x.k==='item'?esc(x.e)+' '+esc(nm(x)):x.k==='staff'?'👤 '+esc(bn(x.n)):x.k==='exp'?t('c_'+cat(x))+' · '+esc(x.n):t('mv'+x.mk)+(x.n?' · '+esc(x.n):'')}<br><small class="n">${when(x.d)}</small></span>${x.a==null?'':`<b>${E(x.a)}</b>`}<button class="green" data-res="${x.k}" data-id="${x.id}">${t('restore')}</button></div>`).join('')||`<p style="padding:14px 0">${t('trashe')}</p>`}
+function wallet(){const full=can('money');['wht','wb','wmv','wom'].forEach(i=>$(i).hidden=!full);if(!full)$('wb').innerHTML='';const c=flow('cash'),b=flow('bank'),m=day(Date.now()).slice(0,7),v=x=>`<b class="n"><span class="${x<0?'neg':''}">${eur(x)}</span></b>`;
+ if(full)$('wb').innerHTML=`<div class="green">${t('indrawer')}${v(c)}</div><div class="blue">${t('inbank')}${v(b)}</div><div class="slate">${t('intotal')}${v(c+b)}</div>`;
+ $('wcat').innerHTML=Object.keys(CAT).filter(k=>full||k!=='own').map(k=>`<button class="tile ${CAT[k][1]}" data-cat="${k}" style="min-height:92px"><i>${CAT[k][0]}</i>${t('c_'+k).replace(/^\S+ /,'')}</button>`).join('');
+ const M=S.exp.filter(e=>day(e.t).startsWith(m)),A=Object.keys(CAT).map(k=>[k,M.filter(e=>cat(e)===k).reduce((a,e)=>a+e.a,0)]).filter(x=>x[1]),mx=Math.max(1,...A.map(x=>x[1]));
+ $('wo2').innerHTML=A.map(([k,a])=>`<div><span class="row sp"><span>${t('c_'+k)}</span><b>${E(a)}</b></span><i class="${CAT[k][1]}" style="width:${a/mx*100}%"></i></div>`).join('')||`<p style="padding:14px 0">${t('nolog')}</p>`;
+ const H=[...S.exp.filter(e=>full||e.by===cur).map(e=>({t:e.t,h:`${esc(cname(e))}${byn(e)?`<br><small>✍️ ${t('tookby')} <b>${esc(byn(e))}</b></small>`:''}`,p:e.m==='cash'?'💵':'🏦',a:-e.a,d:`data-dele="${e.id}"`})),...(full?S.mv:[]).map(x=>({t:x.t,h:esc(t('mv'+x.k)+(x.n?' · '+x.n:'')),p:x.k==='c2b'?'💵 → 🏦':x.cash?'💵':'🏦',a:x.k==='c2b'?x.bank:x.cash+x.bank,f:x.k==='c2b',d:`data-delm="${x.id}"`}))].sort((p,q)=>q.t-p.t).slice(0,80);
+ $('wh').innerHTML=H.map(x=>`<div><span class="g">${x.h}<br><small>${x.p} · <span class="n">${when(x.t)}</span></small></span><b class="${x.f?'':x.a<0?'badc':'goodc'}">${E(x.a)}</b>${full?`<button ${x.d} aria-label="${t('del')}">🗑️</button>`:''}</div>`).join('')||`<p style="padding:14px 0">${t('nolog')}</p>`}
+let pk=null;
+// one window for money out (k='out' with a reason), money in, cash to bank, and correcting a balance
+function openP(k,c){pk={k,c};$('pt').textContent=k==='out'?t('c_'+c):t('mv'+k);$('pal').textContent=t(k==='fix'?'realam':'much');$('pmt').textContent=t(k==='out'?'from':'where');$('pml').hidden=k==='c2b';const full=can('money');if(!full)$('pml').hidden=true;$('pwl').hidden=c!=='pay'||!full;$('pbl').hidden=k!=='out'||!full;$('pnt').textContent=t(k==='out'?'whynote':'wnote');$('pn').required=k==='out';$('pb').innerHTML=`<option value="o">👑 ${esc(S.acc.u)}</option>`+team().map(w=>`<option value="${w.id}">${esc(bn(w.name))}</option>`).join('');$('pb').value=String(cur);
+ $('pw').innerHTML=S.staff.map(w=>`<option value="${w.id}">${esc(bn(w.name))}</option>`).join('');$('pa').value=$('pn').value='';$('pm').value='cash';$('pe').textContent='';$('pd2').showModal();$('pa').focus()}
+async function saveP(){const full=can('money'),a=cents($('pa').value),n=$('pn').value.trim(),{k,c}=pk;if(a<0||(a<1&&k!=='fix'))return $('pe').textContent=t('needam');if(k==='out'&&n.length<3)return $('pe').textContent=t('neednote');
+ const m=full?$('pm').value:'cash',r=await call(k==='out'?'out':'mv',k==='out'?{a,n,m,cat:c,by:full&&$('pb').value!=='o'?+$('pb').value:'o',bid:c==='pay'&&full&&$('pw').value?+$('pw').value:null}:{k,a,n,m});
+ if(!r)return;if(r.err)return $('pe').textContent=t(r.msg);$('pd2').close();draw()}
+// mixed payment: the parts must add up to the total
+const mixK=()=>Object.keys(PAY).filter(k=>k==='cash'||vis(k)),mixV=()=>Object.fromEntries(mixK().map(k=>[k,Math.max(0,cents($('m_'+k).value))])),mixLeft=()=>tot()-Object.values(mixV()).reduce((a,b)=>a+b,0);
+function mixShow(){const d=mixLeft();$('ms').innerHTML=d===0?`<span class="goodc">${t('mixgood')}</span>`:`<span class="badc">⚠️ ${E(Math.abs(d))} ${t(d>0?'short':'over')}</span>`;$('mgo').disabled=d!==0;$('mgo').style.opacity=d?.45:1}
+function openMix(){$('mto').textContent=eur(tot());$('mr1').innerHTML=mixK().map(k=>`<div class="mxr"><label for="m_${k}" style="font-size:18px">${t(k)}</label><input id="m_${k}" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><button type="button" class="${PAY[k][1]}" data-rest="${k}">${t('rest')}</button></div>`).join('');mixShow();$('md').showModal();$('m_cash').focus()}
+// a worker's share is a percentage of the services they did, at the price charged and after discounts; products don't count
+const share=(s,pct)=>{const A=s.items.reduce((a,i)=>a+i.p*i.k,0),V=s.items.reduce((a,i)=>a+(i.pr?0:i.p*i.k),0);return A?s.tot*V/A*pct/100:0};
+function staff(){if(!owner())return $('bl').innerHTML='';const n=day(Date.now()),m=n.slice(0,7);
+ $('bl').innerHTML=S.staff.map((w,i)=>{const L=S.sales.filter(s=>s.bid===w.id),sp=S.exp.filter(e=>e.bid===w.id&&day(e.t).startsWith(m)).reduce((x,e)=>x+e.a,0),T=L.filter(s=>day(s.t)===n),M=L.filter(s=>day(s.t).startsWith(m)),a=A=>A.reduce((x,s)=>x+s.tot,0),h=A=>Math.round(A.reduce((x,s)=>x+share(s,w.pct),0));
+ return`<div class="card ${w.off?'gone':''}"><div class="row"><span class="av ${C[i%5]}">${esc([...bn(w.name)][0])}</span><div style="flex:1"><b style="font-size:19px">${esc(bn(w.name))}</b><br><small>${w.off?t('woff'):w.u?`🔑 <span class="n">${esc(w.u)}</span>`:t('wnolog')}</small></div><button data-wed="${w.id}">${t('edit')}</button></div>
+ ${w.tel||w.start||w.note?`<p style="font-size:15px">${[w.tel&&`📞 <span class="n">${esc(w.tel)}</span>`,w.start&&`📅 <span class="n">${esc(w.start.split('-').reverse().join('/'))}</span>`,w.note&&`📝 ${esc(w.note)}`].filter(Boolean).join('<br>')}</p>`:''}
+ <div class="st"><div>💰 ${t('d')}<b>${E(a(T))}</b></div><div>💰 ${t('m')}<b>${E(a(M))}</b></div>${w.pct?`<div>💵 ${t('wshare')} ${t('d')} <span class="n">(${w.pct}%)</span><b>${E(h(T))}</b></div><div>💵 ${t('wshare')} ${t('m')} <span class="n">(${w.pct}%)</span><b>${E(h(M))}</b></div>`:''}${sp?`<div>👷 ${t('paidm')}<b>${E(sp)}</b></div>`:''}</div></div>`}).join('')}
+let wed=null;
+function openW(w){wed=w||null;$('wt').textContent=t(w?'edit':'addb');$('wn').value=w?bn(w.name):'';$('wp').value=w?.tel||'';$('ws').value=w?.start||'';$('wc').value=w?.pct||'';$('wo').value=w?.note||'';$('wu').value=w?.u||'';$('wpw').value='';$('wpl').textContent=t(w?.u?'wnewp':'pass');$('wa').checked=!w?.off;$('we').textContent='';
+ $('wperm').innerHTML=Object.keys(PERM).map(k=>`<label class="sw"><span>${t('p_'+k)}</span><input type="checkbox" data-pm="${k}" ${(w?.perms||PERM)[k]?'checked':''}></label>`).join('');const b=$('wdel');b.hidden=!w;delete b.dataset.sure;b.className='';b.textContent=t('del');$('wd').showModal();$('wd').scrollTop=0}
+async function saveW(){const er=k=>{$('we').textContent=t(k)},n=$('wn').value.trim(),u=$('wu').value.trim(),p=$('wpw').value,o=wed;if(!n)return;
+ if(S.staff.some(w=>w!==o&&bn(w.name).toLowerCase()===n.toLowerCase()))return er('dup');
+ if(p&&!u)return er('uneed');if(u&&!o?.u&&!p)return er('pneed');if(p&&p.length<6)return er('min');const perms={};qa('[data-pm]').forEach(x=>perms[x.dataset.pm]=x.checked);
+ const r=await call('staff',{id:o?.id??null,name:o&&n===bn(o.name)?o.name:n,tel:$('wp').value.trim(),start:$('ws').value,pct:parseFloat($('wc').value)||0,note:$('wo').value.trim(),off:!$('wa').checked,u,pw:p,perms});
+ if(!r)return;if(r.err)return er(r.msg);$('wd').close();draw();$('wmade').textContent=`✅ ${n}`+(p?` — ${t('wtell')}`:'')}
+function now(){const n=day(Date.now()),L=S.sales.filter(s=>day(s.t)===n&&mine(s)),a=k=>L.reduce((x,s)=>x+(k?paid(s,k):s.tot),0);
+ $('now').innerHTML=[['slate',t('dsale'),a()],...Object.keys(PAY).filter(k=>k==='cash'||vis(k)).map(k=>[PAY[k][1],t(k),a(k)])].map(x=>`<div class="${x[0]}">${x[1]}<b class="n">${eur(x[2])}</b></div>`).join('')}
+function help(k){S.seen[k]=1;save();$('ht').textContent=t('help')+' — '+t(k);$('hs').innerHTML=HELP[k].map(h=>`<div><i class="${h[0]}">${h[1]}</i><p>${esc(h[2+li()])}</p></div>`).join('');if(!$('hd').open)$('hd').showModal();$('hd').scrollTop=0}
+const first=()=>{if(on&&vis('help')&&(S.v==='sell'||S.v==='stock')&&!S.seen[S.v])help(S.v)};
+let found=[];
+function tix(){const q=$('q').value.trim().toLowerCase();
+ $('tl').innerHTML=[...found.filter(f=>!S.sales.some(s=>s.no===f.no)),...S.sales].filter(mine).filter(s=>!q||[s.no,sname(s),...LG.map((_,i)=>bn(sname(s),i)),...s.items.flatMap(i=>[nm(i,0),nm(i,1),nm(i,2)])].join(' ').toLowerCase().includes(q)).slice(0,150).map(s=>`<div><span class="g"><b class="n">Nº ${s.no}</b> · ${s.ref?`<span class="badc">${t('refof')} <span class="n">Nº ${s.ref}</span></span> · `:''}${s.items.map(i=>esc(nm(i))+(Math.abs(i.k)>1?' ×'+Math.abs(i.k):'')).join(li()?', ':'، ')}<br><small><span class="n">${when(s.t)}</span> · ${esc(bn(sname(s)))} · ${t(s.pay)}</small></span><b>${E(s.tot)}</b><button class="violet" data-see="${s.no}">${t('see')}</button>${s.ref?'':s.rf?`<b class="badc">${t('voided')}</b>`:can('refund')?`<button data-void="${s.no}">${t('void')}</button>`:''}</div>`).join('')||`<p style="padding:20px 0">${t('none')}</p>`}
+function stock(){const low=S.prd.filter(x=>x.q<=x.lo);$('lowmsg').hidden=$('val').hidden=!S.prd.length;
+ $('lowmsg').innerHTML=low.length?`<span class="badc">${t('low')} ${low.map(x=>esc(nm(x))).join(li()?', ':'، ')}</span>`:`<span class="goodc">${t('full')}</span>`;
+ $('val').innerHTML=`${t('value')}: <b>${E(S.prd.reduce((a,x)=>a+x.c*x.q,0))}</b>`;
+ const sq=$('sq').value.trim().toLowerCase();$('sqw').hidden=S.prd.length<6&&!sq;
+ $('sl').innerHTML=S.prd.filter(x=>!sq||[0,1,2].some(i=>nm(x,i).toLowerCase().includes(sq))).map(x=>`<div id="p${x.id}" class="${made===x.id?'new':''}"><span class="g">${esc(x.e)} <b>${esc(nm(x))}</b>${x.off?` <small>🙈 ${t('hidden')}</small>`:''}<br><small>${t('sellp')} ${E(x.p)} · ${t('buyp')} ${E(x.c)} · ${t('gain')} ${E(x.p-x.c)}</small></span><span class="qty n ${x.q<=x.lo?'badc':''}">${x.q}</span><input class="add" id="a${x.id}" type="number" inputmode="numeric" min="1" step="1" placeholder="${t('howm')}" aria-label="${t('howm')} ${esc(nm(x))}"><button class="orange" data-in="${x.id}">${t('arr')}</button><button data-ed="${x.id}">${t('edit')}</button></div>`).join('')||`<p style="padding:14px 0">${t('noprd')}</p>`;
+ $('rl').innerHTML=S.svc.map(x=>`<div><span class="g">${esc(x.e)} ${esc(nm(x))}${x.off?` <small>🙈 ${t('hidden')}</small>`:''}</span><b>${E(x.p)}</b><button data-ed="${x.id}">${t('edit')}</button></div>`).join('')+(S.ratesOk?'':`<div><button class="green" id="rok">${t('ratesok')}</button></div>`);
+ $('lg').innerHTML=S.log.slice(0,40).map(l=>`<div><span class="g">${t(l.w)} · ${esc(nm(l))}<br><small class="n">${when(l.t)}</small></span><b class="n ${l.d<0?'badc':'goodc'}">${l.d>0?'+':'−'}${Math.abs(l.d)}</b><span class="n">= ${l.q}</span></div>`).join('')||`<p style="padding:14px 0">${t('nolog')}</p>`}
+let fetching='';async function older(d){if(fetching===d)return;fetching=d;const r=await call('range',{day:d});fetching='';if(r?.r){old=r.r;if(S.per===d)money()}}
+function money(){const now=day(Date.now()),d=new Date();if(S.per==='w')d.setDate(d.getDate()-6);if(S.per==='m')d.setDate(1);
+ const one=/^\d{4}-/.test(S.per),a=one?S.per:day(d),z=one?S.per:now,inR=x=>{const k=day(x.t);return k>=a&&k<=z};
+ $('per').innerHTML=['d','w','m'].map(k=>`<button data-per="${k}" class="${k===S.per?'on':''}">${t(k)}</button>`).join('');setv($('pd'),one?S.per:'');$('pd').max=now;
+ const far=one&&S.per<day(S.cut);if(far&&old?.day!==S.per)older(S.per);const src=far?(old?.day===S.per?old:{sales:[],exp:[]}):S,L=src.sales.filter(inR),X=src.exp.filter(inR),tt=(A,f=()=>true)=>A.filter(f).reduce((s,x)=>s+(x.tot??x.a),0),inc=tt(L),cg=L.reduce((s,x)=>s+x.items.reduce((c,i)=>c+i.c*i.k,0),0),ex=tt(X,running);
+ $('big').innerHTML=[['blue','inc',eur(inc)],['violet','cnt',L.length],['orange','cogs',eur(cg)],['red','exp',eur(ex)],['green','net',eur(inc-cg-ex)]].map(r=>`<div class="${r[0]}">${t(r[1])}<b class="n">${r[2]}</b></div>`).join('');
+ const bars=A=>{const mx=Math.max(1,...A.map(x=>x[1]));return A.map(x=>`<div><span class="row sp"><span>${x[0]}</span><b>${E(x[1])}</b></span><i class="${x[2]}" style="width:${Math.max(0,x[1])/mx*100}%"></i></div>`).join('')};
+ $('bp').innerHTML=bars(Object.keys(PAY).map(k=>[t(k),L.reduce((a,s)=>a+paid(s,k),0),PAY[k][1]]));
+ {const W=new Map(team().map(w=>[w.id,w.name]));L.forEach(s=>W.has(s.bid??s.b)||W.set(s.bid??s.b,sname(s)));$('bb').innerHTML=bars([...W].map(([k,n],i)=>[esc(bn(n)),tt(L,s=>(s.bid??s.b)===k),C[i%5]]))}
+ const typed=now in S.floats,td=x=>day(x.t)===now,fl=typed?S.floats[now]:flow('cash',x=>day(x.t)<now),cs=S.sales.filter(td).reduce((a,s)=>a+paid(s,'cash'),0),ce=tt(S.exp,e=>e.m==='cash'&&td(e)),mo=S.mv.filter(m=>td(m)&&!(typed&&m.k==='fix')).reduce((a,m)=>a+m.cash,0);want=fl+cs-ce+mo;$('fl').placeholder=(fl/100).toFixed(2);setv($('fl'),now in S.floats?fl/100:'');
+ $('close').innerHTML=[['cs',cs],['ce',-ce],...(mo?[['cm',mo]]:[]),['want',want]].map(r=>`<div class="sp"><span>${t(r[0])}</span><b>${E(r[1])}</b></div>`).join('');
+ const df=x=>x===0?`<span class="goodc">${t('okd')}</span>`:`<span class="badc">⚠️ ${E(Math.abs(x))} ${t(x<0?'short':'over')}</span>`,v=$('cnt').value;$('dif').innerHTML=v===''?'':df(cents(v)-want);$('cl').disabled=v==='';
+ $('ch').innerHTML=Object.keys(S.closes).sort().reverse().slice(0,14).map(k=>`<div><span class="g n">${k.split('-').reverse().join('/')}</span><b>${E(S.closes[k].cnt)}</b>${df(S.closes[k].cnt-S.closes[k].want)}</div>`).join('');
+ $('el').innerHTML=X.slice().sort((p,q)=>q.t-p.t).map(e=>`<div><span class="g">${esc(cname(e))}${byn(e)?` · ✍️ ${esc(byn(e))}`:''}<br>${e.m==='cash'?'💵':'🏦'} <small class="n">${when(e.t)}</small></span><b>${E(e.a)}</b><button data-dele="${e.id}" aria-label="${t('del')}">🗑️</button></div>`).join('')}
+function ticket(s,fresh){const p=S.shop,iva=s.iva,base=Math.round(s.tot/(1+iva/100)),r=(a,b,c='')=>`<div class="${c}"><span>${a}</span><span>${b}</span></div>`;
+ $('paper').className='paper'+(p.paper==='58'?' p58':'');
+ $('paper').innerHTML=`<h3>${esc(p.name)}</h3><p>${[p.addr,place(),vis('nif')&&p.nif&&'NIF: '+p.nif,p.tel&&'WhatsApp: '+p.tel].filter(Boolean).map(esc).join('<br>')}</p><hr>${s.ref?`<p><b>DEVOLUCIÓN</b><br>del ticket Nº ${s.ref}</p>`:''}${r('Ticket Nº '+s.no,'')}${r(when(s.t),'')}${r('Atiende:','<bdi>'+esc(bn(sname(s),2))+'</bdi>')}<hr>${s.items.map(i=>r(i.k+' x <bdi>'+esc(nm(i,2))+'</bdi>',eur(i.p*i.k))).join('')}${s.disc?r('Descuento',eur(-s.disc)):''}<hr>${r('TOTAL',eur(s.tot),'T')}${r('Base imponible',eur(base))}${r('IVA '+String(iva).replace('.',',')+'%',eur(s.tot-base))}<hr>${s.pay==='mix'?Object.keys(PAY).filter(k=>s.parts[k]).map(k=>r(PAY[k][0],eur(s.parts[k]))).join(''):r('Pago',PAY[s.pay][0])}${s.given?r('Entregado',eur(s.given))+r('Cambio',eur(s.given-s.tot)):''}<hr><p>${esc(p.msg)}</p>`;
+ $('dchg').innerHTML=fresh&&s.given>s.tot?`↩️ ${t('back')} ${E(s.given-s.tot)}`:'';tk=s;$('wt1').value='';walink();if(!$('dlg').open)$('dlg').showModal();
+ if(fresh&&p.auto&&vis('print'))setTimeout(()=>{try{print()}catch(e){}},150)}
+// WhatsApp opens with the ticket already written; the person there presses send
+let tk=null;
+function waText(s){const p=S.shop,b=Math.round(s.tot/(1+s.iva/100)),c=v=>String(v).replace(/[*_~`]/g,'');return[`💈 *${c(p.name)}*`,c(p.addr),c(place()),vis('nif')&&p.nif&&'NIF: '+c(p.nif),p.tel&&'WhatsApp: '+c(p.tel),'',s.ref?`*DEVOLUCIÓN* del ticket Nº ${s.ref}`:'',`🧾 Ticket Nº ${s.no}`,`📅 ${when(s.t)}`,`Atiende: ${c(bn(sname(s),2))}`,'',...s.items.map(i=>`${i.k} x ${c(nm(i,2))}: ${eur(i.p*i.k)}`),s.disc&&`Descuento: ${eur(-s.disc)}`,'',`*TOTAL: ${eur(s.tot)}*`,`(Base ${eur(b)} + IVA ${s.iva}% ${eur(s.tot-b)})`,`Pago: ${payES(s)}`,'',c(p.msg)].filter((x,i,a)=>x||(x===''&&a[i-1])).join('\n')}
+// 9 digits are taken as a Spanish number
+const waNum=v=>{let n=v.replace(/\D/g,'').replace(/^00/,'');return n.length===9?'34'+n:n};
+function walink(){const n=waNum($('wt1').value);$('wae').textContent='';$('wal').href='https://wa.me/'+n+'?text='+encodeURIComponent(waText(tk))}
+$('wal').addEventListener('click',e=>{const v=$('wt1').value.trim(),n=waNum(v);if(v&&(n.length<10||n.length>15)){e.preventDefault();$('wae').textContent=t('wabad')}});
+// The ticket as a PDF, made here without internet: drawn on a canvas (so any alphabet works) and wrapped in a one-page PDF
+function pdf(s){const p=S.shop,b=Math.round(s.tot/(1+s.iva/100)),W=576,M=26,cv=document.createElement('canvas'),x=cv.getContext('2d'),F='"Courier New",Courier,monospace';
+ const R=[['c',p.name,34,1],...[p.addr,place(),vis('nif')&&p.nif&&'NIF: '+p.nif,p.tel&&'WhatsApp: '+p.tel].filter(Boolean).map(v=>['c',v,22]),['-'],...(s.ref?[['c','DEVOLUCIÓN',24,1],['c','del ticket Nº '+s.ref,22]]:[]),['l','Ticket Nº '+s.no,when(s.t),22],['l','Atiende:',bn(sname(s),2),22],['-'],...s.items.map(i=>['l',i.k+' x '+nm(i,2),eur(i.p*i.k),22]),...(s.disc?[['l','Descuento',eur(-s.disc),22]]:[]),['-'],['l','TOTAL',eur(s.tot),34,1],['l','Base imponible',eur(b),22],['l','IVA '+String(s.iva).replace('.',',')+'%',eur(s.tot-b),22],['-'],...(s.pay==='mix'?Object.keys(PAY).filter(k=>s.parts[k]).map(k=>['l',PAY[k][0],eur(s.parts[k]),22]):[['l','Pago',PAY[s.pay][0],22]]),...(s.given?[['l','Entregado',eur(s.given),22],['l','Cambio',eur(s.given-s.tot),22]]:[]),['-'],['c',p.msg,22]];
+ const wrap=(v,w)=>{const o=[];let l='';for(let q of String(v).split(' ')){while(x.measureText(q).width>w){let n=q.length;while(x.measureText(q.slice(0,n)).width>w)n--;if(l){o.push(l);l=''}o.push(q.slice(0,n));q=q.slice(n)}const c=l?l+' '+q:q;if(x.measureText(c).width>w){o.push(l);l=q}else l=c}o.push(l);return o};
+ const run=d=>{let y=M;for(const a of R){if(a[0]==='-'){if(d){x.setLineDash([7,6]);x.beginPath();x.moveTo(M,y+12);x.lineTo(W-M,y+12);x.stroke()}y+=26;continue}
+  const c=a[0]==='c',z=c?a[2]:a[3],h=Math.round(z*1.35);x.font=(a[c?3:4]?'bold ':'')+z+'px '+F;const rw=c?0:x.measureText(a[2]).width;const L=wrap(a[1],W-2*M-(rw?rw+16:0));
+  L.forEach((l,i)=>{if(d){x.textAlign=c?'center':'left';x.fillText(l,c?W/2:M,y+z);if(!c&&i===0){x.textAlign='right';x.fillText(a[2],W-M,y+z)}}y+=h})}return y+M};
+ const H=run(false),k=2;cv.width=W*k;cv.height=H*k;x.scale(k,k);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle=x.strokeStyle='#000';x.lineWidth=1.5;run(true);
+ const jpg=atob(cv.toDataURL('image/jpeg',.92).split(',')[1]),w=(80*72/25.4).toFixed(2),h=(80*72/25.4*H/W).toFixed(2),c=`q ${w} 0 0 ${h} 0 0 cm /I Do Q`;
+ let o='%PDF-1.4\n';const at=[];[`<</Type/Catalog/Pages 2 0 R>>`,`<</Type/Pages/Kids[3 0 R]/Count 1>>`,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>`,`<</Length ${c.length}>>stream\n${c}\nendstream`,`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>stream\n${jpg}\nendstream`].forEach((v,i)=>{at.push(o.length);o+=`${i+1} 0 obj\n${v}\nendobj\n`});
+ const xr=o.length;o+=`xref\n0 6\n0000000000 65535 f \n${at.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
+ dl(`ticket-${s.no}.pdf`,Uint8Array.from(o,q=>q.charCodeAt(0)),'application/pdf')}
+function open2(kind,x){edit={kind,x};$('ie').innerHTML=[...new Set([x?.e||(kind==='prd'?'📦':'✂️'),...ICON])].map(e=>`<option>${e}</option>`).join('');$('in').value=x?nm(x):'';$('is').value=x?nm(x,2):'';$('ip').value=x?x.p/100:'';
+ const P=kind==='prd';qa('.po').forEach(e=>e.hidden=!P);$('ic').value=x&&P?x.c/100:'';$('iq').value=x&&P?x.q:'';$('il').value=x&&P?x.lo:3;const b=$('idel');b.hidden=!x;delete b.dataset.sure;b.className='';b.textContent=t('del');$('io').checked=!x?.off;$('ee').textContent='';$('et').textContent=x?t('edit'):t(P?'newp':'news');$('ed').showModal();if(!x)$('in').focus()}
+const dl=(name,txt,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
+const backup=async()=>{const r=await call('all',{bk:true});if(r?.r)dl(`punjab-backup-${day(Date.now())}.json`,JSON.stringify(r.r),'application/json');draw()};
+async function csv(){const q0=await call('all',{bk:false});if(!q0?.r)return;const D=q0.r;const n=c=>(c/100).toFixed(2).replace('.',','),q=v=>{v=String(v);if(/^[=+@-]/.test(v)&&!/^-?[\d,]+$/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+ const R=[['Ticket','Fecha','Concepto','Barbero','Pago','Base','IVA','Total','Devolución de']];D.sales.slice().reverse().forEach(s=>{const b=Math.round(s.tot/(1+s.iva/100));R.push([s.no,when(s.t),s.items.map(i=>i.k+' x '+nm(i,2)).join(' + '),bn(sname(s),2),payES(s),n(b),n(s.tot-b),n(s.tot),s.ref||''])});
+ R.push([],['Gastos'],['','Fecha','Concepto','','Pago','','','Importe']);D.exp.forEach(e=>R.push(['',when(e.t),cname(e,2),byn(e,2),e.m==='cash'?'Cajón':'Banco','','',n(e.a)]));
+ dl(`punjab-ventas-${day(Date.now())}.csv`,'\ufeff'+R.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv')}
+async function sell(pay,parts){if(!S.cart.length||busy)return;const g=pay==='cash'&&vis('given')?cents(S.given):0,T=tot();if(g&&g<T){$('given').focus();return}
+ sk??=crypto.randomUUID();const r=await call('sell',{key:sk,bid:owner()?S.b||null:null,items:S.cart.map(l=>({id:l.id,k:l.k,...(lp(l)!==get(l.id).p?{p:lp(l)}:{})})),disc:disc(),tot:T,pay,parts:parts||null,given:g});
+ if(!r)return;sk=null;if(r.err){draw();toast(r.msg);return}
+ S.cart=[];S.disc=S.given='';$('disc').value=$('given').value='';draw();ticket(r.r,true)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,i=b.id;
+ if(d.l)S.lang=d.l;
+ else if(i==='lfor'){mode=mode==='code'?'in':'code';wipe();$('lerr').textContent='';lock();return}
+ else if(i==='lcok'){$('lcode').hidden=true;$('lf').hidden=false;$('lc').textContent='';on=true;mode='in';S.v='sell';draw();first();return}
+ else if(i==='out'){$('menu').close();const o=tok;enter(false);rpc('pelu_call',{t:o,op:'logout',a:{}}).catch(()=>{})}
+ else if(!on)return;
+ else if(i==='mb'){if(!$('menu').open)$('menu').showModal();$('menu').scrollTop=0;return}
+ else if(i==='mx'){$('menu').close();return}
+ else if(d.v){if(!open1(d.v))return;$('menu').close();$('wmade').textContent='';S.v=d.v;made=0;$('made').textContent='';scrollTo(0,0);draw();first();return}
+ else if(d.h){help(d.h);return}
+ else if(i==='hx'){$('hd').close();return}
+ else if('w'in d){if(!owner())return;if(d.w==='bk'){backup();return}else{S.v=d.w;scrollTo(0,0)}}
+ else if(d.b)S.b=+d.b;
+ else if(d.add){const x=get(+d.add),l=S.cart.find(y=>y.id===x.id);if(isP(x)&&left(x)<1)return;l?l.k++:S.cart.push({id:x.id,k:1})}
+ else if(d.dec){const l=S.cart.find(x=>x.id===+d.dec);if(--l.k<1)S.cart=S.cart.filter(x=>x!==l)}
+ else if(i==='clr'){S.cart=[];S.disc=S.given=''}
+ else if(i==='go'){$('cart').scrollIntoView({behavior:'smooth',block:'start'});return}
+ else if(d.pay){if(!S.cart.length||$('dlg').open)return;if(d.pay==='mix'){openMix();return}sell(d.pay);return}
+ else if(d.rest){const e=$('m_'+d.rest);e.value='';e.value=(Math.max(0,mixLeft())/100)||'';mixShow();return}
+ else if(i==='mcx'){$('md').close();return}
+ else if(i==='px'){$('pd2').close();return}
+ else if(d.cat){if(can('money')||can('out')&&d.cat!=='own')openP('out',d.cat);return}
+ else if(d.mv){if(can('money'))openP(d.mv);return}
+ else if(d.delm){if(!can('money')||!arm(b))return;go('mvdel',{id:+d.delm});return}
+ else if(i==='ok'){$('dlg').close();return}
+ else if(i==='pdf'){pdf(tk);return}
+ else if(i==='pr'){try{print()}catch(x){}return}
+ else if(d.see){ticket([...S.sales,...found].find(s=>s.no===+d.see),false);return}
+ else if(d.void){if(!can('refund')||!arm(b))return;go('refund',{no:+d.void}).then(r=>r&&ticket(r.r,true));found=[];return}
+ else if((d.in||d.new||d.ed||i==='idel'||i==='rok')&&!can('stock'))return;
+ else if((d.dele||i==='cl')&&!can('money'))return;
+ else if(['bk','csv','nw','wdel'].includes(i)&&!owner())return;
+ else if(d.in){const f=$('a'+d.in),n=int(f.value);if(!n){f.focus();return}go('receive',{id:+d.in,n});made=0;$('made').textContent='';return}
+ else if(d.new){open2(d.new);return}
+ else if(d.ed){const x=get(+d.ed);open2(isP(x)?'prd':'svc',x);return}
+ else if(i==='ex'){$('ed').close();return}
+ else if(i==='idel'){if(!arm(b))return;$('ed').close();go('itemdel',{id:edit.x.id});return}
+ else if(i==='rok'){go('rates');return}
+ else if(d.res){if(owner())go('restore',{k:d.res,id:+d.id});return}
+ else if(d.per)S.per=d.per;
+ else if(d.dele){if(!arm(b))return;old=null;go('expdel',{id:+d.dele});return}
+ else if(i==='cl'){go('close',{day:day(Date.now()),want,cnt:cents($('cnt').value)});return}
+ else if(i==='nw'){openW();return}
+ else if(d.wed){if(owner())openW(S.staff.find(w=>w.id===+d.wed));return}
+ else if(i==='wx'){$('wd').close();return}
+ else if(i==='wdel'){if(!arm(b))return;$('wd').close();go('staffdel',{id:wed.id});return}
+ else if(i==='bk'){backup();return}
+ else if(i==='csv'){csv();return}
+ else return;draw()});
+// live check while typing: old errors go away, and the two passwords show at once whether they match
+const live=()=>{const a=$('lp').value,b=$('lp2').value,m=mode!=='in'&&b!=='';$('lerr').className=m&&a===b?'goodc':'badc';$('lerr').textContent=!m?'':a===b?(a.length<6?t('min'):t('match')):a.startsWith(b)?'':t('nomatch');if(m&&a===b&&a.length<6)$('lerr').className='badc'};
+document.addEventListener('input',e=>{const x=e.target,i=x.id,k=x.dataset.s;if(['lu','lp','lp2','lcd'].includes(i)){live();return}if(x.dataset.lr){const l=S.cart.find(y=>y.id===+x.dataset.lr),c=cents(x.value);if(x.value===''||c<0||c===get(l.id).p)delete l.p;else l.p=c;$('ls'+l.id).innerHTML=lineSum(l);save();totals();return}if(i==='wt1'){walink();return}if(i.startsWith('m_')){mixShow();return}if(i==='disc'||i==='given'){S[i]=x.value;save();totals()}else if(i==='q')tix();else if(i==='sq')stock();else if(i==='cnt')money();
+});
+document.addEventListener('change',e=>{const x=e.target;if(x.id==='lshow'){['lp','lp2'].forEach(i=>$(i).type=x.checked?'text':'password');return}
+ if(x.dataset.lr){const l=S.cart.find(y=>y.id===+x.dataset.lr);if(l)x.value=lp(l)/100;return}if(x.dataset.tg){if(owner()){const y=$('menu').scrollTop;go('hide',{k:x.dataset.tg,v:!x.checked}).then(ok=>{if(!ok)draw();$('menu').scrollTop=y})}return}
+ if(x.id==='pd'){S.per=x.value||'d';draw()}
+ else if(x.id==='fl'){if(can('money'))go('float',{day:day(Date.now()),a:x.value===''?null:cents(x.value)})}
+ else if(x.id==='q'&&/^\d+$/.test(x.value.trim())&&!S.sales.some(s=>s.no===+x.value))call('find',{no:+x.value}).then(r=>{if(r?.r){found.push(r.r);tix()}});
+ else if(x.dataset.s&&owner()){const k=x.dataset.s,v=x.type==='checkbox'?x.checked:k==='name'&&!x.value.trim()?'Punjab Peluquería':x.value;go('shop',{k,v})}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;if(f==='lf'){login();return}if(!on)return;if(f==='af'){change();return}if(f==='wf'){if(owner())saveW();return}if(f==='pf'){if(can('money')||can('out'))saveP();return}if(f==='mf'){if(mixLeft()!==0)return;const v=mixV(),K2=Object.keys(v).filter(k=>v[k]);$('md').close();K2.length>1?sell('mix',v):sell(K2[0]||'cash');return}if(f==='ef2'&&!can('stock'))return;
+ if(f==='ef2')saveItem()});
+async function saveItem(){const {kind,x}=edit,P=kind==='prd',n=$('in').value.trim(),p=cents($('ip').value),es=$('is').value.trim();if(!n||p<1)return;if(S[kind].some(y=>y!==x&&nm(y).toLowerCase()===n.toLowerCase()))return $('ee').textContent=t('dup');
+ const q=int($('iq').value),r=await call('item',{id:x?.id??null,kind,e:$('ie').value,n,es,cu:!x||!!x.cu||n!==nm(x)||es!==nm(x,2),p,off:!$('io').checked,...(P?{c:cents($('ic').value),lo:int($('il').value),...(!x||q!==x.q?{q}:{})}:{})});
+ if(!r)return;if(r.err)return $('ee').textContent=t(r.msg);$('ed').close();if(!x&&P){made=r.r;S.v='stock';$('sq').value=''}draw();
+ if(!x&&P){$('made').textContent='✅ '+n+' — '+t('madeh');$('p'+made)?.scrollIntoView({block:'center'})}}
+addEventListener('storage',e=>{if(e.key===K+'-t')location.reload()});
+setInterval(poll,12000);for(const e of['focus','online'])addEventListener(e,poll);document.addEventListener('visibilitychange',poll);
+// past midnight the "today" figures move on by themselves
+let last=day(Date.now());setInterval(()=>{const n=day(Date.now());if(n!==last){last=n;$('cnt').value='';draw()}},3e4);
+if('IntersectionObserver'in window){const io=new IntersectionObserver(a=>{$('bar').style.visibility=a.at(-1).isIntersecting?'hidden':'visible'},{rootMargin:'0px 0px -35% 0px'});io.observe($('cart'))}
+async function boot(){draw();for(;;)try{if(tok){const r=await rpc('pelu_call',{t:tok,op:'get',a:{},rev:0});if(r.state){apply(r.state);on=ready=true;draw();first();return}setTok(null)}
+ const r=await rpc('pelu_auth',{op:'status',a:{}});S.shop.name=r.shop.name;ready=true;if(r.new){mode='new';const h=location.hash.match(/^#nuevo-(\w+)$/);if(h)$('lcd').value=h[1]}draw();return}
+ catch(e){$('wait').textContent=t('nonet');await new Promise(f=>setTimeout(f,4000))}}
+boot();
+}
+</script></body></html>
