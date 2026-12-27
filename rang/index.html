@@ -41,6 +41,7 @@ h1{font-size:26px;margin:0;flex:1}header button{min-height:44px;font-size:15px}
 #table .win{outline:4px solid var(--gold);z-index:2}
 #pile{position:absolute;left:16px;bottom:14px;background:var(--gold);color:#2b1a00;border-radius:12px;padding:4px 10px;font-size:15px}
 #msg{text-align:center;padding:8px 14px 4px;min-height:40px}
+#msg.me{margin:8px 12px 4px;padding:8px;border-radius:16px;background:#ffc233;color:#2b1a00;font-size:22px;font-weight:800;animation:q .7s infinite alternate}@keyframes q{to{background:#fff}}
 #act{padding:0 14px 6px;display:grid;gap:6px}
 #hand{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;padding:4px 10px 18px;min-height:172px;align-content:flex-start}
 #hand .card{width:calc((100% - 24px)/7);max-width:66px;height:72px;min-height:0;padding:0}
@@ -53,7 +54,7 @@ dialog{border:5px solid var(--gold);border-radius:24px;background:#fff;color:#15
 dialog::backdrop{background:#000a}dialog p{margin:0 0 10px;font-weight:500}dialog button{width:100%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div id="app">
-<header><h1>🃏 Rang</h1><button id="bInv" style="background:#1faa53" hidden>📲 Invite</button><button id="bHelp" style="background:#6a35b8">❓ Rules</button></header>
+<header><h1>🃏 Rang</h1><button id="bInv" style="background:#1faa53" hidden>📲</button><button id="bSnd" style="background:#b85a00" aria-label="Sound on or off">🔊</button><button id="bHelp" style="background:#6a35b8">❓</button></header>
 <div id="net" hidden>🔌 Connecting…</div>
 <main id="scr"></main>
 <div id="game" style="display:contents" hidden><section id="score"></section><section id="table"></section><div id="msg" aria-live="polite"></div><div id="act"></div><section id="hand"></section></div>
@@ -62,7 +63,7 @@ dialog::backdrop{background:#000a}dialog p{margin:0 0 10px;font-weight:500}dialo
 <p>🎨 One player sees 5 cards and picks Rang. Then everyone gets 13.</p>
 <p>🃏 Play the same suit. If you don't have it, cut with Rang ✂️ or throw any card.</p>
 <p>✋ Sir stay on the table. Win 2 in a row to pick them all up. The first pick up needs at least 3 sir. The last sir takes what is left.</p>
-<p>🏆 7 sir wins and picks the next Rang. The losers deal. All 13 = KOT 🔥</p>
+<p>🔔 When it is your turn the phone rings and vibrates. 🔊 turns it on or off.</p><p>🏆 7 sir wins and picks the next Rang. The losers deal. All 13 = KOT 🔥</p>
 <button id="bOk">👍 OK</button></dialog>
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>{
@@ -132,6 +133,25 @@ const enter=async(b,id,k,fresh)=>{hangUp();room={id,k};waitT=false;seen={};
  connect();draw()};
 const parse=h=>(h||'').match(/^#([01])-([a-z0-9]{10})-([a-z0-9]{16})$/);
 
+// ---- Sound and vibration ----
+let ac=null,mute=LS.get('mute')==='1',was={k:'',v:-1,tr:0,ph:''},rem,own=false,lock=null;
+const tone=(fs,d,g=.35,w='triangle')=>{if(mute||!ac||ac.state!=='running')return;fs.forEach((f,i)=>{const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+i*d;o.type=w;o.frequency.value=f;
+ a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d*1.7)})};
+const buzz=p=>{if(!mute)try{navigator.vibrate&&navigator.vibrate(p)}catch{}};
+const ring=()=>{tone([784,1047,1319,1047,1319],.15,.6);buzz([250,100,250,100,350])};
+const awake=async()=>{try{if(!lock&&!document.hidden&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch{}};
+// phones allow sound only after the first touch
+addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}if(room)awake()},true);
+const cues=()=>{const m=mine();if(!room||!S||m<0||!me)return;const full=S.ph==='play'&&S.tr.length===4,n=full?0:S.ph==='play'?S.tr.length:0;
+ const k=S.ph==='call'&&S.caller===m?'turn':full&&best(S.tr,S.rang).p===m?'done':S.ph==='play'&&!full&&S.turn===m?'turn':'',key=k&&k+S.v;
+ if(S.v!==was.v){
+  if(S.ph==='end'&&was.ph!=='end'){const w=(S.sc[0]>6?0:1)===m%2;tone(w?[523,659,784,1047,1319]:[440,392,330,262],.18,.5);buzz(w?[100,60,100,60,400]:[500])}
+  else if((S.ev||'').startsWith('✋')&&was.tr){tone([392,523,659],.09,.4);buzz(80)}
+  else if(S.ph==='play'&&S.tr.length&&S.tr.length!==was.tr)tone([k==='done'?660:220],.07,.35,k==='done'?'triangle':'square');
+  if(key!==was.k){clearInterval(rem);if(k==='done')buzz(120);if(k==='turn'){if(!own)setTimeout(ring,250);let c=0;rem=setInterval(()=>{if(was.k!==key||++c>4)clearInterval(rem);else ring()},12000)}}
+  was={k:key,v:S.v,tr:S.tr?S.tr.length:0,ph:S.ph};own=false}
+ document.title=k?'👇 Your turn!':'Rang'};
+
 // ---- Drawing ----
 const names=t=>`<h2>${t}</h2><div class="g2">${PL.map((p,i)=>`<button class="nm" data-a="name" data-v="${i}" style="background:${p[2]}"><span><i>${p[1]}</i>${p[0]}</span></button>`).join('')}</div>
  <input id="other" maxlength="12" placeholder="Other name" autocomplete="off"><button data-a="other">✅ Use this name</button>`;
@@ -158,10 +178,10 @@ const drawGame=()=>{const m=mine(),v=m<0?0:m,ps=p=>(p-v+4)%4,u=v%2,[a,b]=[S.sc[u
  const my=play&&!o&&S.turn===m,L=my?legal(m):[],h=m<0?[]:(S.ph==='call'?S.h[m].slice(0,5):[...S.h[m]]).sort((x,y)=>su(x)-su(y)||rk(y)-rk(x));
  $('hand').innerHTML=h.map(c=>`<button class="card ${col(su(c))} ${my?(L.includes(c)?'ok':'no'):''}" data-a="card" data-v="${c}" aria-label="${rt(rk(c))} ${SN[su(c)]}">${face(c)}</button>`).join('');
  const act=o?o.w:S.turn,tn=nm(act);
- $('msg').innerHTML=S.ph==='end'?'':[m<0?'👀 You are watching':'',esc(S.ev||''),o?`👑 ${tn} wins this sir`:S.ph==='call'?(m===S.caller?'':`⏳ ${tn} is picking Rang`):my?'👇 Your turn':`⏳ ${tn}'s turn`].filter(Boolean).join(' • ');
+ $('msg').className=my?'me':'';$('msg').innerHTML=S.ph==='end'?'':[m<0?'👀 You are watching':'',esc(S.ev||''),o?`👑 ${tn} wins this sir`:S.ph==='call'?(m===S.caller?'':`⏳ ${tn} is picking Rang`):my?'👇 YOUR TURN':`⏳ ${tn}'s turn`].filter(Boolean).join(' • ');
  const away=S.ph!=='end'&&!online(S.seats[act])&&m>=0;
  $('act').innerHTML=(o&&o.w===m?`<button class="big" data-a="done">${o.up?`✋ Pick up ${o.pile} sir - Done`:'✅ Done'}</button>`:'')+(away?`<button data-a="sub" data-v="${act}" style="background:#8a37c9">🔴 ${tn} is away. 🤖 Let computer play</button>`:'')+(m<0?S.seats.map((s,i)=>s.bot?`<button data-a="take" data-v="${i}">🪑 Play in place of 🤖 ${esc(s.name)}</button>`:'').join(''):'')};
-const draw=()=>{const g=room&&me&&S&&S.ph!=='lobby';$('scr').hidden=!!g;$('game').hidden=!g;$('bInv').hidden=!g;$('net').hidden=!room||conn;g?drawGame():drawScr();drive()};
+const draw=()=>{const g=room&&me&&S&&S.ph!=='lobby';$('scr').hidden=!!g;$('game').hidden=!g;$('bInv').hidden=!g;$('net').hidden=!room||conn;g?drawGame():drawScr();cues();drive()};
 // computer players and slow "Done" taps: the first phone moves things on, the others are backups
 const drive=()=>{clearTimeout(T);const m=mine();if(!S||m<0||!conn||!['call','play'].includes(S.ph))return;
  const r=S.seats.map((s,i)=>!s.bot&&online(s)?i:-1).filter(i=>i>=0).indexOf(m),v=S.v,go=(ms,f)=>T=setTimeout(()=>{if(S.v===v)f()},ms+r*2500);
@@ -182,10 +202,11 @@ const H={
  take(i){if(mine()<0&&S.seats[i]&&S.seats[i].bot)act(s=>{s.seats[i]={name:me,bot:false}})},
  call(c){if(S.ph==='call'&&S.caller===mine())act(A.call,c)},
  card(c){const m=mine();if(S.ph==='play'&&S.tr.length<4&&S.turn===m&&legal(m).includes(c))act(A.play,m,c)},
- done(){if(S.tr.length===4)act(A.done)},next(){if(S.ph==='end')act(A.next)},lobby(){if(S.ph==='end')act(s=>{s.ph='lobby'})},
+ done(){if(S.tr.length===4){own=true;act(A.done)}},next(){if(S.ph==='end')act(A.next)},lobby(){if(S.ph==='end')act(s=>{s.ph='lobby'})},
  sub:i=>act(s=>{s.seats[i].bot=true})};
 $('app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)H[b.dataset.a](+b.dataset.v,b)});
 $('bInv').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('🃏 Rang! Tap to join: '+link()),'_blank');
+const snd=()=>$('bSnd').textContent=mute?'🔇':'🔊';snd();$('bSnd').onclick=()=>{mute=!mute;LS.set('mute',mute?'1':'0');snd();if(!mute)setTimeout(ring,100)};
 $('bHelp').onclick=()=>$('help').showModal();$('bOk').onclick=()=>$('help').close();
 setInterval(()=>{hi();if(room&&S)draw()},9000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){cl.forEach(c=>c.up||c.reconnect());hi()}});
