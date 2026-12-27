@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pa-Arab" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>دکان دا ڈیٹا</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f1;color:#12211a;font:18px/1.6 system-ui,sans-serif;padding:16px}main{max-width:480px;margin:auto;display:grid;gap:16px}h1{font-size:25px;text-align:center;margin:4px 0}p{margin:0}.top{background:#fff;border-radius:18px;padding:14px;text-align:center}
+form{background:#fff;border-radius:20px;padding:16px;border:4px solid var(--c);display:grid;gap:10px}h2{margin:0;font-size:22px;color:var(--c)}label{font-weight:700;font-size:16px}input{width:100%;min-height:52px;font-size:18px;border:2px solid #b9c7c0;border-radius:12px;padding:8px 12px;direction:ltr;text-align:left}button{min-height:60px;border:0;border-radius:16px;background:var(--c);color:#fff;font-size:20px;font-weight:700}button:disabled{opacity:.5}
+.m{font-weight:700;text-align:center}.m:empty{display:none}.ok{background:#d8f5e2;border-radius:12px;padding:10px}.bad{background:#ffe0dc;border-radius:12px;padding:10px}table{width:100%;border-collapse:collapse;font-size:16px}td,th{border-top:1px solid #ccd6d1;padding:6px;text-align:center}td:first-child{direction:ltr}</style></head><body><main>
+<h1>🏪 دکان دا ڈیٹا نویں تھاں</h1><p class="top">🔒 صرف <b>کاپی</b> ہوندی اے۔ پرانا ڈیٹا نئیں مٹدا۔<br>ہر ڈبے وچ <b>اوہی ای میل تے پاسورڈ</b> لکھو جیہڑا اوس پینل وچ لکھدے او۔</p><p id="no" class="bad" hidden>⚠️ ایہہ لنک پورا نئیں۔ چیٹ والا لنک دباؤ۔</p><div id="f" style="display:grid;gap:16px"></div></main><script>{
+const OLD='https://bswirzemnvbsjtmbjayq.supabase.co',OK='sb_publishable_TKxUguE1uCXSqQRJJGpGXg_Kj8zi_lR',NEW='https://qqhyxsrxdtgrzgublbvo.supabase.co',NK='sb_publishable_tVPf_I3t_XncvCNqQziUyQ_YQE13h6n',T='/rest/v1/sm359_docs';
+const q=new URLSearchParams(location.hash.slice(1)),N={ventas:'فروختاں',stock:'سٹاک',stock2:'سٹاک',credit:'ادھار',client:'گاہک',wallet:'والٹ',log:'ہسٹری',config:'سیٹنگ',ingreso:'ہور آمدن',usuarios:'یوزر',menu:'مینیو',perfil:'پروفائل',aviso:'اطلاع'};
+const CARDS=[['admin','🟣 Vinted پینل','#7c3aed'],['wallapop','🔵 Wallapop پینل','#1d5fd1'],['worker','👷 Vinted دا ورکر (جے ہے تے)','#5b6b64']];
+const req=async(u,k,t,o={})=>{const r=await fetch(u,{...o,headers:{apikey:k,...(t?{Authorization:'Bearer '+t}:{}),'Content-Type':'application/json',...o.headers}});let b=null;try{b=await r.json()}catch{}return{s:r.status,ok:r.ok,b}};
+const login=async(h,k,email,password)=>{const r=await req(h+'/auth/v1/token?grant_type=password',k,'',{method:'POST',body:JSON.stringify({email,password})});return r.ok?r.b.access_token:null};
+const role=async(h,k,t)=>{const r=await req(h+'/rest/v1/rpc/sm359_role',k,t,{method:'POST',body:'{}'});return r.ok?r.b:null};
+const mineOnly=r=>x=>r==='wallapop'?x.coll.startsWith('wp_')||(x.coll==='config'&&x.id.startsWith('wp_')):!(x.coll.startsWith('wp_')||(x.coll==='config'&&x.id.startsWith('wp_')));
+const all=async(h,k,t,r)=>{const o=[];for(let i=0;;i+=500){const x=await req(h+T+'?select=coll,id,data&order=coll.asc,id.asc&limit=500&offset='+i,k,t);if(!x.ok)throw Error('read');o.push(...x.b);if(x.b.length<500)break}return o.filter(mineOnly(r))};
+const canon=v=>Array.isArray(v)?'['+v.map(canon).join()+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join()+'}':JSON.stringify(v);
+const key=x=>x.coll+'\u0000'+x.id;
+const run=async(r,email,pw,say,show)=>{
+ say('⏳ پرانے وچ اندر جا رہیا اے…');const ot=await login(OLD,OK,email,pw);if(!ot)return say('❌ ای میل یا پاسورڈ غلط اے','bad');
+ const or=await role(OLD,OK,ot);if(or!==r)return say(or==='wallapop'?'⚠️ ایہہ Wallapop والا یوزر اے، دوجے ڈبے وچ لکھو':or==='admin'?'⚠️ ایہہ Vinted والا یوزر اے، دوجے ڈبے وچ لکھو':or==='worker'?'⚠️ ایہہ ورکر والا یوزر اے، تیجے ڈبے وچ لکھو':'⚠️ ایس یوزر دی اجازت نئیں مل سکی','bad');
+ say('⏳ نویں وچ یوزر بن رہیا اے…');let nt=await login(NEW,NK,email,pw);
+ if(!nt){const c=await req(NEW+'/functions/v1/mover-usuario',NK,'',{method:'POST',body:JSON.stringify({code:q.get(r)||'',email,password:pw})});if(!c.ok)return say(c.b?.err==='code'?'⚠️ لنک پرانا ہو گیا۔ چیٹ وچ نواں منگو':c.b?.err==='weak_password'?'⚠️ نویں Supabase نوں ایہہ پاسورڈ کمزور لگدا اے۔ چیٹ وچ دسو':'⚠️ یوزر نئیں بنیا ('+(c.b?.err||c.s)+')','bad');nt=await login(NEW,NK,email,pw)}
+ if(!nt||await role(NEW,NK,nt)!==r)return say('⚠️ نویں وچ اندر نئیں جا سکیا','bad');
+ if(r==='worker')return say('✅ ورکر دا یوزر تیار اے','ok');
+ say('⏳ ڈیٹا پڑھ رہیا اے…');const A=await all(OLD,OK,ot,r);if(!A.length)return say('⚠️ پرانے وچ کوئی ڈیٹا نئیں ملیا','bad');
+ for(let i=0;i<A.length;i+=200){say('⏳ کاپی: '+Math.min(i+200,A.length)+' / '+A.length);const x=await req(NEW+T+'?on_conflict=coll,id',NK,nt,{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(A.slice(i,i+200))});if(!x.ok)throw Error('write')}
+ const have=new Map(A.map(x=>[key(x),canon(x.data)]));let B=await all(NEW,NK,nt,r);
+ for(const x of B.filter(x=>!have.has(key(x)))){const d=await req(NEW+T+'?coll=eq.'+encodeURIComponent(x.coll)+'&id=eq.'+encodeURIComponent(x.id),NK,nt,{method:'DELETE'});if(!d.ok)throw Error('clean')}
+ say('⏳ گنتی ملا رہیا اے…');B=await all(NEW,NK,nt,r);const cnt=l=>l.reduce((m,x)=>(m[x.coll]=(m[x.coll]||0)+1,m),{}),a=cnt(A),b=cnt(B),same=B.length===A.length&&B.every(x=>have.get(key(x))===canon(x.data));
+ show([...new Set([...Object.keys(a),...Object.keys(b)])].map(c=>[N[c.replace('wp_','')]||c,a[c]||0,b[c]||0]).concat([['کُل',A.length,B.length]]));
+ say(same?'✅ سب برابر اے! ایہدی تصویر چیٹ وچ بھیجو':'⚠️ گنتی برابر نئیں۔ دوبارہ دباؤ',same?'ok':'bad')};
+document.getElementById('no').hidden=!!(q.get('admin')&&q.get('wallapop'));
+for(const [r,t,c] of CARDS){if(!q.get(r))continue;const f=document.createElement('form');f.style.setProperty('--c',c);f.dataset.r=r;f.innerHTML=`<h2>${t}</h2><label>📧 ای میل<input type="email" name="e" autocomplete="username" required></label><label>🔑 پاسورڈ<input type="password" name="p" autocomplete="current-password" required></label><button>${r==='worker'?'👷 یوزر بناؤ':'📥 کاپی کرو'}</button><p class="m" role="status"></p><table hidden><thead><tr><th>چیز</th><th>پرانا</th><th>نواں</th></tr></thead><tbody></tbody></table>`;
+ const m=f.querySelector('.m'),b=f.querySelector('button'),tb=f.querySelector('table');
+ f.onsubmit=async e=>{e.preventDefault();b.disabled=true;tb.hidden=true;const say=(x,k='')=>{m.textContent=x;m.className='m '+k};try{await run(r,f.e.value.trim(),f.p.value,say,l=>{tb.hidden=false;tb.tBodies[0].replaceChildren(...l.map(x=>{const tr=document.createElement('tr');x.forEach(v=>{const d=document.createElement('td');d.textContent=v;tr.append(d)});return tr}))})}catch(x){say('📶 انٹرنیٹ دا مسئلہ۔ دوبارہ دباؤ','bad')}b.disabled=false};document.getElementById('f').append(f)}
+}</script></body></html>
