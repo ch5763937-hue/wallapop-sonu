@@ -69,7 +69,7 @@ header .wrap{flex-wrap:nowrap}header h1{flex:1}header .lang{flex-wrap:nowrap}@me
 #wait{text-align:center;font-size:20px;font-weight:700}
 </style></head><body class="locked"><div id="toast" popover="manual" role="alert"></div><div id="work"></div>
 <div id="lock"><div class="pole"></div><div class="in"><h1>💈 <span id="lname"></span></h1><div class="lang"><button data-l="ur" lang="ur">🇵🇰 اردو</button><button data-l="en" lang="en">🇬🇧 English</button><button data-l="es" lang="es">🇪🇸 Español</button></div>
-<p id="wait"></p><form id="lf" hidden><h2 id="lt"></h2><p id="lh"></p><label id="l0"><span id="l0t"></span><input id="lcd" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="30" dir="ltr"></label><label id="l1"><span data-t="user"></span><input id="lu" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" maxlength="30" required dir="ltr"></label><label><span id="lpl"></span><input id="lp" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" autocomplete="current-password" required dir="ltr"></label><label id="l2"><span data-t="pass2"></span><input id="lp2" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" autocomplete="new-password" dir="ltr"></label><label class="row"><input type="checkbox" id="lshow"><span data-t="show"></span></label><p id="lerr" class="badc" role="alert"></p><button class="green" id="lgo"></button><button type="button" id="lfor" data-t="forgot"></button></form>
+<p id="wait"></p><div id="lface" hidden style="display:grid;gap:12px;background:var(--bg);color:var(--ink);border-radius:20px;padding:20px;text-align:center"><b id="lfu" style="font-size:22px"></b><button class="green" id="fgo" data-t="facego" style="min-height:84px;font-size:21px"></button><p id="ferr" class="badc" role="alert"></p><button id="fpw" data-t="facepw"></button></div><form id="lf" hidden><h2 id="lt"></h2><p id="lh"></p><label id="l0"><span id="l0t"></span><input id="lcd" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="30" dir="ltr"></label><label id="l1"><span data-t="user"></span><input id="lu" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" maxlength="30" required dir="ltr"></label><label><span id="lpl"></span><input id="lp" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" autocomplete="current-password" required dir="ltr"></label><label id="l2"><span data-t="pass2"></span><input id="lp2" autocapitalize="none" autocorrect="off" spellcheck="false" type="password" autocomplete="new-password" dir="ltr"></label><label class="row"><input type="checkbox" id="lshow"><span data-t="show"></span></label><p id="lerr" class="badc" role="alert"></p><button class="green" id="lgo"></button><button type="button" id="lfor" data-t="forgot"></button></form>
 <div id="lcode" hidden><h2 data-t="codet"></h2><p data-t="codeh"></p><p class="code n" id="lc"></p><p style="text-align:center"><span data-t="user"></span>: <b class="n" id="lcu"></b></p><button class="green" id="lcok" data-t="codeok"></button></div></div></div>
 <header><div class="pole"></div><div class="wrap"><button id="mb" aria-label="Menu">☰</button><h1>💈 <span id="hname"></span></h1><div class="lang"><button data-l="ur" lang="ur">🇵🇰 اردو</button><button data-l="en" lang="en">🇬🇧 English</button><button data-l="es" lang="es">🇪🇸 Español</button></div></div></header>
 <nav><div class="wrap"><button class="blue" data-v="sell"><b>✂️</b><span data-t="sell"></span></button><button class="violet" data-v="tix"><b>🧾</b><span data-t="tix"></span></button><button class="orange" data-v="stock"><b>📦</b><span data-t="stock"></span></button><button class="green" data-v="money"><b>💶</b><span data-t="money"></span></button><button class="slate" data-v="wallet"><b>👛</b><span data-t="wallet"></span></button></div></nav>
@@ -78,7 +78,7 @@ header .wrap{flex-wrap:nowrap}header h1{flex:1}header .lang{flex-wrap:nowrap}@me
 <button class="blue" data-v="sell">✂️ <span data-t="sell"></span></button><button class="violet" data-v="tix">🧾 <span data-t="tix"></span></button><button class="orange" data-v="stock">📦 <span data-t="stock"></span></button><button class="green" data-v="money">💶 <span data-t="money"></span></button><button class="slate" data-v="wallet">👛 <span data-t="wallet"></span></button><button class="blue" data-v="staff">👥 <span data-t="staff"></span></button><button class="red" data-v="set">⚙️ <span data-t="set"></span></button>
 <div class="lang"><button data-l="ur" lang="ur">🇵🇰 اردو</button><button data-l="en" lang="en">🇬🇧 English</button><button data-l="es" lang="es">🇪🇸 Español</button></div>
 <div id="mt"><h2 data-t="showhide" style="margin-top:8px"></h2><p data-t="showhideh" style="font-size:14px"></p><div id="ml"></div></div>
-<button id="out" data-t="out"></button><small class="n" style="text-align:center;opacity:.6">V02</small></div></dialog>
+<label class="sw" id="fsw" hidden><span data-t="facesw"></span><input type="checkbox" id="fon"></label><button id="out" data-t="out"></button><small class="n" style="text-align:center;opacity:.6">V03</small></div></dialog>
 <main class="wrap">
 <section class="view" id="sell"><button class="hb" data-f="help" data-h="sell" data-t="help"></button><div class="now" id="now" data-f="now"></div><div class="sell"><div><h2 data-t="who"></h2><div class="row who" id="who" style="margin:8px 0 18px"></div><h2 data-t="svcs"></h2><div class="tiles" id="svc"></div><h2 data-t="prds" data-f="prds"></h2><div class="tiles" id="prd" data-f="prds"></div></div>
 <div class="card" id="cart"><h2 data-t="bill"></h2><div id="lines"></div>
@@ -372,6 +372,10 @@ const TXT={
  "again":["🔑 دوبارہ لاگ اِن کریں", "🔑 Please log in again", "🔑 Inicia sesión otra vez"],
  "loading":["⏳ کھل رہا ہے...", "⏳ Opening...", "⏳ Abriendo..."],
  "startcode":["🎟️ شروع کرنے کا کوڈ", "🎟️ Starting code", "🎟️ Código de inicio"],
+ "facego":["🙂 Face ID سے کھولیں", "🙂 Open with Face ID", "🙂 Abrir con Face ID"],
+ "facepw":["🔒 پاسورڈ سے کھولیں", "🔒 Use the password", "🔒 Usar la contraseña"],
+ "facesw":["🙂 اس فون پر Face ID / فنگر پرنٹ", "🙂 Face ID / fingerprint on this device", "🙂 Face ID / huella en este dispositivo"],
+ "faceno":["❌ Face ID نہیں چلا۔ دوبارہ کوشش کریں", "❌ Face ID did not work. Try again", "❌ Face ID no ha funcionado. Inténtalo otra vez"],
  "matcost":["🪒 سامان کا خرچہ €", "🪒 Materials cost €", "🪒 Coste de material €"],
  "daysales":["📋 آج کی سیلیں", "📋 Today's sales", "📋 Ventas de hoy"],
  "keeps":["بچت", "Kept", "Queda"],
@@ -492,16 +496,25 @@ function totals(){const n=S.cart.reduce((a,l)=>a+l.k,0),g=vis('given')?cents(S.g
  qa('[data-pay]').forEach(b=>b.disabled=!n);$('bar').className=n?'on':'';$('go').innerHTML=`🛒 ${n} · ${E(T)} — ${t('take')}`}
 // Login. The password goes to the server over https and is checked there; this page keeps only a token.
 let mode='in',on=false,ready=false;
-const enter=v=>{on=v;S.cart=[];S.disc=S.given='';sk=null;old=null;if(!v){setTok(null);cur='o';mode='in';ready=true;for(const k of['sales','exp','mv','log','staff','svc','prd','trash'])S[k]=[];S.rev=0}};
-function lock(){document.body.classList.toggle('locked',!on);if(on)return;$('lname').textContent=S.shop.name;$('wait').textContent=ready?'':t('loading');$('lf').hidden=!ready||!$('lcode').hidden;
- $('lt').textContent=t({in:'login',new:'mk',code:'forgot'}[mode]);$('lh').textContent=mode==='new'?t('mkh'):mode==='code'?t('codeq'):'';$('lpl').textContent=t(mode==='in'?'pass':'newpw');$('l2').hidden=mode==='in';$('lgo').textContent=t(mode==='in'?'enter':'save');$('lfor').hidden=mode==='new';$('lfor').textContent=t(mode==='code'?'login':'forgot');
+const enter=v=>{on=v;S.cart=[];S.disc=S.given='';sk=null;old=null;if(!v){setTok(null);setFace(null);cur='o';mode='in';ready=true;for(const k of['sales','exp','mv','log','staff','svc','prd','trash'])S[k]=[];S.rev=0}};
+// Face ID / fingerprint: this phone asks for it before showing the shop. It is a lock on this device; the password still opens it too.
+let face=null,faceOk=false,awayAt=0;try{face=JSON.parse(localStorage.getItem(K+'-f'))}catch(e){}
+const setFace=v=>{face=v;try{v?localStorage.setItem(K+'-f',JSON.stringify(v)):localStorage.removeItem(K+'-f')}catch(e){}};
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.().then(v=>{faceOk=v;if(on)draw()}).catch(()=>{});
+async function faceOn(){const u=owner()?S.acc.u:bn(me().name);try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:S.shop.name},user:{id:rnd(16),name:u,displayName:u},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});setFace({id:b64(c.rawId),u})}catch(e){toast('faceno')}draw()}
+async function faceOpen(){$('ferr').textContent='';try{const c=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb(face.id),transports:['internal']}],userVerification:'required',timeout:60000}});if(!(new Uint8Array(c.response.authenticatorData)[32]&4))throw 0;
+ mode='in';if(S.rev){on=true;draw();poll()}else{ready=false;boot(true)}}catch(e){$('ferr').textContent=t('faceno')}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)awayAt=Date.now();else if(on&&face&&Date.now()-awayAt>3e5){document.querySelectorAll('dialog[open]').forEach(d=>d.close());on=false;mode='face';draw()}});
+function lock(){document.body.classList.toggle('locked',!on);if(on)return;$('lname').textContent=S.shop.name;$('wait').textContent=ready?'':t('loading');$('lface').style.display=ready&&mode==='face'?'grid':'none';$('lface').hidden=mode!=='face';$('lfu').textContent='👤 '+(face?.u||'');$('lf').hidden=!ready||!$('lcode').hidden||mode==='face';
+ if(mode==='face')return;$('lt').textContent=t({in:'login',new:'mk',code:'forgot'}[mode]);$('lh').textContent=mode==='new'?t('mkh'):mode==='code'?t('codeq'):'';$('lpl').textContent=t(mode==='in'?'pass':'newpw');$('l2').hidden=mode==='in';$('lgo').textContent=t(mode==='in'?'enter':'save');$('lfor').hidden=mode==='new';$('lfor').textContent=t(mode==='code'?'login':'forgot');
  $('l0').hidden=mode==='in';$('l0t').textContent=t(mode==='new'?'startcode':'code');$('l1').hidden=mode==='code';$('lu').required=mode!=='code'}
 const showCode=c=>{$('lf').hidden=true;$('lcode').hidden=false;$('lc').textContent=c.slice(0,4)+' '+c.slice(4);$('lcu').textContent=S.acc.u};
 const wipe=()=>['lu','lp','lp2','lcd'].forEach(i=>$(i).value='');
 async function login(){const u=$('lu').value,p=$('lp').value,er=k=>{$('lerr').className='badc';$('lerr').textContent=t(k)};$('lerr').textContent='';
  if(mode!=='in'){if(p.length<6)return er('min');if(p!==$('lp2').value)return er('nomatch')}
  $('lgo').disabled=true;try{const r=await rpc('pelu_auth',{op:{in:'login',new:'setup',code:'recover'}[mode],a:{u,p,code:$('lcd').value}});if(r.err)return er(TXT[r.err]?r.err:'badx');
- enter(true);setTok(r.t);apply(r.state);wipe();S.v='sell';if(r.code){on=false;ready=true;showCode(r.code);if(location.hash)history.replaceState(null,'',location.pathname)}else{draw();first()}
+ const was=tok,f=face;enter(true);setTok(r.t);apply(r.state);if(was)rpc('pelu_call',{t:was,op:'logout',a:{}}).catch(()=>{});if(f&&f.u!==(owner()?S.acc.u:bn(me().name)))setFace(null);wipe();S.v='sell';if(r.code){on=false;ready=true;showCode(r.code);if(location.hash)history.replaceState(null,'',location.pathname)}else{draw();first()}
  }catch(e){er('nonet')}finally{$('lgo').disabled=false}}
 async function change(){const m=(k,g)=>{$('am').className=g?'goodc':'badc';$('am').textContent=t(k)},p=$('ap').value;
  if(p.length<6)return m('min');if(p!==$('ap2').value)return m('nomatch');const r=await call('pass',{old:$('ao').value,u:$('au').value,pw:p});if(!r)return;if(r.err)return m(r.msg);$('af').reset();draw();m('changed',1)}
@@ -509,7 +522,7 @@ function draw(){
  S.cart=S.cart.filter(l=>get(l.id));if(!team().some(w=>w.id===S.b))S.b=team()[0]?.id??0;if(on&&!open1(S.v))S.v='sell';save();
  const h=document.documentElement;h.lang=LG[li()];h.dir=li()?'ltr':'rtl';document.title=S.shop.name+' · caja';$('hname').textContent=S.shop.name;
  qa('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));qa('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===h.lang));lock();if(!on)return;setv($('au'),S.acc.u);$('am').textContent='';
- qa('[data-f]').forEach(e=>e.hidden=!vis(e.dataset.f));qa('[data-v]').forEach(b=>b.hidden=!open1(b.dataset.v));$('dl').hidden=!(can('price')&&vis('disc'));$('mt').hidden=!owner();
+ qa('[data-f]').forEach(e=>e.hidden=!vis(e.dataset.f));qa('[data-v]').forEach(b=>b.hidden=!open1(b.dataset.v));$('dl').hidden=!(can('price')&&vis('disc'));$('mt').hidden=!owner();$('fsw').hidden=!faceOk&&!face;$('fon').checked=!!face;
  $('mn').textContent=owner()?S.acc.u:bn(me().name);$('mr').textContent=t(owner()?'owner':'worker');$('mav').textContent=[...$('mn').textContent.replace(/^[@\s]+/,'')][0]?.toUpperCase()||'👤';
  $('ml').innerHTML=FEAT.map(k=>`<label class="sw"><span>${t('f_'+k)}</span><input type="checkbox" data-tg="${k}" ${vis(k)?'checked':''}></label>`).join('');
  qa('.view').forEach(v=>v.classList.toggle('on',v.id===S.v));qa('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.v));
@@ -626,6 +639,8 @@ async function sell(pay,parts){if(!S.cart.length||busy)return;const g=pay==='cas
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,i=b.id;
  if(d.l)S.lang=d.l;
  else if(i==='lfor'){mode=mode==='code'?'in':'code';wipe();$('lerr').textContent='';lock();return}
+ else if(i==='fgo'){faceOpen();return}
+ else if(i==='fpw'){mode='in';S.rev=0;draw();return}
  else if(i==='lcok'){$('lcode').hidden=true;$('lf').hidden=false;$('lc').textContent='';on=true;mode='in';S.v='sell';draw();first();return}
  else if(i==='out'){$('menu').close();const o=tok;enter(false);rpc('pelu_call',{t:o,op:'logout',a:{}}).catch(()=>{})}
  else if(!on)return;
@@ -676,7 +691,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 const live=()=>{const a=$('lp').value,b=$('lp2').value,m=mode!=='in'&&b!=='';$('lerr').className=m&&a===b?'goodc':'badc';$('lerr').textContent=!m?'':a===b?(a.length<6?t('min'):t('match')):a.startsWith(b)?'':t('nomatch');if(m&&a===b&&a.length<6)$('lerr').className='badc'};
 document.addEventListener('input',e=>{const x=e.target,i=x.id,k=x.dataset.s;if(['lu','lp','lp2','lcd'].includes(i)){live();return}if(x.dataset.lr){const l=S.cart.find(y=>y.id===+x.dataset.lr),c=cents(x.value);if(x.value===''||c<0||c===get(l.id).p)delete l.p;else l.p=c;$('ls'+l.id).innerHTML=lineSum(l);save();totals();return}if(i==='wt1'){walink();return}if(i.startsWith('m_')){mixShow();return}if(i==='disc'||i==='given'){S[i]=x.value;save();totals()}else if(i==='q')tix();else if(i==='sq')stock();else if(i==='cnt')money();
 });
-document.addEventListener('change',e=>{const x=e.target;if(x.id==='lshow'){['lp','lp2'].forEach(i=>$(i).type=x.checked?'text':'password');return}
+document.addEventListener('change',e=>{const x=e.target;if(x.id==='fon'){if(!on)return;if(x.checked)faceOn();else{setFace(null);draw()}return}
+ if(x.id==='lshow'){['lp','lp2'].forEach(i=>$(i).type=x.checked?'text':'password');return}
  if(x.dataset.lr){const l=S.cart.find(y=>y.id===+x.dataset.lr);if(l)x.value=lp(l)/100;return}if(x.dataset.tg){if(owner()){const y=$('menu').scrollTop;go('hide',{k:x.dataset.tg,v:!x.checked}).then(ok=>{if(!ok)draw();$('menu').scrollTop=y})}return}
  if(x.id==='pd'){S.per=x.value||'d';draw()}
  else if(x.id==='fl'){if(can('money'))go('float',{day:day(Date.now()),a:x.value===''?null:cents(x.value)})}
@@ -693,7 +709,7 @@ setInterval(poll,12000);for(const e of['focus','online'])addEventListener(e,poll
 // past midnight the "today" figures move on by themselves
 let last=day(Date.now());setInterval(()=>{const n=day(Date.now());if(n!==last){last=n;$('cnt').value='';draw()}},3e4);
 if('IntersectionObserver'in window){const io=new IntersectionObserver(a=>{$('bar').style.visibility=a.at(-1).isIntersecting?'hidden':'visible'},{rootMargin:'0px 0px -35% 0px'});io.observe($('cart'))}
-async function boot(){draw();for(;;)try{if(tok){const r=await rpc('pelu_call',{t:tok,op:'get',a:{},rev:0});if(r.state){apply(r.state);on=ready=true;draw();first();return}setTok(null)}
+async function boot(open){if(tok&&face&&!open){ready=true;mode='face';draw();return}draw();for(;;)try{if(tok){const r=await rpc('pelu_call',{t:tok,op:'get',a:{},rev:0});if(r.state){apply(r.state);on=ready=true;draw();first();return}setTok(null)}
  const r=await rpc('pelu_auth',{op:'status',a:{}});S.shop.name=r.shop.name;ready=true;if(r.new){mode='new';const h=location.hash.match(/^#nuevo-(\w+)$/);if(h)$('lcd').value=h[1]}draw();return}
  catch(e){$('wait').textContent=t('nonet');await new Promise(f=>setTimeout(f,4000))}}
 boot();
