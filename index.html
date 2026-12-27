@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V13</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V14</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button><button type="button" id="wapdf">📲 Enviar PDF por WhatsApp</button></div>
 </header>
@@ -648,7 +648,7 @@ function report(){
   let hb=false;try{hb=localStorage.getItem('sm359hidebuy')==='1'}catch(e){}
   const byDate=(x,z)=>(x.date||'9').localeCompare(z.date||'9');
   const count=a=>a.reduce((n,x)=>n+x.n,0),total=a=>a.reduce((n,x)=>n+x.v,0);
-  const money=v=>v>0?'€'+v.toLocaleString('es-ES',{minimumFractionDigits:2,useGrouping:'always'}):'-';
+  const money=v=>hb?'':v>0?'€'+v.toLocaleString('es-ES',{minimumFractionDigits:2,useGrouping:'always'}):'-';
   const full=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'-';
   const short=d=>d?d.slice(8,10)+' '+M_[+d.slice(5,7)-1].slice(0,L==='ur'?99:3):'-';
   const b=buys.filter(x=>!x.x),s=sales.filter(x=>!x.x);
@@ -671,40 +671,38 @@ function report(){
   {const cards=[[T.buys,total(buys.filter(x=>!x.x)),count(b),'#dc4c46'],[T.sales,total(sales.filter(x=>!x.x)),count(s),'#47a877'],[T.swaps,null,count(sw),'#8257e6']];
    const cw=(W-2*M-40)/3;(rtl?[...cards].reverse():cards).forEach(([k,v,n,col],i)=>{const x=M+i*(cw+20);g.fillStyle='#f4f5f8';g.fillRect(x,y,cw,128);g.fillStyle=col;g.fillRect(x,y,cw,6);
      g.fillStyle='#667';font(19,1);put(k,x+18,y+42,cw-36);g.fillStyle='#0d1326';font(34,1);
-     if(v===null){const a=sw.filter(d=>d.t===T.buy),z=sw.filter(d=>d.t===T.sell);font(22,1);put(T.buy+': '+(hb?'•••':money(total(a))),x+18,y+78,cw-36);put(T.sell+': '+money(total(z)),x+18,y+110,cw-36)}
-     else{put(hb&&k===T.buys?'•••':money(v),x+18,y+86,cw-36);g.fillStyle='#667';font(19);put(n+' '+T.u,x+18,y+114,cw-36)}});
+     if(v===null){const a=sw.filter(d=>d.t===T.buy),z=sw.filter(d=>d.t===T.sell);font(22,1);put(T.buy+': '+(hb?count(a):money(total(a))),x+18,y+78,cw-36);put(T.sell+': '+(hb?count(z):money(total(z))),x+18,y+110,cw-36)}
+     else{put(hb?String(n):money(v),x+18,y+86,cw-36);g.fillStyle='#667';font(19);put(hb?T.u:n+' '+T.u,x+18,y+114,cw-36)}});
    y+=152}
   const table=(title,data,color,tint,swap)=>{if(!data.length)return;
-    const cols=[['#',60],[swap?T.type:T.date,210],[T.desc,0],[T.amt,180]];cols[2][1]=W-2*M-450;
+    const cols=[['#',60],[swap?T.type:T.date,210],[T.desc,0],[hb?'':T.amt,180]];cols[2][1]=W-2*M-450;
     const order=rtl?[3,2,1,0]:[0,1,2,3];
     const head=()=>{g.fillStyle=tint;g.fillRect(M,y,W-2*M,46);g.fillStyle=color;font(20,1);let x=M;for(const i of order){put(cols[i][0],x+10,y+31,cols[i][1]-20,i===3);x+=cols[i][1]}y+=46};
     if(y+210>BOT)newPage();
     box(M,y,W-2*M,58,color);g.fillStyle='#fff';font(26,1);put(title+' ('+count(data)+' '+T.u+')',M+20,y+39,W-2*M-40);y+=72;head();
     data.forEach((d,k)=>{font(22);
-      const cells=[String(k+1),swap?d.t+' / '+short(d.date):full(d.date),d.name+(d.n>1?' ×'+d.n:''),hb&&(title===T.buys||d.t===T.buy)?'•••':money(d.v)].map((t,i)=>wrap(t,cols[i][1]-20));
+      const cells=[String(k+1),swap?d.t+' / '+short(d.date):full(d.date),d.name+(d.n>1?' ×'+d.n:''),money(d.v)].map((t,i)=>wrap(t,cols[i][1]-20));
       const h=Math.max(...cells.map(a=>a.length))*30+14;
       if(y+h>BOT){newPage();head()}
       if(k%2){g.fillStyle='#f6f7fa';g.fillRect(M,y,W-2*M,h)}
       g.fillStyle='#222';let x=M;for(const i of order){font(22,i!==2);cells[i].forEach((t,n)=>put(t,x+10,y+30+n*30,cols[i][1]-20,i===3));x+=cols[i][1]}
       g.fillStyle='#e3e6ec';g.fillRect(M,y+h-1,W-2*M,1);y+=h});
-    if(!swap){if(y+52>BOT){newPage();head()}g.fillStyle=tint;g.fillRect(M,y,W-2*M,50);g.fillStyle=color;font(24,1);put('TOTAL '+title,M+16,y+34,W-2*M-32);put(hb&&title===T.buys?'•••':money(total(data)),M+10,y+34,W-2*M-20,true);y+=50}
+    if(!swap){if(y+52>BOT){newPage();head()}g.fillStyle=tint;g.fillRect(M,y,W-2*M,50);g.fillStyle=color;font(24,1);put('TOTAL '+title,M+16,y+34,W-2*M-32);put(hb?count(data)+' '+T.u:money(total(data)),M+10,y+34,W-2*M-20,true);y+=50}
     y+=24};
   table(T.buys,b,'#dc4c46','#fbe3e2');table(T.swaps,sw,'#8257e6','#efe8fd',true);table(T.sales,s,'#47a877','#dcf5e7');
   {const F={es:['RESUMEN FINAL','Compras','Intercambios recibidos','TOTAL COMPRADOS','Ventas','Intercambios entregados','TOTAL VENDIDOS','Beneficio (solo ventas con precio de compra)'],en:['FINAL SUMMARY','Purchases','Received in exchange','TOTAL BOUGHT','Sales','Given in exchange','TOTAL SOLD','Profit (only sales with a buy price)'],ur:['کل خلاصہ','خرید','تبادلے میں آئے','کل خریدے','فروخت','تبادلے میں دیے','کل بکے','منافع (جہاں خرید قیمت ہے)']}[L];
     const line=(k,a)=>[k+': '+count(a),money(total(a))];
     const list=[line(F[1],b),line(F[2],buys.filter(x=>x.x)),[...line(F[3],buys),1],line(F[4],s),line(F[5],sales.filter(x=>x.x)),[...line(F[6],sales),1]];
-    if(hb)for(let i=0;i<3;i++)list[i][1]='•••';
     if(inc&&!hb){const k=sales.filter(x=>x.cost>0);list.push([F[7],k.length?'€'+k.reduce((n,x)=>n+x.v-x.cost,0).toLocaleString('es-ES',{minimumFractionDigits:2,useGrouping:'always'}):'-',1])}
     if(y+72+list.length*54>BOT)newPage();
     box(M,y,W-2*M,58,'#0d1326');g.fillStyle='#fff';font(26,1);put(F[0],M+20,y+39,W-2*M-40);y+=72;
     for(const [k,v,strong] of list){g.fillStyle=strong?'#dfe3ec':'#f4f5f8';g.fillRect(M,y,W-2*M,48);g.fillStyle='#111';font(24,strong);put(k,M+16,y+33,W-2*M-32);font(24,1);put(v,M+16,y+33,W-2*M-32,true);y+=54}}
-  {const K={es:['TOTAL DEL MES','COMPRADOS','VENDIDOS','INTERCAMBIOS','entran','salen'],en:['MONTH TOTAL','BOUGHT','SOLD','EXCHANGES','in','out'],ur:['مہینے دا ٹوٹل','خریدے','بیچے','تبادلے','آئے','گئے']}[L];
-    const si=sw.filter(d=>d.t===T.buy),so=sw.filter(d=>d.t===T.sell);
-    if(y+280>BOT)newPage();y+=20;
+  {const K={es:['TOTAL DEL MES','COMPRADOS','VENDIDOS','intercambio','TOTAL MÓVILES'],en:['MONTH TOTAL','BOUGHT','SOLD','exchange','TOTAL PHONES'],ur:['مہینے دا ٹوٹل','خریدے','بیچے','تبادلہ','کل موبائل']}[L];
+    const si=sw.filter(d=>d.t===T.buy),so=sw.filter(d=>d.t===T.sell),part=(a,x)=>count(x)?count(a)+' + '+count(x)+' '+K[3]:'';
+    if(y+390>BOT)newPage();y+=20;
     box(M,y,W-2*M,70,'#0d1326');g.fillStyle='#fff';font(32,1);put(K[0]+' · '+M_[+month.slice(5)-1].toUpperCase()+' '+month.slice(0,4),M+20,y+47,W-2*M-40);y+=82;
-    const cw=(W-2*M-24)/3,cs=[[K[1],count(b),hb?'':money(total(b)),'#dc4c46'],[K[2],count(s),money(total(s)),'#47a877'],[K[3],count(sw),count(si)+' '+K[4]+' · '+count(so)+' '+K[5],'#8257e6']];
-    (rtl?[...cs].reverse():cs).forEach(([k,n,sub,col],i)=>{const x=M+i*(cw+12);box(x,y,cw,170,col);g.fillStyle='#fff';font(24,1);put(k,x+20,y+40,cw-40);font(70,1);put(String(n),x+20,y+115,cw-40);font(24,1);put(sub,x+20,y+153,cw-40)});
-    y+=170}
+    for(const [k,sub,n,col] of [[K[1],part(b,si),count(b)+count(si),'#dc4c46'],[K[2],part(s,so),count(s)+count(so),'#47a877'],[K[4],'',count(b)+count(s)+count(sw),'#0d1326']]){
+      box(M,y,W-2*M,88,col);g.fillStyle='#fff';font(34,1);put(k,M+24,y+56,360);font(24);put(sub,M+400,y+55,500);font(56,1);put(String(n),M+24,y+64,W-2*M-48,true);y+=98}}
   pages.forEach((p,i)=>{g=p.getContext('2d');g.fillStyle='#d5d9e0';g.fillRect(M,H-90,W-2*M,2);g.fillStyle='#667';font(20);
     put(smShop().toUpperCase()+' - Wallapop Sonu - Carrer de Sants 359 Local 2, 08028 Barcelona',M,H-55,W-2*M-200);put(T.page+' '+(i+1)+' '+T.of+' '+pages.length,M,H-55,W-2*M,true)});
   return pdfFromCanvases(pages);
@@ -1535,15 +1533,36 @@ addEventListener('DOMContentLoaded',()=>{ // botón en el menú ☰ para activar
 })();
 });
 </script>
+<style>#pfab{position:fixed;right:6px;top:38%;z-index:20;display:flex;flex-direction:column;gap:12px;transition:opacity .25s}#pfab.dim{opacity:.2}
+#pfab button{width:66px;height:66px;border-radius:50%;border:3px solid #fff;color:#fff;box-shadow:0 4px 12px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 11px/1.1 inherit;font-family:inherit;padding:0}#pfab button span{font-size:25px;line-height:1.1}
+body:has(#lock:not([hidden])) #pfab,body:has(#menu:not([hidden])) #pfab{display:none}@media print{#pfab{display:none}}</style>
 <script>
-// V13: PDF sin precios de compra (se elige en cada teléfono)
-addEventListener('DOMContentLoaded',()=>{setTimeout(()=>{
-  const at=$('vpdf');if(!at)return;
-  const b=el('button',$('wapdf').className);b.type='button';b.id='hbuy';
-  const on=()=>{try{return localStorage.getItem('sm359hidebuy')==='1'}catch(e){return false}};
-  const paint=()=>{b.textContent=on()?'🙈 PDF: compra OCULTA':'👁 PDF: compra visible';b.style.cssText=at.style.cssText;b.style.background=on()?'#8b1e2d':'#1f8f4d';b.style.color='#fff'};
-  b.onclick=()=>{try{localStorage.setItem('sm359hidebuy',on()?'0':'1')}catch(e){}paint()};
-  paint();at.before(b);
+// V14: el admin oculta los importes en el panel y/o en el PDF (vale para todos los teléfonos)
+addEventListener('DOMContentLoaded',()=>{setTimeout(async()=>{
+  const RE=/€\s?\d[\d.]*(,\d+)?|[+\-−]?\s?\d[\d.]*(,\d+)?\s?€/g,kept=new Map();
+  const st={pdf:false,panel:false};
+  try{st.pdf=localStorage.getItem('sm359hidebuy')==='1';st.panel=localStorage.getItem('sm359hidepanel')==='1'}catch(e){}
+  const mask=n=>{if(!st.panel||n.nodeType!==3||/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode&&n.parentNode.nodeName))return;
+    const m=n.nodeValue.replace(RE,'•••');if(m!==n.nodeValue){kept.set(n,[n.nodeValue,m]);n.nodeValue=m}};
+  const walk=r=>{if(r.nodeType===3)return mask(r);const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))mask(n)};
+  new MutationObserver(l=>{for(const m of l){if(m.type==='characterData')mask(m.target);else m.addedNodes.forEach(walk)}}).observe(document.body,{childList:true,characterData:true,subtree:true});
+  const list=[];
+  const paint=()=>{if(st.panel)walk(document.body);else{for(const [n,[o,m]] of kept)if(n.nodeValue===m)n.nodeValue=o;kept.clear()}
+    for(const [k,b,name] of list){const off=st[k];b.replaceChildren(el('span','',off?'🙈':'👁️'),name+(off?' OFF':' ON'));b.style.background=off?'#b3261e':'#1f8f4d';b.setAttribute('aria-pressed',off);b.setAttribute('aria-label','Precios en '+name+(off?': ocultos':': visibles'))}};
+  const keep=()=>{try{localStorage.setItem('sm359hidebuy',st.pdf?'1':'0');localStorage.setItem('sm359hidepanel',st.panel?'1':'0')}catch(e){}};
+  paint();
+  let col;
+  try{const db=await window.claude.use('db'); // aquí ya se sabe quién ha entrado
+    col=db.collection('ocultar');const x=await col.doc('main').get();
+    const d=x.exists?x.data():{};st.pdf=!!d.pdf;st.panel=!!d.panel;keep();paint()}catch(e){}
+  if(!col||isWorker()||window.smPreview)return;
+  const fab=el('div');fab.id='pfab';let t;
+  for(const [k,name,id] of [['panel','Panel','hpan'],['pdf','PDF','hbuy']]){
+    const b=el('button');b.type='button';b.id=id;
+    b.onclick=async()=>{st[k]=!st[k];keep();paint();try{await col.doc('main').set({...st})}catch(e){st[k]=!st[k];keep();paint();alert('No se pudo guardar. Inténtalo otra vez.')}};
+    list.push([k,b,name]);fab.append(b)}
+  document.body.append(fab);paint();
+  addEventListener('scroll',()=>{fab.classList.add('dim');clearTimeout(t);t=setTimeout(()=>fab.classList.remove('dim'),700)},{passive:true});
 },0)});
 </script>
 <style>
