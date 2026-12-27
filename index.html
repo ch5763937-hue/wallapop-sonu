@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V11</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V12</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button><button type="button" id="wapdf">📲 Enviar PDF por WhatsApp</button></div>
 </header>
@@ -618,6 +618,7 @@ async function lock(db){
     dots();if(pin.length===4)done()}
   $('pad').replaceChildren(...['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>{const x=el('button','',k);x.type='button';if(k)x.onclick=()=>press(k);else x.style.visibility='hidden';if(k==='⌫')x.setAttribute('aria-label','Borrar');return x}));
   addEventListener('keydown',e=>{if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫')});
+  bioLock(db,saved);
   if(saved&&sessionStorage.getItem('sm359fresh')){sessionStorage.removeItem('sm359fresh');$('lock').hidden=true} // PIN ya comprobado antes de recargar
 }
 // standard PDF fonts only cover Latin-1 and the euro sign
@@ -1482,6 +1483,47 @@ const box=(formId,selId,dlgId,total,qty,saved)=>{
 };
 window.smMxSale=box('form','how','dlg',()=>+$('ps').value||0,()=>1,()=>({mx:editing&&editing.mx,q:1,total:editing&&editing.sell}));
 window.smMxBuy=box('sform','sbm','sd',()=>cent((+$('sb').value||0)*(+$('sq').value||0)),()=>+$('sq').value,()=>({mx:sedit&&sedit.bmx,q:sedit&&sedit.qty||1,total:sedit&&cent(sedit.buy*sedit.qty)}));
+});
+</script>
+<style>.bio{display:block;width:100%;max-width:340px;min-height:66px;margin:14px auto 0;padding:8px 12px;border:0;border-radius:18px;background:#1f8f4d;color:#fff;font:inherit;font-weight:800;font-size:18px}.bio.del{background:#8b1e2d}.bio[hidden]{display:none}</style>
+<script>
+// V12: entrar con huella / Face ID. Se activa en cada teléfono; el PIN sigue funcionando.
+const BK='sm359bio';
+const bioGet=()=>{try{return JSON.parse(localStorage.getItem(BK))}catch(e){return null}};
+const bioDel=()=>{try{localStorage.removeItem(BK)}catch(e){}};
+const bioRand=n=>crypto.getRandomValues(new Uint8Array(n));
+const bioCan=async()=>{try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}};
+async function bioLock(db,saved){ // botón en la pantalla del PIN
+  if(!saved||!bioGet()||!await bioCan())return;
+  const b=el('button','bio','👆 Entrar con huella / Face ID');b.type='button';
+  b.onclick=async()=>{const r=bioGet();if(!r)return;$('le').textContent='';
+    try{const ok=await navigator.credentials.get({publicKey:{challenge:bioRand(32),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(r.id),c=>c.charCodeAt(0))}],userVerification:'required',timeout:60000}});if(!ok)return}
+    catch(e){$('le').textContent='No se pudo. Escribe tu PIN.';return}
+    let h=null;
+    try{if(!r.who)h=saved.h;else{const x=await db.collection('usuarios').doc('main').get();const u=(x.exists?x.data().list||[]:[]).find(y=>y.id===r.who);h=u&&u.h}}
+    catch(e){$('le').textContent='No se pudo comprobar. Escribe tu PIN.';return}
+    if(h!==r.h){bioDel();b.remove();$('le').textContent='El PIN ha cambiado. Escribe tu PIN y activa la huella otra vez.';return}
+    if(r.who===(sessionStorage.getItem('sm359user')||''))$('lock').hidden=true;
+    else{r.who?sessionStorage.setItem('sm359user',r.who):sessionStorage.removeItem('sm359user');sessionStorage.setItem('sm359fresh','1');location.reload()}};
+  document.querySelector('#lock .out').before(b);
+}
+addEventListener('DOMContentLoaded',()=>{ // botón en el menú ☰ para activar o quitar
+(async()=>{const db=await window.claude.use('db');
+  if(window.smPreview||!await bioCan())return;
+  if(isWorker())await userReady;
+  const who=isWorker()?window.smUser.id:'';
+  const b=el('button','bio'),msg=el('p','meta');b.type='button';msg.setAttribute('role','status');$('mlist').after(b,msg);
+  const paint=()=>{const r=bioGet(),on=r&&r.who===who;b.classList.toggle('del',!!on);b.textContent=on?'❌ Quitar huella / Face ID':'🔐 Activar huella / Face ID'};
+  b.onclick=async()=>{const r=bioGet();msg.textContent='';
+    if(r&&r.who===who){bioDel();paint();msg.textContent='Quitada de este teléfono.';return}
+    try{const c=await navigator.credentials.create({publicKey:{rp:{name:'Sants Mobil'},user:{id:bioRand(16),name:who?window.smUser.name:'Admin',displayName:who?window.smUser.name:'Admin'},challenge:bioRand(32),
+        pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
+      let h;if(who)h=window.smUser.h;else h=(await db.collection('config').doc('pin').get()).data().h;
+      localStorage.setItem(BK,JSON.stringify({id:btoa(String.fromCharCode(...new Uint8Array(c.rawId))),who,h}));
+      paint();msg.textContent='✅ Activada. Pulsa 🔒 Bloquear para probar.'}
+    catch(e){msg.textContent='No se pudo activar. Inténtalo otra vez.'}};
+  paint();$('mbtn').hidden=false;
+})();
 });
 </script>
 <style>
