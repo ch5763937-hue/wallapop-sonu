@@ -183,7 +183,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <div id="lock"><h1>Wallapop · Sonu</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
 <main>
 <header class="hd">
-<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V14</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
+<h1 class="shopn">SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V15</div><p>Informe de Wallapop — Sonu (<span class="per">–</span>)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-WLP-359-001</b></div><div><span>Responsable:</span><b>Sonu</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button><button type="button" id="wapdf">📲 Enviar PDF por WhatsApp</button></div>
 </header>
@@ -1533,8 +1533,12 @@ addEventListener('DOMContentLoaded',()=>{ // botón en el menú ☰ para activar
 })();
 });
 </script>
-<style>#pfab{position:fixed;right:6px;top:38%;z-index:20;display:flex;flex-direction:column;gap:12px;transition:opacity .25s}#pfab.dim{opacity:.2}
-#pfab button{width:66px;height:66px;border-radius:50%;border:3px solid #fff;color:#fff;box-shadow:0 4px 12px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;font-size:10.5px;font-weight:800;line-height:1.1;padding:0;margin:0;min-height:0}#pfab button span{font-size:25px;line-height:1.1}
+<style>#pfab{position:fixed;right:0;top:36%;z-index:20;display:flex;align-items:flex-start;transition:opacity .25s;font-family:inherit}#pfab.dim:not(.open){opacity:.25}
+#ptab{width:52px;min-height:60px;margin:0;padding:0;border:2px solid #fff;border-right:0;border-radius:18px 0 0 18px;background:#0d1326;color:#fff;font-size:28px;box-shadow:0 4px 12px #0006}
+#pbox{display:none;background:#0d1326;color:#fff;padding:12px;width:204px;box-shadow:0 8px 24px #0008;border-radius:0 0 0 22px}#pfab.open #pbox{display:block}#pbox b{display:block;margin-bottom:10px;font-size:17px}
+#pbox button{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0 0 8px;padding:10px;border:0;border-radius:14px;background:#ffffff22;color:#fff;font:inherit;font-weight:800;font-size:17px}
+#pbox i{width:64px;height:36px;border-radius:99px;background:#1f8f4d;position:relative;flex:none}#pbox i:after{content:'';position:absolute;top:3px;right:3px;width:30px;height:30px;border-radius:50%;background:#fff}
+#pbox [aria-checked=false] i{background:#b3261e}#pbox [aria-checked=false] i:after{right:auto;left:3px}
 body:has(#lock:not([hidden])) #pfab,body:has(#menu:not([hidden])) #pfab{display:none}@media print{#pfab{display:none}}</style>
 <script>
 // V14: el admin oculta los importes en el panel y/o en el PDF (vale para todos los teléfonos)
@@ -1548,7 +1552,7 @@ addEventListener('DOMContentLoaded',()=>{setTimeout(async()=>{
   new MutationObserver(l=>{for(const m of l){if(m.type==='characterData')mask(m.target);else m.addedNodes.forEach(walk)}}).observe(document.body,{childList:true,characterData:true,subtree:true});
   const list=[];
   const paint=()=>{if(st.panel)walk(document.body);else{for(const [n,[o,m]] of kept)if(n.nodeValue===m)n.nodeValue=o;kept.clear()}
-    for(const [k,b,name] of list){const off=st[k];b.replaceChildren(el('span','',off?'🙈':'👁️'),name+(off?' OFF':' ON'));b.style.background=off?'#b3261e':'#1f8f4d';b.setAttribute('aria-pressed',off);b.setAttribute('aria-label','Precios en '+name+(off?': ocultos':': visibles'))}};
+    for(const [k,b,name] of list){const on=!st[k];b.replaceChildren(el('span','',name),el('i'));b.setAttribute('role','switch');b.setAttribute('aria-checked',on);b.setAttribute('aria-label','Precios en '+name)}};
   const keep=()=>{try{localStorage.setItem('sm359hidebuy',st.pdf?'1':'0');localStorage.setItem('sm359hidepanel',st.panel?'1':'0')}catch(e){}};
   paint();
   let col;
@@ -1557,11 +1561,16 @@ addEventListener('DOMContentLoaded',()=>{setTimeout(async()=>{
     const d=x.exists?x.data():{};st.pdf=!!d.pdf;st.panel=!!d.panel;keep();paint()}catch(e){}
   if(!col||isWorker()||window.smPreview)return;
   const fab=el('div');fab.id='pfab';let t;
-  for(const [k,name,id] of [['panel','Panel','hpan'],['pdf','PDF','hbuy']]){
+  const tab=el('button','','💰');tab.type='button';tab.id='ptab';tab.setAttribute('aria-label','Precios: mostrar u ocultar');tab.setAttribute('aria-expanded','false');
+  const bx=el('div');bx.id='pbox';bx.append(el('b','','💰 Precios'));
+  const open=v=>{fab.classList.toggle('open',v);tab.textContent=v?'▸':'💰';tab.setAttribute('aria-expanded',v)};
+  tab.onclick=()=>open(!fab.classList.contains('open'));
+  document.addEventListener('click',e=>{if(!e.composedPath().includes(fab))open(false)});
+  for(const [k,name,id] of [['panel','📱 Panel','hpan'],['pdf','📄 PDF','hbuy']]){
     const b=el('button');b.type='button';b.id=id;
     b.onclick=async()=>{st[k]=!st[k];keep();paint();try{await col.doc('main').set({...st})}catch(e){st[k]=!st[k];keep();paint();alert('No se pudo guardar. Inténtalo otra vez.')}};
-    list.push([k,b,name]);fab.append(b)}
-  document.body.append(fab);paint();
+    list.push([k,b,name]);bx.append(b)}
+  fab.append(tab,bx);document.body.append(fab);paint();
   addEventListener('scroll',()=>{fab.classList.add('dim');clearTimeout(t);t=setTimeout(()=>fab.classList.remove('dim'),700)},{passive:true});
 },0)});
 </script>
