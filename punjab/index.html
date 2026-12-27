@@ -78,14 +78,14 @@ header .wrap{flex-wrap:nowrap}header h1{flex:1}header .lang{flex-wrap:nowrap}@me
 <button class="blue" data-v="sell">✂️ <span data-t="sell"></span></button><button class="violet" data-v="tix">🧾 <span data-t="tix"></span></button><button class="orange" data-v="stock">📦 <span data-t="stock"></span></button><button class="green" data-v="money">💶 <span data-t="money"></span></button><button class="slate" data-v="wallet">👛 <span data-t="wallet"></span></button><button class="blue" data-v="staff">👥 <span data-t="staff"></span></button><button class="red" data-v="set">⚙️ <span data-t="set"></span></button>
 <div class="lang"><button data-l="ur" lang="ur">🇵🇰 اردو</button><button data-l="en" lang="en">🇬🇧 English</button><button data-l="es" lang="es">🇪🇸 Español</button></div>
 <div id="mt"><h2 data-t="showhide" style="margin-top:8px"></h2><p data-t="showhideh" style="font-size:14px"></p><div id="ml"></div></div>
-<button id="out" data-t="out"></button><small class="n" style="text-align:center;opacity:.6">V01</small></div></dialog>
+<button id="out" data-t="out"></button><small class="n" style="text-align:center;opacity:.6">V02</small></div></dialog>
 <main class="wrap">
 <section class="view" id="sell"><button class="hb" data-f="help" data-h="sell" data-t="help"></button><div class="now" id="now" data-f="now"></div><div class="sell"><div><h2 data-t="who"></h2><div class="row who" id="who" style="margin:8px 0 18px"></div><h2 data-t="svcs"></h2><div class="tiles" id="svc"></div><h2 data-t="prds" data-f="prds"></h2><div class="tiles" id="prd" data-f="prds"></div></div>
 <div class="card" id="cart"><h2 data-t="bill"></h2><div id="lines"></div>
 <div class="row" style="margin-top:12px"><label style="flex:1" id="dl"><span data-t="disc"></span><input id="disc" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label><label style="flex:1" data-f="given"><span data-t="given"></span><input id="given" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label></div>
 <div class="row sp"><b data-t="total"></b><span class="tot n" id="tot"></span></div><p id="chg" style="min-height:26px"></p>
 <div class="pay"><button class="green" data-pay="cash" data-t="cash"></button><button class="blue" data-f="card" data-pay="card" data-t="card"></button><button class="violet" data-f="bizum" data-pay="bizum" data-t="bizum"></button><button class="orange" data-f="mix" data-pay="mix" data-t="mix"></button></div>
-<button id="clr" data-t="clr" style="width:100%;margin-top:10px"></button></div></div><div id="bar"><button class="red" id="go"></button></div></section>
+<button id="clr" data-t="clr" style="width:100%;margin-top:10px"></button></div></div><div id="dayl" style="margin-top:26px"><h2 data-t="daysales"></h2><div class="list" id="dls"></div></div><div id="bar"><button class="red" id="go"></button></div></section>
 
 <section class="view" id="tix"><button class="hb" data-f="help" data-h="tix" data-t="help"></button><h2 data-t="alltix"></h2><label style="max-width:380px;margin-top:8px"><span data-t="find"></span><input id="q" type="search"></label><div class="list" id="tl"></div></section>
 
@@ -118,7 +118,7 @@ header .wrap{flex-wrap:nowrap}header h1{flex:1}header .lang{flex-wrap:nowrap}@me
 <div class="row" style="margin-top:10px"><button class="green" id="wsv" data-t="save" style="flex:1"></button><button type="button" id="wx" data-t="cancel" style="flex:1"></button><button type="button" id="wdel" data-t="del" style="flex:1"></button></div></form></dialog>
 <dialog id="dlg" aria-label="Ticket"><p id="dchg" class="goodc" style="font-size:22px;text-align:center"></p><div class="paper" id="paper"></div><div class="card" data-f="wa" style="background:var(--bg);margin-top:12px;padding:12px"><div class="row"><label style="flex:1 1 150px"><span data-t="wanum"></span><input id="wt1" type="tel" inputmode="tel" placeholder="612 345 678" dir="ltr" autocomplete="off"></label><a class="wa" id="wal" target="_blank" rel="noopener" href="https://wa.me/" data-t="wasend" style="align-self:end"></a></div><p id="wae" class="badc" role="alert"></p></div><div class="row" style="margin-top:12px"><button class="red" id="pdf" data-f="pdf" data-t="pdf" style="flex:1"></button><button class="blue" id="pr" data-f="print" data-t="print" style="flex:1"></button><button class="slate" id="ok" data-t="next" style="flex:1 1 100%"></button></div></dialog>
 <dialog id="hd"><h2 id="ht"></h2><div id="hs"></div><button class="green" id="hx" data-t="gotit" style="width:100%;margin-top:14px"></button></dialog>
-<dialog id="ed"><form id="ef2"><h2 id="et"></h2><div class="form"><label style="grid-column:1/-1"><span data-t="fullname"></span><input id="in" dir="auto" required maxlength="80"></label><label><span data-t="price"></span><input id="ip" type="number" inputmode="decimal" min="0.01" step="any" required></label><label class="po"><span data-t="cost"></span><input id="ic" type="number" inputmode="decimal" min="0" step="any"></label><label class="po"><span data-t="qty"></span><input id="iq" type="number" inputmode="numeric" min="0" step="1"></label><label><span data-t="pic"></span><select id="ie"></select></label><label class="po"><span data-t="lowat"></span><input id="il" type="number" inputmode="numeric" min="0" step="1"></label><label><span data-t="esname"></span><input id="is" maxlength="60"></label></div><label class="sw"><span data-t="inshow"></span><input type="checkbox" id="io"></label><p id="ee" class="badc" role="alert"></p>
+<dialog id="ed"><form id="ef2"><h2 id="et"></h2><div class="form"><label style="grid-column:1/-1"><span data-t="fullname"></span><input id="in" dir="auto" required maxlength="80"></label><label><span data-t="price"></span><input id="ip" type="number" inputmode="decimal" min="0.01" step="any" required></label><label><span id="icl"></span><input id="ic" type="number" inputmode="decimal" min="0" step="any"></label><label class="po"><span data-t="qty"></span><input id="iq" type="number" inputmode="numeric" min="0" step="1"></label><label><span data-t="pic"></span><select id="ie"></select></label><label class="po"><span data-t="lowat"></span><input id="il" type="number" inputmode="numeric" min="0" step="1"></label><label><span data-t="esname"></span><input id="is" maxlength="60"></label></div><label class="sw"><span data-t="inshow"></span><input type="checkbox" id="io"></label><p id="ee" class="badc" role="alert"></p>
 <div class="row"><button class="green" data-t="save" style="flex:1"></button><button type="button" id="ex" data-t="cancel" style="flex:1"></button><button type="button" id="idel" data-t="del" style="flex:1"></button></div></form></dialog>
 <script>
 {
@@ -190,7 +190,7 @@ const TXT={
  "pick":["📅 کوئی اور دن", "📅 Another day", "📅 Otro día"],
  "inc":["💰 کل سیل", "💰 Total sales", "💰 Ventas"],
  "cnt":["🧾 ٹکٹیں", "🧾 Tickets", "🧾 Tickets"],
- "cogs":["📦 بکے مال کی خرید", "📦 Cost of goods sold", "📦 Coste productos"],
+ "cogs":["📦 سامان کا خرچہ", "📦 Cost of goods and materials", "📦 Coste de productos y material"],
  "exp":["➖ خرچہ", "➖ Expenses", "➖ Gastos"],
  "net":["✅ باقی بچے", "✅ Left over", "✅ Queda"],
  "how":["💳 پیسے کس طرح آئے", "💳 How customers paid", "💳 Formas de pago"],
@@ -372,6 +372,9 @@ const TXT={
  "again":["🔑 دوبارہ لاگ اِن کریں", "🔑 Please log in again", "🔑 Inicia sesión otra vez"],
  "loading":["⏳ کھل رہا ہے...", "⏳ Opening...", "⏳ Abriendo..."],
  "startcode":["🎟️ شروع کرنے کا کوڈ", "🎟️ Starting code", "🎟️ Código de inicio"],
+ "matcost":["🪒 سامان کا خرچہ €", "🪒 Materials cost €", "🪒 Coste de material €"],
+ "daysales":["📋 آج کی سیلیں", "📋 Today's sales", "📋 Ventas de hoy"],
+ "keeps":["بچت", "Kept", "Queda"],
  "changed":["✅ بدل گیا", "✅ Changed", "✅ Cambiado"],
  "chrome":["❌ یہ فائل Chrome میں کھولیں", "❌ Open this file in Chrome", "❌ Abre este archivo en Chrome"],
  "out":["🚪 لاگ آؤٹ", "🚪 Log out", "🚪 Salir"],
@@ -552,7 +555,11 @@ async function saveW(){const er=k=>{$('we').textContent=t(k)},n=$('wn').value.tr
  if(p&&!u)return er('uneed');if(u&&!o?.u&&!p)return er('pneed');if(p&&p.length<6)return er('min');const perms={};qa('[data-pm]').forEach(x=>perms[x.dataset.pm]=x.checked);
  const r=await call('staff',{id:o?.id??null,name:o&&n===bn(o.name)?o.name:n,tel:$('wp').value.trim(),start:$('ws').value,pct:parseFloat($('wc').value)||0,note:$('wo').value.trim(),off:!$('wa').checked,u,pw:p,perms});
  if(!r)return;if(r.err)return er(r.msg);$('wd').close();draw();$('wmade').textContent=`✅ ${n}`+(p?` — ${t('wtell')}`:'')}
-function now(){const n=day(Date.now()),L=S.sales.filter(s=>day(s.t)===n&&mine(s)),a=k=>L.reduce((x,s)=>x+(k?paid(s,k):s.tot),0);
+// what the shop keeps from one sale: without IVA, materials and the worker's share (owner only)
+const keeps=s=>{const w=S.staff.find(x=>x.id===s.bid);return Math.round(s.tot/(1+s.iva/100)-s.items.reduce((a,i)=>a+(i.c||0)*i.k,0)-share(s,w?.pct||0))};
+function dayList(){const n=day(Date.now()),L=open1('tix')?S.sales.filter(s=>day(s.t)===n&&mine(s)):[];$('dayl').hidden=!open1('tix');
+ $('dls').innerHTML=L.map(s=>`<div><span class="g">${s.ref?'↩️ ':''}<b>${s.items.map(i=>esc(nm(i))+(Math.abs(i.k)>1?' ×'+Math.abs(i.k):'')).join(li()?', ':'، ')}</b><br><small><span class="n">${when(s.t).slice(-5)}</span> · ${esc(bn(sname(s)))} · ${t(s.pay)}</small></span><span style="text-align:end"><b>${E(s.tot)}</b>${owner()?`<br><small class="${keeps(s)<0?'badc':'goodc'}">${t('keeps')} ${E(keeps(s))}</small>`:''}</span><button class="violet" data-see="${s.no}" aria-label="${t('see')}">🧾</button></div>`).join('')||`<p style="padding:14px 0">${t('none')}</p>`}
+function now(){dayList();const n=day(Date.now()),L=S.sales.filter(s=>day(s.t)===n&&mine(s)),a=k=>L.reduce((x,s)=>x+(k?paid(s,k):s.tot),0);
  $('now').innerHTML=[['slate',t('dsale'),a()],...Object.keys(PAY).filter(k=>k==='cash'||vis(k)).map(k=>[PAY[k][1],t(k),a(k)])].map(x=>`<div class="${x[0]}">${x[1]}<b class="n">${eur(x[2])}</b></div>`).join('')}
 function help(k){S.seen[k]=1;save();$('ht').textContent=t('help')+' — '+t(k);$('hs').innerHTML=HELP[k].map(h=>`<div><i class="${h[0]}">${h[1]}</i><p>${esc(h[2+li()])}</p></div>`).join('');if(!$('hd').open)$('hd').showModal();$('hd').scrollTop=0}
 const first=()=>{if(on&&vis('help')&&(S.v==='sell'||S.v==='stock')&&!S.seen[S.v])help(S.v)};
@@ -564,7 +571,7 @@ function stock(){const low=S.prd.filter(x=>x.q<=x.lo);$('lowmsg').hidden=$('val'
  $('val').innerHTML=`${t('value')}: <b>${E(S.prd.reduce((a,x)=>a+x.c*x.q,0))}</b>`;
  const sq=$('sq').value.trim().toLowerCase();$('sqw').hidden=S.prd.length<6&&!sq;
  $('sl').innerHTML=S.prd.filter(x=>!sq||[0,1,2].some(i=>nm(x,i).toLowerCase().includes(sq))).map(x=>`<div id="p${x.id}" class="${made===x.id?'new':''}"><span class="g">${esc(x.e)} <b>${esc(nm(x))}</b>${x.off?` <small>🙈 ${t('hidden')}</small>`:''}<br><small>${t('sellp')} ${E(x.p)} · ${t('buyp')} ${E(x.c)} · ${t('gain')} ${E(x.p-x.c)}</small></span><span class="qty n ${x.q<=x.lo?'badc':''}">${x.q}</span><input class="add" id="a${x.id}" type="number" inputmode="numeric" min="1" step="1" placeholder="${t('howm')}" aria-label="${t('howm')} ${esc(nm(x))}"><button class="orange" data-in="${x.id}">${t('arr')}</button><button data-ed="${x.id}">${t('edit')}</button></div>`).join('')||`<p style="padding:14px 0">${t('noprd')}</p>`;
- $('rl').innerHTML=S.svc.map(x=>`<div><span class="g">${esc(x.e)} ${esc(nm(x))}${x.off?` <small>🙈 ${t('hidden')}</small>`:''}</span><b>${E(x.p)}</b><button data-ed="${x.id}">${t('edit')}</button></div>`).join('')+(S.ratesOk?'':`<div><button class="green" id="rok">${t('ratesok')}</button></div>`);
+ $('rl').innerHTML=S.svc.map(x=>`<div><span class="g">${esc(x.e)} ${esc(nm(x))}${x.off?` <small>🙈 ${t('hidden')}</small>`:''}${x.c?`<br><small>${t('matcost')} ${E(x.c)}</small>`:''}</span><b>${E(x.p)}</b><button data-ed="${x.id}">${t('edit')}</button></div>`).join('')+(S.ratesOk?'':`<div><button class="green" id="rok">${t('ratesok')}</button></div>`);
  $('lg').innerHTML=S.log.slice(0,40).map(l=>`<div><span class="g">${t(l.w)} · ${esc(nm(l))}<br><small class="n">${when(l.t)}</small></span><b class="n ${l.d<0?'badc':'goodc'}">${l.d>0?'+':'−'}${Math.abs(l.d)}</b><span class="n">= ${l.q}</span></div>`).join('')||`<p style="padding:14px 0">${t('nolog')}</p>`}
 let fetching='';async function older(d){if(fetching===d)return;fetching=d;const r=await call('range',{day:d});fetching='';if(r?.r){old=r.r;if(S.per===d)money()}}
 function money(){const now=day(Date.now()),d=new Date();if(S.per==='w')d.setDate(d.getDate()-6);if(S.per==='m')d.setDate(1);
@@ -605,7 +612,7 @@ function pdf(s){const p=S.shop,b=Math.round(s.tot/(1+s.iva/100)),W=576,M=26,cv=d
  const xr=o.length;o+=`xref\n0 6\n0000000000 65535 f \n${at.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
  dl(`ticket-${s.no}.pdf`,Uint8Array.from(o,q=>q.charCodeAt(0)),'application/pdf')}
 function open2(kind,x){edit={kind,x};$('ie').innerHTML=[...new Set([x?.e||(kind==='prd'?'📦':'✂️'),...ICON])].map(e=>`<option>${e}</option>`).join('');$('in').value=x?nm(x):'';$('is').value=x?nm(x,2):'';$('ip').value=x?x.p/100:'';
- const P=kind==='prd';qa('.po').forEach(e=>e.hidden=!P);$('ic').value=x&&P?x.c/100:'';$('iq').value=x&&P?x.q:'';$('il').value=x&&P?x.lo:3;const b=$('idel');b.hidden=!x;delete b.dataset.sure;b.className='';b.textContent=t('del');$('io').checked=!x?.off;$('ee').textContent='';$('et').textContent=x?t('edit'):t(P?'newp':'news');$('ed').showModal();if(!x)$('in').focus()}
+ const P=kind==='prd';qa('.po').forEach(e=>e.hidden=!P);$('icl').textContent=t(P?'cost':'matcost');$('ic').value=x&&x.c?x.c/100:'';$('iq').value=x&&P?x.q:'';$('il').value=x&&P?x.lo:3;const b=$('idel');b.hidden=!x;delete b.dataset.sure;b.className='';b.textContent=t('del');$('io').checked=!x?.off;$('ee').textContent='';$('et').textContent=x?t('edit'):t(P?'newp':'news');$('ed').showModal();if(!x)$('in').focus()}
 const dl=(name,txt,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
 const backup=async()=>{const r=await call('all',{bk:true});if(r?.r)dl(`punjab-backup-${day(Date.now())}.json`,JSON.stringify(r.r),'application/json');draw()};
 async function csv(){const q0=await call('all',{bk:false});if(!q0?.r)return;const D=q0.r;const n=c=>(c/100).toFixed(2).replace('.',','),q=v=>{v=String(v);if(/^[=+@-]/.test(v)&&!/^-?[\d,]+$/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
@@ -678,7 +685,7 @@ document.addEventListener('change',e=>{const x=e.target;if(x.id==='lshow'){['lp'
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;if(f==='lf'){login();return}if(!on)return;if(f==='af'){change();return}if(f==='wf'){if(owner())saveW();return}if(f==='pf'){if(can('money')||can('out'))saveP();return}if(f==='mf'){if(mixLeft()!==0)return;const v=mixV(),K2=Object.keys(v).filter(k=>v[k]);$('md').close();K2.length>1?sell('mix',v):sell(K2[0]||'cash');return}if(f==='ef2'&&!can('stock'))return;
  if(f==='ef2')saveItem()});
 async function saveItem(){const {kind,x}=edit,P=kind==='prd',n=$('in').value.trim(),p=cents($('ip').value),es=$('is').value.trim();if(!n||p<1)return;if(S[kind].some(y=>y!==x&&nm(y).toLowerCase()===n.toLowerCase()))return $('ee').textContent=t('dup');
- const q=int($('iq').value),r=await call('item',{id:x?.id??null,kind,e:$('ie').value,n,es,cu:!x||!!x.cu||n!==nm(x)||es!==nm(x,2),p,off:!$('io').checked,...(P?{c:cents($('ic').value),lo:int($('il').value),...(!x||q!==x.q?{q}:{})}:{})});
+ const q=int($('iq').value),r=await call('item',{id:x?.id??null,kind,e:$('ie').value,n,es,cu:!x||!!x.cu||n!==nm(x)||es!==nm(x,2),p,off:!$('io').checked,c:cents($('ic').value),...(P?{lo:int($('il').value),...(!x||q!==x.q?{q}:{})}:{})});
  if(!r)return;if(r.err)return $('ee').textContent=t(r.msg);$('ed').close();if(!x&&P){made=r.r;S.v='stock';$('sq').value=''}draw();
  if(!x&&P){$('made').textContent='✅ '+n+' — '+t('madeh');$('p'+made)?.scrollIntoView({block:'center'})}}
 addEventListener('storage',e=>{if(e.key===K+'-t')location.reload()});
