@@ -118,6 +118,7 @@ img.ph{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.
 .rnd{position:absolute;min-height:42px;width:42px;padding:0;font-size:25px;border-radius:50%;box-shadow:0 3px 8px #0008}
 #cht{left:calc(50% - 66px);bottom:7px;background:#1faa53}#mic{left:calc(50% - 21px);bottom:7px;background:#2568d8}#mic{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}.kt{display:block;font-size:15px;font-weight:700;white-space:nowrap;letter-spacing:-.3px}.kb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.kb div{color:#fff;border-radius:14px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center}.kb div>span{grid-column:1/3;font-weight:700;font-size:15px}.kb p{margin:0;background:#0003;border-radius:10px;padding:4px 2px;color:#fff}.kb b{display:block;font-size:20px}.kb p span{font-size:12px}
 .poo{font-size:50px;line-height:1.05;display:inline-block;animation:poo .5s infinite alternate}@keyframes poo{from{transform:rotate(-9deg) scale(1)}to{transform:rotate(9deg) scale(1.12)}}#ask .kn{font-size:27px;font-weight:800;margin:0}#ask.kk{gap:4px}#ask.kk p{margin:0}.tr3{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;width:100%}.tr3 button{font-size:15px;padding:6px 2px;min-height:54px;line-height:1.25;background:#8a5a00}
+#bSnd.off1{animation:p .6s infinite alternate;background:#e01030}
 #mic.live{background:#14a34a;animation:p .9s infinite alternate}.lvb{display:inline-block;margin-left:2px}#mic.shh{background:#777;opacity:.75}#mic.rec{z-index:5;background:#e01030;scale:1.35;animation:p .5s infinite alternate}#cht u{position:absolute;right:-5px;top:-5px;background:#e01030;border-radius:99px;font-size:14px;min-width:22px;line-height:22px;text-decoration:none}
 #fx .say{white-space:normal;top:auto;left:auto;translate:-50% 0;max-width:210px;width:max-content;background:#fff;color:#111;border-radius:16px;padding:8px 14px;font-size:18px;line-height:1.3;box-shadow:0 4px 14px #0008;animation:gone 5s forwards;overflow-wrap:anywhere}
 #chat{width:min(94vw,420px)}#log{height:min(38vh,300px);overflow-y:auto;background:#e9eef0;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}#log div{background:#fff;border-radius:12px;padding:6px 12px;max-width:85%;align-self:flex-start;overflow-wrap:anywhere;font-weight:500}#log .my{align-self:flex-end;background:#c9f5d6}#log b{display:block;font-size:14px;color:#8a37c9}#log button{margin:4px 0;min-height:40px;width:auto;padding:4px 16px}
@@ -161,7 +162,7 @@ const PL=[['Nadeem','😎','#c4203b'],['Sonu','🤠','#2568d8'],['Shakeel','🧔
 // Several free relays at once: the game works as long as any one of them is reachable.
 const BROKERS=[['wss://broker.emqx.io:8084/mqtt'],['wss://broker.hivemq.com:8884/mqtt'],['wss://mqtt.eclipseprojects.io:443/mqtt'],['wss://public.cloud.shiftr.io:443',{username:'public',password:'public'}]];
 const SU=['♠','♥','♣','♦'],SN=['Spades','Hearts','Clubs','Diamonds'],BG=['#222','#d0112b','#14833f','#c56a00'];
-const VER='v40';
+const VER='v41';
 const LS={get(k){try{return localStorage.getItem('rang_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('rang_'+k,v)}catch{}}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>(x%36).toString(36)).join('');
 const su=c=>c/13|0,rk=c=>c%13+2,rt=r=>({11:'J',12:'Q',13:'K',14:'A'})[r]||r,col=s=>s%2?'r':'k',face=c=>`${rt(rk(c))}<span>${SU[su(c)]}</span>`;
@@ -368,13 +369,20 @@ let crew=null,ov='';const roll=()=>{const o=S&&room&&S.ph==='lobby'&&S.over?S.ov
 
 // ---- Sound and vibration ----
 let bv=-1;let ac=null,mute=LS.get('mute')==='1',was={k:'',v:-1,tr:0,ph:''},rem,own=false,lock=null;
-let quiet=0;const tone=(fs,d,g=.35,w='triangle')=>{if(mute||rec||!ac||ac.state!=='running')return;if(Date.now()<quiet||lvMic||Object.keys(lvOn).length)g*=.3;fs.forEach((f,i)=>{const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+i*d;o.type=w;o.frequency.value=f;
+let quiet=0;const tone=(fs,d,g=.35,w='triangle')=>{if(mute||rec||!ac||ac.state!=='running')return;if(Date.now()<quiet||lvMic||Object.keys(lvOn).length)g*=.6;fs.forEach((f,i)=>{const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+i*d;o.type=w;o.frequency.value=f;
  a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d*1.7)})};
 const buzz=p=>{if(!mute)try{navigator.vibrate&&navigator.vibrate(p)}catch{}};
 const ring=()=>{tone([784,1047,1319,1047,1319],.15,.6);buzz([250,100,250,100,350])};
 const awake=async()=>{try{if(!lock&&!document.hidden&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch{}};
 // phones allow sound only after the first touch
-addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}if(room)awake()},true);
+// iPhones count only the end of a touch, stop the sound after a call or another app, and mute it with the side switch: wake it on every tap, and start afresh when it is stuck
+let acAt=0,acT=-1,acBad=0;const wakeAc=e=>{try{const n=Date.now();if(!lvMic&&!rec)route('playback');
+ if(ac&&!rec){const stuck=ac.state==='running'?acT===ac.currentTime&&n-acAt>1500:ac.state==='closed'||(e?.type==='click'&&++acBad>2);if(stuck){const o=ac;ac=null;volume=null;playT=0;o.onstatechange=null;if(o.state!=='closed')o.close().catch(()=>{})}}
+ if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();acBad=0;acT=-1;ac.onstatechange=()=>{if(ac?.state==='running')acBad=0;snd()}}
+ if(ac.state!=='running')ac.resume().catch(()=>{});else acBad=0;if(n-acAt>1500){acAt=n;acT=ac.currentTime}}catch{}};
+for(const k of['pointerdown','pointerup','touchend','click'])addEventListener(k,wakeAc,true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
+addEventListener('pointerdown',()=>{if(room)awake()},true);
 const cues=()=>{const m=mine();if(S?.coins?.[me]!=null&&mine()>=0){LS.set('coin_'+me,S.coins[me]);if(S.v!==bv){bv=S.v;const b=board();S.seats.forEach(x=>{if(x&&!/^Computer /.test(x.name)&&S.coins[x.name]!=null)b[x.name]=S.coins[x.name]});LS.set('board',JSON.stringify(b))}}if(S?.ph==='end'&&S.gid&&m>=0&&room&&LS.get('sg_'+me)!==S.gid){LS.set('sg_'+me,S.gid);const t=stat(me),w=(S.sc[0]>6?0:1)===m%2;t.g++;if(w){if(Math.max(...S.sc)===13)t.w++;else t.r++}LS.set('st2_'+me,JSON.stringify(t))}if(room)sync();if(!room||!S||m<0||!me||S.ph==='gone')return;const full=S.ph==='play'&&S.tr.length===4,n=full?0:S.ph==='play'?S.tr.length:0;
  const k=S.ph==='call'&&S.caller===m?'turn':full&&best(S.tr,S.rang).p===m?'done':S.ph==='play'&&!full&&S.turn===m?'turn':'',key=k&&k+S.v;
  if(S.v!==was.v){
@@ -678,7 +686,7 @@ let bkT=0;const goBack=()=>{if(!me){if(prevMe){me=prevMe;prevMe='';draw()}else i
 $('bBack').onclick=goBack;
 $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;if(LOCK.includes(k)&&!owner())return;
  if((k==='del'||k==='stop'||k==='zero')&&!b.dataset.ok){b.dataset.ok=1;b.textContent='⚠️ Sure? Tap again';return}$('menu').close();M[k]()});
-const snd=()=>$('bSnd').textContent=mute?'🔇':'🔊';snd();$('bSnd').onclick=()=>{mute=!mute;LS.set('mute',mute?'1':'0');snd();if(!mute)setTimeout(ring,100)};
+function snd(){const b=$('bSnd');b.textContent=mute?'🔇':ac&&ac.state!=='running'?'🔈':'🔊';b.classList.toggle('off1',!mute&&!!ac&&ac.state!=='running')}snd();$('bSnd').onclick=()=>{mute=!mute;LS.set('mute',mute?'1':'0');snd();if(!mute)setTimeout(ring,100)};
 $('bHelp').onclick=M.help;$('bTell').onclick=()=>{const t=[...document.querySelectorAll('#help section')].map(x=>x.querySelector('b').textContent+'\n'+x.querySelector(`[data-l=${lang}]`).textContent).join('\n\n');
  window.open('https://wa.me/?text='+encodeURIComponent('🃏 '+say('Rang rules')+'\n\n'+t+'\n\n👉 '+(room?link():location.href.split('#')[0])),'_blank')};
 $('bOk').onclick=()=>$('help').close();
