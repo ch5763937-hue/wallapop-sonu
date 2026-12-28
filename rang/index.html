@@ -161,7 +161,7 @@ const PL=[['Nadeem','😎','#c4203b'],['Sonu','🤠','#2568d8'],['Shakeel','🧔
 // Several free relays at once: the game works as long as any one of them is reachable.
 const BROKERS=[['wss://broker.emqx.io:8084/mqtt'],['wss://broker.hivemq.com:8884/mqtt'],['wss://mqtt.eclipseprojects.io:443/mqtt'],['wss://public.cloud.shiftr.io:443',{username:'public',password:'public'}]];
 const SU=['♠','♥','♣','♦'],SN=['Spades','Hearts','Clubs','Diamonds'],BG=['#222','#d0112b','#14833f','#c56a00'];
-const VER='v39';
+const VER='v40';
 const LS={get(k){try{return localStorage.getItem('rang_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('rang_'+k,v)}catch{}}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>(x%36).toString(36)).join('');
 const su=c=>c/13|0,rk=c=>c%13+2,rt=r=>({11:'J',12:'Q',13:'K',14:'A'})[r]||r,col=s=>s%2?'r':'k',face=c=>`${rt(rk(c))}<span>${SU[su(c)]}</span>`;
@@ -189,7 +189,8 @@ const reseat=()=>{if(!S||!room||!conn||S.solo||S.ph!=='lobby'||!me||mine()>=0||n
 const applyG=()=>{if(!S||!room||S.ph==='gone')return;if((S.off?.v||0)>G.v){if(S.off.v<Date.now()+864e5)setG(S.off);return}
  if(!conn||mine()<0||!G.v||!(owner()||isAdmin()))return;const pl=['call','play'].includes(S.ph),rule=G.one?'one':'team';if((S.off?.v||0)<G.v||(isAdmin()&&XO.some(k=>!!S.off?.[k]!==!!G[k]))||(!pl&&((S.rule||'team')!==rule||!!S.ace!==!!G.ace||!!S.ace3!==!!G.ace3)))act(s=>{s.off={...G,...(s.solo?{chat:true,mic:true}:{})};if(!pl){s.rule=rule;s.ace=!!G.ace;s.ace3=!!G.ace3}s.cpu=!!G.cpu;if(G.suit)delete s.ask})};
 // ---- Rules ----
-const rx=x=>x.d?1.5:rk(x.c),best=(tr,R)=>tr.reduce((a,b)=>su(b.c)===su(a.c)?(rx(b)>rx(a)?b:a):su(b.c)===R?b:a);
+// a dead ace (d) never wins: rang first, then the suit that was led, then simply the biggest card of the others
+const best=(tr,R)=>{const L=tr.filter(x=>!x.d);if(!L.length)return tr[0];const led=su(tr[0].c),g=[R,led].map(w=>L.filter(x=>su(x.c)===w)).find(q=>q.length)||L;return g.reduce((a,b)=>rk(b.c)>rk(a.c)?b:a)};
 // option: whoever became senior with an ace and leads an ace again, that ace counts as a 2
 // second option: on the 3rd sir of the game nobody's ace is an ace
 const dukki=(s,p,c)=>s.ph==='play'&&rk(c)===14&&(!!s.ace&&!s.tr.length&&s.aw===p||!!s.ace3&&s.n===2);
