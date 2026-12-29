@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-c="2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -181,19 +181,39 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 })();
 </script>
 <div id="lock"><h1>Sants Mobil 359</h1><p id="lt" role="status">Cargando…</p><div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="le" role="alert"></p><div id="pad"></div><button type="button" class="btn out" style="margin-top:14px">🚪 Cerrar sesión</button></div>
+<style>
+/* V11: cabecera pequeña, totales en una línea, mes, Face ID */
+.hd{padding:12px 14px;border-radius:18px}.hd #langs{margin:0 0 8px!important}.hd #langs button{padding:4px 6px!important;font-size:13px!important;border-width:1px!important;min-height:32px}
+.ttl{display:flex;align-items:center;gap:10px}.hd h1{font-size:20px}.ver{background:#fff;color:#14532d;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:700}
+.hd p{margin:3px 0 8px;font-size:12px}.doc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 14px;padding:6px 10px;border-radius:11px;font-size:11.5px;line-height:1.4}.doc div{gap:6px}.doc span{white-space:nowrap}.doc b{overflow-wrap:anywhere}.doc div:nth-child(1),.doc div:nth-child(3){grid-column:1/-1}.doc div:nth-child(2),.doc div:nth-child(4){order:2}
+.hb{gap:6px;margin-top:8px}.hb button,.hd #theme{min-height:38px;height:38px;padding:4px 10px;font-size:14px;border-radius:10px}.hd #theme{width:42px}.hd #pdf{border-width:1px}.hb #hist{flex:1}
+.mon{display:flex;gap:8px;margin-top:10px}.mon button{min-height:42px;border-radius:12px;background:var(--card);font-weight:700}.mon #mprev,.mon #mnext{width:52px;background:#2a4cd0;color:#fff;font-size:17px}.mon button:disabled{opacity:.3}.mon #mnow{flex:1;font-size:15px}
+.k3{display:flex;gap:6px;margin-top:8px}.k3 .kpi{flex:1 1 0;min-width:0;margin:0;padding:8px 2px;border-radius:12px;border-width:1.5px}.k3 .kpi small{font-size:11.5px;letter-spacing:.3px}.k3 .kpi b{font-size:clamp(14px,4.3vw,20px);margin-top:1px;white-space:nowrap}
+.kst{display:flex;margin-top:6px;border-radius:12px;overflow:hidden;color:#fff}.kst>div{flex:1 1 0;min-width:0;padding:7px 8px;text-align:center;cursor:pointer}.kst .yes{background:#067a52}.kst .non{background:#b3261e}.kst small{display:block;font-size:12.5px;font-weight:700}.kst small::before{content:'▼ '}.kst b{font:700 clamp(15px,4.6vw,19px) var(--disp);white-space:nowrap}
+.bio{display:block;width:100%;max-width:340px;min-height:58px;margin:14px auto 0;border-radius:16px;background:#1f8f4d;color:#fff;font-weight:700;font-size:18px}.bio.del{background:#8b1e2d}#home .bio{max-width:none}
+#form.simple #pick,#form.simple .adv{display:none}#form:not(.simple) #more{display:none}
+.sug{border:2px solid var(--accent);border-radius:14px;margin:0 0 10px;max-height:290px;overflow-y:auto;background:var(--card)}.sug .sh{position:sticky;top:0;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;padding:6px 12px}.sug button{display:block;width:100%;text-align:left;padding:11px 12px;min-height:46px;border-bottom:1px solid #8883;font-size:15px}
+</style>
+<style>
+/* V11: negro y oro */
+:root[data-c="2"]{--accent:#8a6200;--bg:#f7f3e8}
+:root[data-c="2"][data-theme="dark"]{--accent:#a87a0a;--bg:#0c0c0e;--card:#1a1916;--line:#38332a}
+@media (prefers-color-scheme:dark){:root[data-c="2"]:not([data-theme="light"]){--accent:#a87a0a;--bg:#0c0c0e;--card:#1a1916;--line:#38332a}}
+[data-c="2"] .hd{background:linear-gradient(135deg,#0b0b0d,#1f1a0e 60%,#5b4409);border:1.5px solid #c9992e}[data-c="2"] .hd h1{color:#ffd566}[data-c="2"] .ver{background:#ffd566;color:#1f1a0e}[data-c="2"] .hd #pdf{background:#ffd566;color:#1f1a0e;border-color:#ffd566}
+[data-c="2"] .k3 .kpi{background:#17161a;border-color:#c9992e;color:#ffd566}[data-c="2"] .k3 .kpi small{color:#fff}
+[data-c="2"] .mon #mprev,[data-c="2"] .mon #mnext,[data-c="2"] .chips button[aria-pressed=true],[data-c="2"] th{background:#8a6200;border-color:#8a6200;color:#fff}
+</style>
 <main>
 <header class="hd">
-<h1>SANTS MOBIL 359</h1><div style="display:inline-block;margin:2px 0 6px;padding:3px 12px;border-radius:999px;background:#fff;color:#14532d;font-weight:700;font-size:15px">V10</div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V11</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
-<div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ Imprimir / Guardar PDF</button><button id="hist" type="button">Historial</button></div>
+<div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ PDF</button><button id="hist" type="button">Historial</button></div>
 </header>
 <p id="pmsg" role="status" class="meta" style="text-align:center;margin:0 0 8px" hidden></p>
 <section id="home">
-<div class="kpi o"><small>1. Total compra</small><b id="buy">–</b></div>
-<div class="kpi bl"><small>2. Total vendido</small><b id="sell">–</b></div>
-<div class="kpi gr"><small id="margin">3. Beneficio</small><b id="gain">–</b></div>
-<div class="kpi gr"><small id="gn">1. Recibidos</small><b id="got">–</b></div>
-<div class="kpi rd"><small id="pn">2. Pendientes</small><b id="pend">–</b></div>
+<div class="mon"><button type="button" id="mprev" aria-label="Mes anterior">◀</button><button type="button" id="mnow"><b class="raw" id="mlab">📅</b></button><button type="button" id="mnext" aria-label="Mes siguiente">▶</button></div>
+<div class="k3"><div class="kpi o"><small>Compra</small><b id="buy">–</b></div><div class="kpi bl"><small>Venta</small><b id="sell">–</b></div><div class="kpi gr"><small id="margin">Beneficio</small><b id="gain">–</b></div></div>
+<div class="kst"><div class="yes" role="button" tabindex="0" id="goPaid"><small id="gn">Recibidos</small><b id="got">–</b></div><div class="non" role="button" tabindex="0" id="goPend"><small id="pn">Pendientes</small><b id="pend">–</b></div></div>
 <div class="box" id="pbox" style="border:2px solid var(--bad)" hidden><h2 style="margin-top:0">⏳ Pendientes: días esperando</h2><p class="meta" id="pmsg2" role="status"></p><div id="plist"></div></div>
 <div class="box"><div class="cap"><span>Progreso de cobros en cuenta (*4434)</span><b id="tot">–</b></div><div class="track"><i id="fill"></i></div>
 <p class="leg"><i></i>Recibido: <b id="lg">–</b></p><p class="leg p"><i></i>Pendiente: <b id="lp">–</b></p>
@@ -216,6 +236,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <button type="button" class="btn pri adm" id="preview" style="margin-top:10px">👁 Ver como trabajador</button>
 <button type="button" class="btn adm" id="wkhist" style="margin-top:10px">👷 Movimientos del trabajador</button>
 <div class="box" id="wkbox"><h2>👷 Qué ve el trabajador</h2><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wk_totals" style="width:22px;height:22px;margin:0">Totales del panel</label><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wk_buy" style="width:22px;height:22px;margin:0">Precio de compra y beneficio</label><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wk_stock" style="width:22px;height:22px;margin:0">Stock</label><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wk_credit" style="width:22px;height:22px;margin:0">Crédito</label><p class="meta" id="wkmsg" role="status">Wallet, Historial, borrar y copia: solo el administrador.</p></div>
+<button type="button" class="bio" id="biob" hidden></button><p class="meta" id="biom" role="status"></p>
 <button type="button" class="btn pri" style="margin-top:10px" onclick="location.reload()">🔒 Bloquear (entrar con PIN)</button>
 <button type="button" class="btn out" style="margin-top:10px">🚪 Cerrar sesión (cambiar de usuario)</button>
 </section>
@@ -271,6 +292,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <label>Teléfono<input id="scp" type="tel" autocomplete="off"></label>
 <label>Ya me ha pagado (€)<input id="scf" type="number" inputmode="decimal" step="0.01" min="0"></label></div>
 <p id="err" role="alert" style="color:var(--bad);margin:0"></p>
+<button type="button" class="btn" id="more">⚙️ Más opciones</button>
 <button class="btn pri">Guardar cambios</button>
 <button type="button" class="btn" id="cancel">Cancelar</button>
 <button type="button" class="btn" id="rcpt">🧾 Recibo PDF</button>
@@ -348,22 +370,32 @@ const ICONS=[[/etrex|gps/,'🧭'],[/powerbank|bateria externa/,'🔋'],[/webcam|
 [/ipad|tablet|tab\b/,'📲'],[/laptop|portatil|macbook/,'💻'],[/iphone|samsung|galaxy|xiaomi|redmi|pixel|movil/,'📱']];
 const artIcon=n=>{const t=String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return (ICONS.find(x=>x[0].test(t))||[0,'📦'])[1]};
 const pic=n=>{const e=el('span','',artIcon(n));e.setAttribute('aria-hidden','true');e.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#8882;font-size:26px;flex:none;margin:0 8px 4px 0';return e};
+// V11: mes elegido ('' = todos)
+let mon='';
+const monList=()=>[...new Set([...rows.map(r=>r.date.slice(0,7)),today().slice(0,7)])].sort().concat('');
+const monRows=()=>mon?rows.filter(r=>r.date.startsWith(mon)):rows;
+function monPaint(){
+  let l='es';try{l=localStorage.getItem('sm359v_lang')||'es'}catch(e){}
+  const a=monList(),i=a.indexOf(mon),t=mon?new Date(mon+'-15').toLocaleDateString({es:'es-ES',en:'en-GB',ur:'ur-PK'}[l],{month:'long',year:'numeric'}):{es:'Todos los meses',en:'All months',ur:'سب مہینے'}[l];
+  $('mlab').textContent='📅 '+t[0].toUpperCase()+t.slice(1);$('mprev').disabled=i<=0;$('mnext').disabled=i===a.length-1}
+const monGo=d=>{const a=monList(),i=a.indexOf(mon)+d;if(i<0||i>=a.length)return;mon=a[i];render()};
 function render(){
-  const b=sum(rows,r=>r.buy),s=sum(rows,r=>r.sell),p=rows.filter(r=>r.paid),g=sum(p,r=>r.sell),n=sum(rows,r=>r.paid?0:r.sell),gain=sum(rows,profit),np=rows.length-p.length;
+  monPaint();const R=monRows();
+  const b=sum(R,r=>r.buy),s=sum(R,r=>r.sell),p=R.filter(r=>r.paid),g=sum(p,r=>r.sell),n=sum(R,r=>r.paid?0:r.sell),gain=sum(R,profit),np=R.length-p.length;
   const gp=s?g/s*100:0,mp=s?gain/s*100:0;
   const set=(i,t)=>$(i).textContent=t;
-  set('buy',eur(b));set('rb',eur(b));set('sell',eur(s));set('rs',eur(s));set('tot',eur(s));set('rn',rows.length+' Ventas');
-  set('gain',signed(gain));set('margin','3. Beneficio ('+pct(mp)+')');set('mg',pct(mp));
-  set('gn','1. Recibidos ('+p.length+' ventas)');set('pn','2. Pendientes ('+np+' ventas)');set('got',eur(g));set('pend',eur(n));
-  set('lg',eur(g)+' ('+pct(gp)+')');set('lp',eur(n)+' ('+pct(s?n/s*100:0)+')');set('dp',pct(gp));set('dn',p.length+' de '+rows.length+' ventas');
+  set('buy',eur(b));set('rb',eur(b));set('sell',eur(s));set('rs',eur(s));set('tot',eur(s));set('rn',R.length+' Ventas');
+  set('gain',signed(gain));set('margin','Beneficio');set('mg',pct(mp));
+  set('gn','Recibidos ('+p.length+')');set('pn','Pendientes ('+np+')');set('got',eur(g));set('pend',eur(n));
+  set('lg',eur(g)+' ('+pct(gp)+')');set('lp',eur(n)+' ('+pct(s?n/s*100:0)+')');set('dp',pct(gp));set('dn',p.length+' de '+R.length+' ventas');
   $('fill').style.width=gp+'%';$('mfill').style.width=Math.max(0,mp)+'%';
   $('ring').style.background='conic-gradient(#55b685 '+gp+'%,#dd544c55 0)';
-  const m=rows.map(r=>r.date.slice(0,7)).sort(),mm=x=>x.slice(5)+'/'+x.slice(0,4);
+  const m=R.map(r=>r.date.slice(0,7)).sort(),mm=x=>x.slice(5)+'/'+x.slice(0,4);
   document.querySelectorAll('.per').forEach(e=>e.textContent=m.length?(m[0]===m.at(-1)?mm(m[0]):mm(m[0])+' – '+mm(m.at(-1))):'–');
-  const names={all:['Todas',rows.length],paid:['Recibidos',p.length],pend:['Pendientes',np]};
+  const names={all:['Todas',R.length],paid:['Recibidos',p.length],pend:['Pendientes',np]};
   document.querySelectorAll('[data-f]').forEach(x=>x.textContent=names[x.dataset.f][0]+' ('+names[x.dataset.f][1]+')');
   const q=$('q').value.trim().toLowerCase();
-  const show=rows.filter(r=>(filter==='all'||(filter==='paid')===!!r.paid)&&(r.code+' '+r.name+' '+day(r.date)+' '+day(r.paid)).toLowerCase().includes(q));
+  const show=R.filter(r=>(filter==='all'||(filter==='paid')===!!r.paid)&&(r.code+' '+r.name+' '+day(r.date)+' '+day(r.paid)).toLowerCase().includes(q));
   const by={date:(x,y)=>x.date.localeCompare(y.date),gain:(x,y)=>profit(y)-profit(x),sell:(x,y)=>y.sell-x.sell}[order];
   if(by)show.sort(by);
   $('list').replaceChildren(...show.map(r=>{
@@ -635,7 +667,7 @@ async function lock(db){
   const ref=db.collection('config').doc('pin');let saved,pin='',first='',busy=false;
   try{const x=await ref.get();saved=x.exists?x.data():null}catch(e){$('lt').textContent='No se pudo cargar. Cierra y vuelve a abrir.';return}
   const dots=()=>[...$('dots').children].forEach((d,i)=>d.className=i<pin.length?'on':'');
-  $('lt').textContent=saved?'Introduce tu PIN':'Crea un PIN de 4 números';
+  $('lt').textContent=saved?'Introduce tu PIN':'Crea un PIN de 4 números';bioLock(saved);
   async function done(){
     busy=true;
     if(saved){if(await hash(saved.s+pin)===saved.h)$('lock').hidden=true;else $('le').textContent='PIN incorrecto.'}
@@ -660,7 +692,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V10',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V11',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -682,7 +714,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V10',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V11',14,y);
   return doc.output('blob');
 }
 const say=t=>{$('pmsg').textContent=t;$('pmsg').hidden=!t};
@@ -824,6 +856,100 @@ function startMoney(db){
 }
 </script>
 <script>
+// V11: Face ID / huella. Se activa en cada teléfono; el PIN sigue funcionando.
+const BK='sm359v_bio';
+const bioGet=()=>{try{return JSON.parse(localStorage.getItem(BK))}catch(e){return null}};
+const bioDel=()=>{try{localStorage.removeItem(BK)}catch(e){}};
+const bioRand=n=>crypto.getRandomValues(new Uint8Array(n));
+const bioCan=async()=>{try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}};
+const bioAsk=id=>navigator.credentials.get({publicKey:{challenge:bioRand(32),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(id),c=>c.charCodeAt(0))}],userVerification:'required',timeout:60000}});
+const bioMake=async()=>{const c=await navigator.credentials.create({publicKey:{rp:{name:'Sants Mobil Vinted'},user:{id:bioRand(16),name:'Vinted',displayName:'Vinted'},challenge:bioRand(32),pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});return btoa(String.fromCharCode(...new Uint8Array(c.rawId)))};
+async function bioLock(saved){
+  if(!saved||!bioGet()||!await bioCan())return;
+  const b=el('button','bio','🙂 Entrar con Face ID');b.type='button';
+  b.onclick=async()=>{const r=bioGet();if(!r)return;$('le').textContent='';
+    try{if(!await bioAsk(r.id))return}catch(e){$('le').textContent='No se pudo. Escribe tu PIN.';return}
+    if(r.h!==saved.h){bioDel();b.remove();$('le').textContent='El PIN ha cambiado. Escribe tu PIN y activa Face ID otra vez.';return}
+    $('lock').hidden=true};
+  $('pad').before(b);b.style.margin='0 auto 16px';
+}
+addEventListener('DOMContentLoaded',async()=>{
+  if(!window.smPreview&&await bioCan()){
+    const b=$('biob'),say=t=>$('biom').textContent=t,paint=()=>{const on=!!bioGet();b.classList.toggle('del',on);b.textContent=on?'❌ Quitar Face ID':'🔐 Activar Face ID'};
+    b.onclick=async()=>{say('');if(bioGet()){bioDel();paint();say('Quitado de este teléfono.');return}
+      try{const id=await bioMake(),h=(await pinRef.get()).data().h;localStorage.setItem(BK,JSON.stringify({id,h}));paint();say('✅ Activado. Pulsa 🔒 Bloquear para probar.')}
+      catch(e){say('No se pudo activar. Inténtalo otra vez.')}};
+    paint();b.hidden=false}
+});
+// meses y accesos rápidos
+$('mprev').onclick=()=>monGo(-1);$('mnext').onclick=()=>monGo(1);$('mnow').onclick=()=>{mon='';render()};
+document.addEventListener('click',e=>{if(e.target.closest('#langs'))setTimeout(monPaint)});
+for(const [i,f] of [['goPaid','paid'],['goPend','pend']]){const go=()=>{document.querySelector('[data-f='+f+']').click();document.querySelector('.tbox').scrollIntoView({behavior:'smooth'})};$(i).onclick=go;$(i).onkeydown=e=>{if(e.key==='Enter')go()}}
+// venta nueva: solo lo necesario; el resto en "Más opciones"
+{const F=$('form');for(const i of ['date','ptm','code']){const x=$(i).closest('.two')||$(i).closest('label');x.classList.add('adv')}
+const o=open_;open_=r=>{F.classList.toggle('simple',!r);o(r)};$('more').onclick=()=>F.classList.remove('simple')}
+// nombre completo al escribir modelo o código
+addEventListener('DOMContentLoaded',()=>{
+const S22='Phantom Black,Phantom White,Green,Pink Gold,Graphite,Sky Blue,Cream,Violet,Bora Purple',S23='Phantom Black,Cream,Green,Lavender,Graphite,Lime',S24='Onyx Black,Marble Gray,Cobalt Violet,Amber Yellow,Jade Green,Sapphire Blue,Sandstone Orange',S25='Icyblue,Navy,Silver Shadow,Mint,Blueblack,Coralred,Pinkgold',S26='Cobalt Violet,Sky Blue,Black,White,Silver Shadow,Pink Gold';
+const P18='Negro,Plata,Azul Glacial (Glacier),Burdeos',P17='Plata,Naranja Cósmico,Azul Oscuro',T16='Titanio Negro,Titanio Blanco,Titanio Natural,Titanio Desierto',T15='Titanio Negro,Titanio Blanco,Titanio Azul,Titanio Natural',N16='Negro,Blanco,Rosa,Verde Azulado,Azul Ultramar',N15='Negro,Azul,Verde,Amarillo,Rosa',P14='Plata,Oro,Negro Espacial,Morado Oscuro',N14='Medianoche,Blanco Estrella,Rojo,Azul,Morado,Amarillo',P13='Grafito,Oro,Plata,Azul Sierra,Verde Alpino',N13='Rojo,Blanco Estrella,Medianoche,Azul,Rosa,Verde',P12='Plata,Grafito,Oro,Azul Pacífico',N12='Negro,Blanco,Rojo,Verde,Azul,Morado',P11='Plata,Gris Espacial,Oro,Verde Noche';
+const a='128GB,256GB,512GB',b='256GB,512GB,1TB',c='128GB,256GB,512GB,1TB',d='256GB,512GB,1TB,2TB',e='256GB,512GB',f='64GB,128GB,256GB',h='64GB,256GB,512GB',l='128GB,256GB';
+const M=[['iPhone 18 Pro Max',d,P18],['iPhone 18 Pro',d,P18],['iPhone Duo',d,'Cielo Nocturno,Blanco Estelar'],['iPhone 17 Pro Max',d,P17],['iPhone 17 Pro',b,P17],['iPhone 17',e,'Negro,Blanco,Azul Neblina,Verde Salvia,Lavanda'],['iPhone 17e',e,'Negro,Blanco,Rosa Palo'],['iPhone Air',b,'Negro Espacial,Blanco Nube,Dorado Claro,Azul Cielo'],
+['iPhone 16 Pro Max',b,T16],['iPhone 16 Pro',c,T16],['iPhone 16 Plus',a,N16],['iPhone 16',a,N16],['iPhone 16e',a,'Negro,Blanco'],['iPhone 15 Pro Max',b,T15],['iPhone 15 Pro',c,T15],['iPhone 15 Plus',a,N15],['iPhone 15',a,N15],['iPhone 14 Pro Max',c,P14],['iPhone 14 Pro',c,P14],['iPhone 14 Plus',a,N14],['iPhone 14',a,N14],
+['iPhone 13 Pro Max',c,P13],['iPhone 13 Pro',c,P13],['iPhone 13',a,N13],['iPhone 13 mini',a,N13],['iPhone 12 Pro Max',a,P12],['iPhone 12 Pro',a,P12],['iPhone 12',f,N12],['iPhone 12 mini',f,N12],['iPhone 11 Pro Max',h,P11],['iPhone 11 Pro',h,P11],['iPhone 11',f,'Malva,Verde,Amarillo,Negro,Blanco,Rojo'],['iPhone SE (3.ª gen)',f,'Rojo,Blanco Estrella,Medianoche'],['iPhone SE (2.ª gen)',f,'Blanco,Negro,Rojo'],
+['Samsung Galaxy S26 Ultra',b,S26],['Samsung Galaxy S26+',e,S26],['Samsung Galaxy S26',e,S26],['Samsung Galaxy S26 FE',l,'Pistacho,Arándano,Grafito'],
+['Samsung Galaxy S25 Ultra',b,'Titanium Silverblue,Titanium Black,Titanium Gray,Titanium Whitesilver,Titanium Jetblack,Titanium Jadegreen,Titanium Pinkgold'],['Samsung Galaxy S25 Edge',e,'Titanium Icyblue,Titanium Jetblack,Titanium Silver'],['Samsung Galaxy S25+',e,S25],['Samsung Galaxy S25',a,S25],['Samsung Galaxy S25 FE',a,'Icyblue,Jetblack,Navy,White'],
+['Samsung Galaxy S24 Ultra',b,'Titanium Black,Titanium Gray,Titanium Violet,Titanium Yellow,Titanium Blue,Titanium Green,Titanium Orange'],['Samsung Galaxy S24+',e,S24],['Samsung Galaxy S24',a,S24],['Samsung Galaxy S24 FE',a,'Blue,Graphite,Mint,Gray,Yellow'],
+['Samsung Galaxy S23 Ultra',b,S23+',Sky Blue,Red'],['Samsung Galaxy S23+',e,S23],['Samsung Galaxy S23',a,S23],['Samsung Galaxy S23 FE',l,'Mint,Cream,Graphite,Purple,Indigo,Tangerine'],
+['Samsung Galaxy S22 Ultra',c,'Phantom Black,Phantom White,Burgundy,Green,Graphite,Red,Sky Blue'],['Samsung Galaxy S22+',l,S22],['Samsung Galaxy S22',l,S22],
+['Samsung Galaxy Z Fold8 Ultra',b,'Violeta Nocturno,Grafito,Blanco,Verde Nocturno'],['Samsung Galaxy Z Fold8',b,'Lavanda,Grafito,Blanco,Pistacho'],['Samsung Galaxy Z Flip8',e,'Rosa,Crema,Grafito,Menta'],['Samsung Galaxy Z Fold7',b,'Blue Shadow,Silver Shadow,Jet Black,Mint'],['Samsung Galaxy Z Flip7',e,'Blue Shadow,Jet Black,Coral Red,Mint'],['Samsung Galaxy Z Flip7 FE',l,'Black,White'],['Samsung Galaxy Z Fold6',b,'Silver Shadow,Pink,Navy,Crafted Black,White'],['Samsung Galaxy Z Flip6',e,'Blue,Silver Shadow,Yellow,Mint,Crafted Black,White,Peach'],
+['Samsung Galaxy A57',a,'Azul Oscuro,Gris,Azul Claro,Lila'],['Samsung Galaxy A56',l,'Graphite,Light Gray,Olive,Pink'],['Samsung Galaxy A55',l,'Navy,Ice Blue,Lilac,Lemon'],['Samsung Galaxy A37',l,'Verde Oscuro,Gris,Lavanda,Blanco'],['Samsung Galaxy A36',l,'Lavender,Black,White,Lime'],['Samsung Galaxy A35',l,'Navy,Ice Blue,Lilac,Lemon'],['Samsung Galaxy A26',l,'Black,White,Mint,Peach Pink']];
+// Models whose exact colours are not checked: offered by GB, then with common colours. brand | GB | names
+const HI='256GB,512GB,1TB',MID='128GB,256GB,512GB',LOW='64GB,128GB,256GB';
+const G=[['Samsung Galaxy',LOW,'A27,A18,A17,A16,A08,A07s,A07,A06'],['Samsung Galaxy',MID,'M56,M55,M35,XCover 7 Pro,XCover 7'],
+['Xiaomi',HI,'18 Pro Max,18 Pro,18,18 Fold,17 Ultra,17 Max,17 Pro Max,17 Pro,17,17T Pro,17T,15 Ultra,15,15T Pro,15T,14T Pro,14T'],
+['Xiaomi Redmi',MID,'Note 18 Pro Max,Note 18 Pro,Note 18,Note 17 Pro Max,Note 17 Pro,Note 17,Note 15 Pro+,Note 15 Pro,Note 15,Note 14 Pro+,Note 14 Pro,Note 14'],['Xiaomi Redmi',LOW,'17,17C,15,15C,15A,A7 Pro,A5'],
+['Xiaomi POCO',HI,'F9 Ultra,F9 Pro,F8 Ultra,F8 Pro,F7 Ultra,F7 Pro,F7,X8 Pro Max,X8 Pro,X8 Power,X8s,X8,X7 Pro,X7'],['Xiaomi POCO',LOW,'M8 Pro,M8 Power,M8,M8s,M7 Plus,M7,C85,C81 Pro,C81,C71'],
+['Honor',HI,'Magic 9 Pro Max,Magic 9 Super,Magic 9,Magic V6,Magic V5,Magic 8 Pro Air,Magic 8 Pro,Magic 8,Magic 7 Pro,700 Pro,700,600 Pro,600,400 Pro,400,Robot Phone'],['Honor',MID,'Magic 8 Lite,Magic 7 Lite,600 Lite,600 Smart,500 Smart,400 Lite,400 Smart,X9e Pro,X9d,X9c,X8e,X8d,X8c,X7e,X7d,X6c,X5d Plus,X5d'],
+['Google Pixel',HI,'11 Pro Fold,11 Pro XL,11 Pro,11,10 Pro Fold,10 Pro XL'],['Google Pixel',c,'10 Pro,10,10a,9 Pro XL,9 Pro,9,9a,8 Pro,8,8a'],
+['OPPO',HI,'Find X10 Pro Max,Find X10,Find X9 Ultra,Find X9 Pro,Find X9s,Find X9,Reno 16 Pro,Reno 16,Reno 15 Pro Max,Reno 15 Pro,Reno 15,Reno 14 Pro,Reno 14'],['OPPO',MID,'Reno 16 F,Reno 15 F,Reno 14 F,A7 Pro Max,A7 Pro,A6 Pro,A6,A6x'],
+['Realme',MID,'GT 8 Pro,GT 7 Pro,GT 7,16 Pro+,16 Pro,16,16T,15 Pro,15,15T,14 Pro+,14 Pro,14,Note 70'],['Realme',LOW,'C100,C85 Pro,C85,C75,C71'],
+['Motorola',MID,'Signature,Razr 70 Ultra,Razr 70 Plus,Razr 70,Razr 60 Ultra,Razr 60,Edge 70 Max,Edge 70 Pro+,Edge 70 Pro,Edge 70 Fusion,Edge 70 Neo,Edge 70,Edge 60 Pro,Edge 60 Fusion,Edge 60 Neo,Edge 60'],['Motorola',LOW,'Moto G87,Moto G86,Moto G77,Moto G67,Moto G57 Power,Moto G56,Moto G47,Moto G37 Power,Moto G37,Moto G17 Power,Moto G17,Moto G06 Power,Moto G06'],
+['Nothing Phone',MID,'(4a) Pro,(4a),(3),(3a) Pro,(3a),(2a) Plus,(2a)'],['OnePlus',HI,'15,15R,13,13R,Nord 5,Nord CE5,Nord 4'],['Huawei',HI,'Pura 90 Pro Max,Pura 80 Ultra,Pura 80 Pro,Pura 80,Mate X6,Nova 14 Pro,Nova 14'],['Vivo',HI,'X300 Ultra,X300 Pro,X300,X200 Pro,V60,V50']];
+const GC='Negro,Blanco,Gris,Azul,Verde,Rojo,Rosa,Morado,Plata,Dorado,Naranja,Amarillo'.split(',');
+const SY=[['negro','black medianoche'],['black','negro'],['blanco','white'],['white','blanco'],['azul','blue'],['blue','azul'],['navy','azul blue'],['verde','green'],['green','verde'],['mint','verde menta'],['rojo','red product'],['red','rojo'],['plata','silver'],['silver','plata'],['oro','gold'],['gold','oro'],['dorado','gold oro'],['gris','gray grey'],['gray','gris grey'],['grafito','graphite'],['graphite','grafito'],['morado','purple violeta'],['purple','morado'],['violet','violeta morado'],['lavender','lavanda morado'],['malva','purple morado'],['rosa','pink'],['pink','rosa'],['amarillo','yellow'],['yellow','amarillo'],['naranja','orange'],['orange','naranja'],['cósmico','cosmic'],['burdeos','burgundy borgoña rojo'],['medianoche','midnight negro black'],['titanio','titanium'],['titanium','titanio'],['cream','crema'],['oscuro','deep dark'],['cielo','sky'],['lime','lima'],['coralred','rojo coral'],['icy','azul hielo']];
+const syn=k=>{const low=k.toLowerCase();return SY.filter(x=>low.includes(x[0])).flatMap(x=>flat(x[1]))};
+// "s23ultra256gb" -> s23 ultra 256 gb; one letter + number ("a57", "17e") stays together
+const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\+/g,' plus ').replace(/(\d)([a-z]{2,})/g,'$1 $2').replace(/([a-z]{2,})(\d)/g,'$1 $2').split(/[^a-z0-9]+/).filter(Boolean);
+const wide=ws=>ws.flatMap(w=>/^[a-z]\d+$/.test(w)?[w,w.slice(1)]:[w]);
+const CAT=[];let ord=0;
+const add_=(m,g,k,loose)=>{const mw=flat(m);CAT.push({n:m+' '+g+(k?' '+k:''),base:m+g,loose,k,o:ord,mw,cw:k?[...flat(k),...syn(k)]:[],w:[...wide(mw),...flat(g),g.toLowerCase()]})};
+for(const [m,gs,cs] of M){ord++;for(const g of gs.split(','))for(const k of cs.split(','))add_(m,g,k,false)}
+for(const [br,gs,ns] of G)for(const n of ns.split(',')){ord++;for(const g of gs.split(','))for(const k of ['',...GC])add_(br+' '+n,g,k,true)}
+window.smModels=ord;
+const COMMON=['iphone','samsung','galaxy','xiaomi','redmi','poco','honor','google','pixel','oppo','realme','motorola','moto','nothing','phone','oneplus','huawei','vivo'];
+window.smFind=t=>{const q=flat(t);if(q.join('').length<2)return[];
+  const hit=(z,y,i)=>/^\d/.test(y)&&i<q.length-1?z===y:z.startsWith(y);
+  let r=CAT.filter(x=>q.every((y,i)=>x.w.some(z=>hit(z,y,i))||x.cw.some(z=>y.length>1&&z.startsWith(y))));
+  // unchecked models: show the colours only when one or two versions are left, or a colour was typed
+  const colour=x=>q.some((y,i)=>!x.w.some(z=>hit(z,y,i))),few=new Set(r.filter(x=>x.loose&&!x.k).map(x=>x.base)).size<=2;
+  r=r.filter(x=>!x.loose||!x.k||few||colour(x));
+  return r.map(x=>({x,extra:x.mw.reduce((n,z)=>n+(COMMON.includes(z)||q.some(y=>wide([z]).includes(y))?0:q.some(y=>z.startsWith(y))?.5:1),0)}))
+    .sort((p,s)=>p.extra-s.extra||p.x.o-s.x.o).map(p=>p.x.n)};
+
+const CODE={S901:'S22',S906:'S22+',S908:'S22 Ultra',S911:'S23',S916:'S23+',S918:'S23 Ultra',S711:'S23 FE',S921:'S24',S926:'S24+',S928:'S24 Ultra',S721:'S24 FE',S931:'S25',S936:'S25+',S938:'S25 Ultra',S937:'S25 Edge',S731:'S25 FE',F956:'Z Fold6',F741:'Z Flip6',F966:'Z Fold7',F766:'Z Flip7',A556:'A55',A566:'A56',A356:'A35',A366:'A36',A266:'A26'};
+const ACODE={A2221:'11',A2215:'11 Pro',A2218:'11 Pro Max',A2399:'12 mini',A2403:'12',A2407:'12 Pro',A2411:'12 Pro Max',A2628:'13 mini',A2633:'13',A2638:'13 Pro',A2643:'13 Pro Max',A2882:'14',A2886:'14 Plus',A2890:'14 Pro',A2894:'14 Pro Max',A3090:'15',A3094:'15 Plus',A3102:'15 Pro',A3106:'15 Pro Max',A3287:'16',A3290:'16 Plus',A3293:'16 Pro',A3296:'16 Pro Max'};
+const byCode=t=>{const c=t.toUpperCase().replace(/[^A-Z0-9 ]/g,''),a=c.match(/\bA\d{4}\b/),g=c.match(/(?:SM)?([SFA]\d{3})(?!\d)/);
+  const m=a&&ACODE[a[0]]?'iPhone '+ACODE[a[0]]:g&&CODE[g[1]]?'Samsung Galaxy '+CODE[g[1]]:'';return m?[m,...M.filter(x=>x[0]===m).flatMap(x=>x[1].split(',').map(z=>m+' '+z))]:[]};
+const inp=$('name'),box=el('div','sug name');box.hidden=true;inp.closest('label').after(box);inp.autocomplete='off';inp.placeholder='Ej.: 15 Pro · S928 · shokz';
+inp.addEventListener('input',()=>{const t=inp.value.trim(),q=flat(t);box.replaceChildren();
+  const old=q.join('').length<2?[]:[...new Set(rows.map(x=>x.name))].filter(n=>{const k=flat(n);return q.every(y=>k.some(z=>z.startsWith(y)))}).map(n=>'🕘 '+n);
+  const list=[...new Set([...old.slice(0,8),...byCode(t),...smFind(t)])];box.hidden=!list.length||list.some(n=>n.replace('🕘 ','')===t);if(box.hidden)return;
+  box.append(el('div','sh',list.length>40?'40 / '+list.length+' · + GB / color':String(list.length)));
+  for(const n of list.slice(0,40)){const b=el('button','',n);b.type='button';b.onclick=()=>{inp.value=n.replace('🕘 ','');box.hidden=true;$('pb').focus()};box.append(b)}box.scrollTop=0});
+$('dlg').addEventListener('close',()=>{box.hidden=true});$('dlg').addEventListener('focusin',e=>{if(e.target!==inp&&e.target.tagName==='INPUT')box.hidden=true});
+});
+</script>
+<script>
 addEventListener('DOMContentLoaded',()=>{
 const D=`SANTS MOBIL 359|SANTS MOBIL 359|SANTS MOBIL 359
 Cargando…|Loading…|لوڈ ہو رہا ہے…
@@ -889,6 +1015,11 @@ El enlace no lleva la contraseña.|The link has no password.|لنک میں پا�
 👁 Ver como trabajador|👁 View as worker|👁 ورکر کی طرح دیکھیں
 👷 Movimientos del trabajador|👷 Worker activity|👷 ورکر کی ہسٹری
 👷 Qué ve el trabajador|👷 What the worker sees|👷 ورکر کیا دیکھے
+⚙️ Más opciones|⚙️ More options|⚙️ مزید آپشن
+🙂 Entrar con Face ID|🙂 Enter with Face ID|🙂 Face ID سے کھولیں
+🔐 Activar Face ID|🔐 Turn on Face ID|🔐 Face ID آن کریں
+❌ Quitar Face ID|❌ Turn off Face ID|❌ Face ID بند کریں
+🏷️ Escribe el modelo o el código|🏷️ Type the model or code|🏷️ ماڈل یا کوڈ لکھیں
 Actualizar Estado de Pago|Update payment status|ادائیگی کا سٹیٹس
 Importe de venta:|Sale amount:|فروخت رقم:
 Estado del ingreso|Payment status|سٹیٹس
