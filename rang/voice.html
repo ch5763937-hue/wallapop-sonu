@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pa-Arab"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Rang voices</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#07424a;color:#fff;font:600 18px/1.7 -apple-system,system-ui,sans-serif;padding:14px 14px 40px;max-width:560px;margin:auto}h1{text-align:center;font-size:26px;margin:6px 0}.n{text-align:center;font-size:16px;margin:0 0 10px}section{background:#fff;color:#15232b;border-radius:22px;padding:12px;margin:14px 0;border:6px solid var(--c)}h2{margin:0 0 8px;font-size:20px;color:var(--c);text-align:center}button{display:flex;width:100%;gap:10px;align-items:center;border:0;border-radius:16px;background:var(--c);color:#fff;font:700 18px/1.6 -apple-system,system-ui,sans-serif;padding:10px 12px;margin-top:8px;direction:rtl;text-align:right;min-height:58px}button b{font-size:26px}button.on{outline:5px solid #ffc233}#v{direction:ltr;text-align:center;font-size:14px;opacity:.85}</style>
+<h1>🔊 Rang voices</h1><p class="n" dir="rtl">بٹن دباؤ تے سُنو۔ فون دی آواز اُچی رکھو 🔊</p><div id="a"></div><p id="v"></p>
+<script>
+const TROLL=[[
+ {b:'👃 Stinky!',p:1,r:.95,h:'ओए होए होए! बड़ी मुश्क आ रही है! {n}! एह की हो गया? गंदा कोट!',e:'Oye hoye hoye! Badi mushk aa rahi ai! {n}! Eh ki ho gaya? Ganda kot!',u:'اوئے ہوئے! بڑی مُشک آ رہی اے! {n}! ایہہ کی ہو گیا؟ گندا کوٹ!'},
+ {b:'🧼 Go bathe!',p:1.9,r:1.1,h:'{n}! छेती नहा के आओ! सारी टेबल ते बू आ रही है! छी छी छी!',e:'{n}! Chheti naha ke aao! Saari table te boo aa rahi ai! Chhee chhee chhee!',u:'{n}! چھیتی نہا کے آؤ! ساری ٹیبل تے بُو آ رہی اے! چھی چھی چھی!'},
+ {b:'📢 Advert',p:.35,r:.9,h:'मशहूरी! बू भगाओ साबुन! सिर्फ {n} वास्ते! गंदा कोट, इक वारी विच साफ!',e:'Mashhoori! Boo bhagao saabun! Sirf {n} vaaste! Ganda kot, ik vaari vich saaf!',u:'مشہوری! بُو بھگاؤ صابن! صرف {n} واسطے! گندا کوٹ، اک واری وچ صاف!'}],[
+ {b:'🥶 Cold?',p:1.7,r:1.05,h:'{n}! ठंड लग रही सी? ऐ लो, सादा कोट पा लो!',e:'{n}! Thand lag rahi si? Ai lo, saada kot paa lo!',u:'{n}! ٹھنڈ لگ رہی سی؟ ایہہ لوو، سادہ کوٹ پا لوو!'},
+ {b:'🧥 Nice coat!',p:.5,r:.9,h:'वाह जी वाह! {n}! नवा कोट बड़ा सोहणा लग रहा है!',e:'Wah ji wah! {n}! Nava kot bada sohna lag raha ai!',u:'واہ جی واہ! {n}! نواں کوٹ بڑا سوہنا لگ رہیا اے!'}]];
+const DEAL=[[
+ {p:.6,r:.85,h:'ओफ़! मैं ते पीह पीह के थक गया!',e:'Uff! Main te peeh peeh ke thak gaya!',u:'😮‍💨 اوف! میں تے پیہ پیہ کے تھک گیا!'},
+ {p:.5,r:.85,h:'हाय मेरे हत्थ! होर किन्ने पत्ते पीहणे ने?',e:'Haaye mere hath! Hor kinne patte peehne ne?',u:'😩 ہائے میرے ہتھ! ہور کِنے پتے پیہنے نیں؟'},
+ {p:.7,r:.9,h:'यार! एह पीहणा कदों मुक्केगा?',e:'Yaar! Eh peehna kadon mukkega?',u:'🥵 یار! ایہہ پیہنا کدوں مُکے گا؟'}],[
+ {p:1.6,r:1.05,h:'पीह भाई पीह! पीहणा ते पऊगा!',e:'Peeh bhai peeh! Peehna te pauga!',u:'😂 پیہ بھائی پیہ! پیہنا تے پوے گا!'},
+ {p:1.8,r:1.05,h:'शाबाश {n}! पत्ते चंगी तरां पीह!',e:'Shabash {n}! Patte changi taran peeh!',u:'👏 شاباش {n}! پتے چنگی طرح پیہ!'},
+ {p:1.4,r:1,h:'{n}! {k} वारी हो गया! हाले होर पीह!',e:'{n}! {k} vaari ho gaya! Haale hor peeh!',u:'🤣 {n}! {k} واری ہو گیا! ہالے ہور پیہ!'}]];
+let ac=null,mute=false,U=null;const rude=()=>{if(mute||!ac||ac.state!=='running')return;const t=ac.currentTime,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=520;f.Q.value=6;
+ for(let i=0;i<26;i++)o.frequency.setValueAtTime(118-i*2.4+Math.random()*34,t+i*.035);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.9,t+.04);for(let i=1;i<9;i++)g.gain.linearRampToValueAtTime(i%2?.35:.85,t+i*.1);g.gain.linearRampToValueAtTime(.001,t+.95);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+1)};
+
+const S=[['#b85a00','😮‍💨 Dealing team hears',DEAL[0],0],['#14833f','😂 Winning team hears',DEAL[1],0],['#8a5a00','💩 Ganda kot',TROLL[0],1],['#2568d8','🧥 Saada kot',TROLL[1],0]];
+const pick=()=>{const l=speechSynthesis.getVoices();return{l,v:l.find(y=>/^hi/i.test(y.lang))}};
+const info=()=>{const{l,v}=pick();document.getElementById('v').textContent=v?'Voice on this phone: '+v.name:l.length?'⚠️ No Hindi voice on this phone: an English voice will read it':''};
+const f=(t,sn,k)=>t.replace('{n}',()=>sn).replace('{k}',k);
+document.getElementById('a').innerHTML=S.map((g,i)=>`<section style="--c:${g[0]}"><h2>${g[1]}</h2>${g[2].map((x,j)=>`<button data-i="${i}" data-j="${j}"><b>▶️</b><span>${f(x.u,'سونو','۳')}</span></button>`).join('')}</section>`).join('');
+document.getElementById('a').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=S[b.dataset.i],x=g[2][b.dataset.j];document.querySelectorAll('.on').forEach(q=>q.classList.remove('on'));b.classList.add('on');
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(g[3])rude()}catch{}
+ if(!window.speechSynthesis)return;const{l,v}=pick(),en=!v&&l.length>0;U=new SpeechSynthesisUtterance(en?f(x.e,'Sonu',3):f(x.h,'सोनू',3));if(v)U.voice=v;U.lang=v?v.lang:en?'en-GB':'hi-IN';U.pitch=x.p;U.rate=x.r;U.onend=()=>b.classList.remove('on');speechSynthesis.cancel();speechSynthesis.speak(U);info()};
+if(window.speechSynthesis){info();speechSynthesis.onvoiceschanged=info}
+</script></html>
