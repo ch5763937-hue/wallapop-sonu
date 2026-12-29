@@ -119,7 +119,6 @@ img.ph{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.
 #cht{left:calc(50% - 66px);bottom:7px;background:#1faa53}#mic{left:calc(50% - 21px);bottom:7px;background:#2568d8}#mic{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}.kt{display:block;font-size:15px;font-weight:700;white-space:nowrap;letter-spacing:-.3px}.kb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.kb div{color:#fff;border-radius:14px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center}.kb div>span{grid-column:1/3;font-weight:700;font-size:15px}.kb p{margin:0;background:#0003;border-radius:10px;padding:4px 2px;color:#fff}.kb b{display:block;font-size:20px}.kb p span{font-size:12px}
 .poo{font-size:50px;line-height:1.05;display:inline-block;animation:poo .5s infinite alternate}@keyframes poo{from{transform:rotate(-9deg) scale(1)}to{transform:rotate(9deg) scale(1.12)}}#ask .kn{font-size:27px;font-weight:800;margin:0}#ask.kk{gap:4px}#ask.kk p{margin:0}.tr3{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;width:100%}.tr3 button{font-size:15px;padding:6px 2px;min-height:54px;line-height:1.25;background:#8a5a00}
 #bSnd.off1{animation:p .6s infinite alternate;background:#e01030}
-#hand .dk{left:2px;right:auto;bottom:1px;font-size:12px;line-height:15px;padding:0 3px}
 #mic.live{background:#14a34a;animation:p .9s infinite alternate}.lvb{display:inline-block;margin-left:2px}#mic.shh{background:#777;opacity:.75}#mic.rec{z-index:5;background:#e01030;scale:1.35;animation:p .5s infinite alternate}#cht u{position:absolute;right:-5px;top:-5px;background:#e01030;border-radius:99px;font-size:14px;min-width:22px;line-height:22px;text-decoration:none}
 #fx .say{white-space:normal;top:auto;left:auto;translate:-50% 0;max-width:210px;width:max-content;background:#fff;color:#111;border-radius:16px;padding:8px 14px;font-size:18px;line-height:1.3;box-shadow:0 4px 14px #0008;animation:gone 5s forwards;overflow-wrap:anywhere}
 #chat{width:min(94vw,420px)}#log{height:min(38vh,300px);overflow-y:auto;background:#e9eef0;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}#log div{background:#fff;border-radius:12px;padding:6px 12px;max-width:85%;align-self:flex-start;overflow-wrap:anywhere;font-weight:500}#log .my{align-self:flex-end;background:#c9f5d6}#log b{display:block;font-size:14px;color:#8a37c9}#log button{margin:4px 0;min-height:40px;width:auto;padding:4px 16px}
@@ -163,7 +162,7 @@ const PL=[['Nadeem','😎','#c4203b'],['Sonu','🤠','#2568d8'],['Shakeel','🧔
 // Several free relays at once: the game works as long as any one of them is reachable.
 const BROKERS=[['wss://broker.emqx.io:8084/mqtt'],['wss://broker.hivemq.com:8884/mqtt'],['wss://mqtt.eclipseprojects.io:443/mqtt'],['wss://public.cloud.shiftr.io:443',{username:'public',password:'public'}]];
 const SU=['♠','♥','♣','♦'],SN=['Spades','Hearts','Clubs','Diamonds'],BG=['#222','#d0112b','#14833f','#c56a00'];
-const VER='v43';
+const VER='v44';
 const LS={get(k){try{return localStorage.getItem('rang_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('rang_'+k,v)}catch{}}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>(x%36).toString(36)).join('');
 const su=c=>c/13|0,rk=c=>c%13+2,rt=r=>({11:'J',12:'Q',13:'K',14:'A'})[r]||r,col=s=>s%2?'r':'k',face=c=>`${rt(rk(c))}<span>${SU[su(c)]}</span>`;
@@ -598,7 +597,7 @@ const drawGame=()=>{const m=mine(),v=m<0?0:m,ps=p=>(p-v+4)%4,u=v%2,[a,b]=[S.sc[u
  const hd=paused();if(hd.length)t+=`<div id="hold"><p>⏸️ Game paused</p>${hd.map(n=>`<p>${av({name:n})} ${esc(n)}</p>`).join('')}<p style="font-size:17px">Waiting for him to come back</p><b></b><p style="font-size:16px;color:#ffd766">${S.cpu?'🤖 Then the computer plays':'⏹️ Then the game is cancelled'}</p>${owner()&&m>=0?'<button data-a="sub" style="background:#8a37c9;font-size:17px">🤖 Let computer play now</button>':''}</div>`;
  $('table').innerHTML=t;
  const my=play&&!o&&S.turn===m,L=my?legal(m):[],h=m<0||S.ph==='end'?[]:(S.ph==='call'?S.h[m].slice(0,5):[...S.h[m]]).sort((x,y)=>su(x)-su(y)||rk(y)-rk(x));
- const cd=(c,sep)=>`<button class="card ${col(su(c))} ${sep?'sep':''} ${my?(L.includes(c)?'ok':'no'):''}" data-a="card" data-v="${c}" aria-label="${rt(rk(c))} ${SN[su(c)]}">${face(c)}${my&&dukki(S,m,c)?'<em class="dk">= 2</em>':''}</button>`;
+ const cd=(c,sep)=>`<button class="card ${col(su(c))} ${sep?'sep':''} ${my?(L.includes(c)?'ok':'no'):''}" data-a="card" data-v="${c}" aria-label="${rt(rk(c))} ${SN[su(c)]}">${face(c)}</button>`;
  // top row: black spades then red hearts; bottom row: black clubs then red diamonds
  $('hand').innerHTML=[[0,1],[2,3]].map(([k,q])=>{const x=h.filter(c=>su(c)===k),y=h.filter(c=>su(c)===q),n=x.length+y.length;return n?`<div class="hr ${n>7?'tight':''}" style="--n:${n}">${x.map(c=>cd(c)).join('')}${y.map((c,i)=>cd(c,!i&&x.length)).join('')}</div>`:''}).join('');
  const act=o?o.w:S.turn,tn=nm(act);
