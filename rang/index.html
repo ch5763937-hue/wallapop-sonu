@@ -122,6 +122,7 @@ img.ph{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.
 .dlr{display:block;background:#ffc233;color:#2b1a00;border-radius:11px;font-size:14px;line-height:20px;font-weight:800;margin-top:3px;white-space:nowrap}
 #cnt{position:absolute;inset:0;z-index:7;background:#07424a;border-radius:34px;display:flex;flex-direction:column;align-items:center;justify-content:center}#cnt p{margin:0;font-size:24px;font-weight:800}#cnt b{font-size:150px;line-height:1.05;color:#ffc233;animation:cnt .9s ease-out}@keyframes cnt{from{transform:scale(1.6);opacity:.2}to{transform:scale(1);opacity:1}}#ask .nxw{background:#0006;border-radius:14px;padding:8px 14px;font-size:17px;font-weight:700}
 #vox{text-align:center}#vox p{margin:0 0 6px;font-size:16px}#vox h3{margin:12px 0 2px;font-size:19px}#vox button{display:flex;gap:10px;align-items:center;width:100%;margin-top:7px;font-size:16px;line-height:1.5;text-align:start;min-height:52px;padding:7px 12px}#vox button b{font-size:22px}#vox button.on{outline:4px solid #ffc233}
+#fx .lng{animation-duration:9.5s}
 #mic.live{background:#14a34a;animation:p .9s infinite alternate}.lvb{display:inline-block;margin-left:2px}#mic.shh{background:#777;opacity:.75}#mic.rec{z-index:5;background:#e01030;scale:1.35;animation:p .5s infinite alternate}#cht u{position:absolute;right:-5px;top:-5px;background:#e01030;border-radius:99px;font-size:14px;min-width:22px;line-height:22px;text-decoration:none}
 #fx .say{white-space:normal;top:auto;left:auto;translate:-50% 0;max-width:210px;width:max-content;background:#fff;color:#111;border-radius:16px;padding:8px 14px;font-size:18px;line-height:1.3;box-shadow:0 4px 14px #0008;animation:gone 5s forwards;overflow-wrap:anywhere}
 #chat{width:min(94vw,420px)}#log{height:min(38vh,300px);overflow-y:auto;background:#e9eef0;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}#log div{background:#fff;border-radius:12px;padding:6px 12px;max-width:85%;align-self:flex-start;overflow-wrap:anywhere;font-weight:500}#log .my{align-self:flex-end;background:#c9f5d6}#log b{display:block;font-size:14px;color:#8a37c9}#log button{margin:4px 0;min-height:40px;width:auto;padding:4px 16px}
@@ -166,7 +167,7 @@ const PL=[['Nadeem','😎','#c4203b'],['Sonu','🤠','#2568d8'],['Shakeel','🧔
 // Several free relays at once: the game works as long as any one of them is reachable.
 const BROKERS=[['wss://broker.emqx.io:8084/mqtt'],['wss://broker.hivemq.com:8884/mqtt'],['wss://mqtt.eclipseprojects.io:443/mqtt'],['wss://public.cloud.shiftr.io:443',{username:'public',password:'public'}]];
 const SU=['♠','♥','♣','♦'],SN=['Spades','Hearts','Clubs','Diamonds'],BG=['#222','#d0112b','#14833f','#c56a00'];
-const VER='v50';
+const VER='v51';
 const LS={get(k){try{return localStorage.getItem('rang_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('rang_'+k,v)}catch{}}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>(x%36).toString(36)).join('');
 const su=c=>c/13|0,rk=c=>c%13+2,rt=r=>({11:'J',12:'Q',13:'K',14:'A'})[r]||r,col=s=>s%2?'r':'k',face=c=>`${rt(rk(c))}<span>${SU[su(c)]}</span>`;
@@ -402,7 +403,7 @@ const cues=()=>{const m=mine();if(S?.coins?.[me]!=null&&mine()>=0){LS.set('coin_
 // ---- Emoji and things to throw (5 play coins) ----
 const FREE=['😂','🤣','😜','😡','😭','👏','🔥','🙏'],PAY={'👊':'💥','🌹':'🌸','🍅':'🔴','👟':'💫','🥚':'🍳','💦':'💧','❤️':'💖','🎂':'🎉'},COST=5,cost=()=>isOff('coins')?0:COST;
 const done=new Set();let aim=-1,lastFun=0;
-const el=(tag,cls,txt,x,y)=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;if(x!=null){e.style.left=x+'px';e.style.top=y+'px'}$('fx').append(e);setTimeout(()=>e.remove(),cls==='top'?5000:2500);return e};
+const el=(tag,cls,txt,x,y)=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;if(x!=null){e.style.left=x+'px';e.style.top=y+'px'}$('fx').append(e);setTimeout(()=>e.remove(),cls==='top'?5000:cls==='top lng'?9500:2500);return e};
 const face0=n=>{const i=S?S.seats.findIndex(x=>x&&x.name===n):-1,e=i<0?null:document.querySelector(`#table [data-p="${i}"] i`);if(!e)return null;const b=e.getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2,e}};
 let wish={},wv=-1;
 const tidy=()=>{if(!S||S.ph!=='play'){wish={};if($('sg').open)$('sg').close();return}if(S.v===wv)return;wv=S.v;for(const q in wish)if(wish[q].k===2&&!single(q,wish[q].s))delete wish[q];if(S.tr.length===1){const q=(S.tr[0].p+2)%4;if(wish[q]?.s===su(S.tr[0].c))delete wish[q]}};
@@ -426,27 +427,31 @@ const TROLL=[[
  {b:'🧥 Nice coat!',p:.5,r:.9,h:'वाह जी वाह! {n}! नवा कोट बड़ा सोहणा लग रहा है!',e:'Wah ji wah! {n}! Nava kot bada sohna lag raha ai!',u:'واہ جی واہ! {n}! نواں کوٹ بڑا سوہنا لگ رہیا اے!'}]];
 const rude=()=>{if(mute||!ac||ac.state!=='running')return;const t=ac.currentTime,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=520;f.Q.value=6;
  for(let i=0;i<26;i++)o.frequency.setValueAtTime(118-i*2.4+Math.random()*34,t+i*.035);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.9,t+.04);for(let i=1;i<9;i++)g.gain.linearRampToValueAtTime(i%2?.35:.85,t+i*.1);g.gain.linearRampToValueAtTime(.001,t+.95);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+1)};
-let jT=0,jU=null,dlG='';const aloud=(x,wait,h,e,f)=>{if(mute&&!f||!window.speechSynthesis)return;setTimeout(()=>{try{const vs=speechSynthesis.getVoices(),v=vs.find(y=>/^hi/i.test(y.lang)),en=!v&&vs.length>0,ev=en&&vs.find(y=>/^en[-_](IN|GB)/i.test(y.lang));
- jU=new SpeechSynthesisUtterance(en?e:h);if(v||ev)jU.voice=v||ev;jU.lang=v?v.lang:en?ev?.lang||'en-GB':'hi-IN';jU.pitch=x.p;jU.rate=x.r;jU.volume=1;speechSynthesis.cancel();speechSynthesis.speak(jU)}catch{}},wait)};
-const jeer=i=>{const k=kotOf(),x=k&&TROLL[k.g?0:1][i];if(!x||isOff('troll')||Date.now()-jT<3500)return;jT=Date.now();
+let jT=0,jU=null,dlG='';// a bell first, then slow and clear: a very high or very low pitch is funny but hard to understand
+const hindi=()=>{const l=speechSynthesis.getVoices().filter(y=>/^hi/i.test(y.lang));return l.find(y=>/enhanced|premium|neural|natural|google/i.test(y.name))||l[0]};
+const clr=x=>({p:Math.min(1.3,Math.max(.8,x.p)),r:.8});
+const bell=()=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime;[784,1047,784,1047].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.55,t+i*.16);g.gain.exponentialRampToValueAtTime(.001,t+i*.16+.3);o.connect(g).connect(ac.destination);o.start(t+i*.16);o.stop(t+i*.16+.32)})};
+const aloud=(x,wait,h,e,f)=>{if(mute&&!f)return;bell();if(!window.speechSynthesis)return;setTimeout(()=>{try{quiet=Date.now()+7000;const vs=speechSynthesis.getVoices(),v=hindi(),en=!v&&vs.length>0,ev=en&&vs.find(y=>/^en[-_](IN|GB)/i.test(y.lang)),c=clr(x);
+ jU=new SpeechSynthesisUtterance(en?e:h);if(v||ev)jU.voice=v||ev;jU.lang=v?v.lang:en?ev?.lang||'en-GB':'hi-IN';jU.pitch=c.p;jU.rate=c.r;jU.volume=1;speechSynthesis.cancel();speechSynthesis.speak(jU)}catch{}},wait+700)};
+const jeer=i=>{const k=kotOf(),x=k&&TROLL[k.g?0:1][i];if(!x||isOff('troll')||Date.now()-jT<6000)return;jT=Date.now();
  const l=S.seats.filter((y,q)=>q%2===k.l),hu=l.filter(y=>!y.bot),ns=(hu.length?hu:l).map(y=>y.name),fill=(t,w,a)=>t.replace('{n}',()=>ns.map(w).join(a));
- if(k.g)rude();const e=el('p','top',fill(lang==='en'?x.e:x.u,n=>n,lang==='en'?' and ':' تے '));e.className+=' raw';e.dir='auto';e.style.whiteSpace='normal';
- aloud(x,k.g?900:100,fill(x.h,n=>HN[n]||(/^Computer/.test(n)?'कंप्यूटर':n),' ते '),fill(x.e,n=>n,' and '))};
+ if(k.g)setTimeout(()=>{if(!mute)rude()},650);const e=el('p','top lng',fill(lang==='en'?x.e:x.u,n=>n,lang==='en'?' and ':' تے '));e.className+=' raw';e.dir='auto';e.style.whiteSpace='normal';
+ aloud(x,k.g?1000:0,fill(x.h,n=>HN[n]||(/^Computer/.test(n)?'कंप्यूटर':n),' ते '),fill(x.e,n=>n,' and '))};
 // ---- Teasing about dealing: the team that lost deals again, from the 2nd time in a row ----
 const DEAL=[[
- {p:.6,r:.85,h:'ओफ़! मैं ते पीह पीह के थक गया!',e:'Uff! Main te peeh peeh ke thak gaya!',u:'😮‍💨 اوف! میں تے پیہ پیہ کے تھک گیا!'},
- {p:.5,r:.85,h:'हाय मेरे हत्थ! होर किन्ने पत्ते पीहणे ने?',e:'Haaye mere hath! Hor kinne patte peehne ne?',u:'😩 ہائے میرے ہتھ! ہور کِنے پتے پیہنے نیں؟'},
- {p:.7,r:.9,h:'यार! एह पीहणा कदों मुक्केगा?',e:'Yaar! Eh peehna kadon mukkega?',u:'🥵 یار! ایہہ پیہنا کدوں مُکے گا؟'}],[
- {p:1.6,r:1.05,h:'पीह भाई पीह! पीहणा ते पऊगा!',e:'Peeh bhai peeh! Peehna te pauga!',u:'😂 پیہ بھائی پیہ! پیہنا تے پوے گا!'},
- {p:1.8,r:1.05,h:'शाबाश {n}! पत्ते चंगी तरां पीह!',e:'Shabash {n}! Patte changi taran peeh!',u:'👏 شاباش {n}! پتے چنگی طرح پیہ!'},
- {p:1.4,r:1,h:'{n}! {k} वारी हो गया! हाले होर पीह!',e:'{n}! {k} vaari ho gaya! Haale hor peeh!',u:'🤣 {n}! {k} واری ہو گیا! ہالے ہور پیہ!'}]];
+ {p:.6,r:.85,h:'ओफ़! मैं ते पीह पीह के थक गया! हुण कोई होर पीह लओ!',e:'Uff! Main te peeh peeh ke thak gaya! Hun koi hor peeh lao!',u:'😮‍💨 اوف! میں تے پیہ پیہ کے تھک گیا! ہُن کوئی ہور پیہ لوو!'},
+ {p:.5,r:.85,h:'हाय मेरे हत्थ! होर किन्ने पत्ते पीहणे ने? मेरी ते बस हो गई!',e:'Haaye mere hath! Hor kinne patte peehne ne? Meri te bas ho gayi!',u:'😩 ہائے میرے ہتھ! ہور کِنے پتے پیہنے نیں؟ میری تے بس ہو گئی!'},
+ {p:.7,r:.9,h:'यार! एह पीहणा कदों मुक्केगा? मेरियां बाहवां दुख गइयां!',e:'Yaar! Eh peehna kadon mukkega? Meriyan baahvan dukh gayiyan!',u:'🥵 یار! ایہہ پیہنا کدوں مُکے گا؟ میریاں باہواں دُکھ گئیاں!'}],[
+ {p:1.6,r:1.05,h:'पीह भाई पीह! पीहणा ते पऊगा! हार गए हो, हुण पीहो!',e:'Peeh bhai peeh! Peehna te pauga! Haar gaye ho, hun peeho!',u:'😂 پیہ بھائی پیہ! پیہنا تے پوے گا! ہار گئے او، ہُن پیہو!'},
+ {p:1.8,r:1.05,h:'शाबाश {n}! पत्ते चंगी तरां पीह! असी बह के चा पीने आं!',e:'Shabash {n}! Patte changi taran peeh! Asi beh ke cha peene aan!',u:'👏 شاباش {n}! پتے چنگی طرح پیہ! اسی بہہ کے چا پینے آں!'},
+ {p:1.4,r:1,h:'{n}! {k} वारी हो गया! हाले होर पीह! बस नहीं करनी!',e:'{n}! {k} vaari ho gaya! Haale hor peeh! Bas nahin karni!',u:'🤣 {n}! {k} واری ہو گیا! ہالے ہور پیہ! بس نئیں کرنی!'}]];
 // a list to hear every line on this phone only
 const VX=()=>[['#b85a00','😮‍💨 Dealing team hears',DEAL[0]],['#14833f','😂 Winning team hears',DEAL[1]],['#8a5a00','💩 Ganda kot',TROLL[0]],['#2568d8','🧥 Saada kot',TROLL[1]]],vf=(t,n)=>t.replace('{n}',()=>n).replace('{k}',3);
 // at a table: the real names of the other team; anywhere else nobody's name
 const vNames=()=>{const m=mine();if(!S?.seats||m<0)return[];const q=S.seats.filter((x,i)=>x&&i%2!==m%2),h=q.filter(x=>!x.bot);return(h.length?h:q).map(x=>x.name)};
 const vWho=k=>{const l=vNames();return k==='h'?l.length?l.map(n=>HN[n]||(/^Computer/.test(n)?'कंप्यूटर':n)).join(' ते '):'भाई जी':k==='e'?l.length?l.join(' and '):'Bhai ji':l.length?l.join(' تے '):'بھائی جی'};
 const openVoices=()=>{const n=vWho(lang==='en'?'e':'u'),d=$('vox');d.innerHTML=`<h2>🔊 Funny voices</h2><p>Only you hear them here</p>`+VX().map((g,i)=>`<h3 style="color:${g[0]}">${g[1]}</h3>`+g[2].map((x,j)=>`<button data-i="${i}" data-j="${j}" style="background:${g[0]}"><b>▶️</b><span class="raw" dir="auto">${esc(vf(lang==='en'?x.e:x.u,n))}</span></button>`).join('')).join('')+'<button data-x="1" style="background:#8a37c9;justify-content:center">👍 Close</button>';d.showModal();d.scrollTop=0};
-$('vox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){try{speechSynthesis.cancel()}catch{}$('vox').close();return}const x=VX()[b.dataset.i][2][b.dataset.j];$('vox').querySelectorAll('.on').forEach(q=>q.classList.remove('on'));b.classList.add('on');if(b.dataset.i==='2')rude();aloud(x,b.dataset.i==='2'?900:60,vf(x.h,vWho('h')),vf(x.e,vWho('e')),true)};
+$('vox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){try{speechSynthesis.cancel()}catch{}$('vox').close();return}const x=VX()[b.dataset.i][2][b.dataset.j];$('vox').querySelectorAll('.on').forEach(q=>q.classList.remove('on'));b.classList.add('on');if(b.dataset.i==='2')setTimeout(rude,650);aloud(x,b.dataset.i==='2'?1000:0,vf(x.h,vWho('h')),vf(x.e,vWho('e')),true)};
 // ---- Next game: whoever made the table starts it, and all phones count 3-2-1 together ----
 let endG='',endT=0,cG='',cN=3;const canNext=()=>owner()||S.solo||!S.ownName||!S.seats.some(x=>x&&!x.bot&&x.name===S.ownName&&online(x))||(endG===S.gid&&Date.now()-endT>60000);
 const nextCue=()=>{if(S.ph!=='end')return;const g=S.gid;if(endG!==g){endG=g;endT=Date.now();setTimeout(()=>{if(S?.gid===g&&S.ph==='end')draw()},60500)}
@@ -455,8 +460,8 @@ const nextCue=()=>{if(S.ph!=='end')return;const g=S.gid;if(endG!==g){endG=g;endT
  // the phone that pressed deals; if it has gone, the next one does it
  if(m>=0)setTimeout(()=>{if(live()){tone([784,1047],.22,.5);act(A.next)}},3000+(S.nx===me?0:2500+m*1500))};
 const dealJoke=()=>{const l=S?.dl,m=mine();if(!l||l.n<2||m<0||isOff('dealv'))return;const q=S.seats.filter((y,i)=>y&&i%2===l.t),hu=q.filter(y=>!y.bot),ns=(hu.length?hu:q).map(y=>y.name),x=DEAL[m%2===l.t?0:1][[...String(S.gid)].reduce((a,c)=>a+c.charCodeAt(0),0)%3],fill=(t,w,a)=>t.replace('{n}',()=>ns.map(w).join(a)).replace('{k}',l.n);
- const e=el('p','top',fill(lang==='en'?x.e:x.u,n=>n,lang==='en'?' and ':' تے '));e.className+=' raw';e.dir='auto';e.style.whiteSpace='normal';aloud(x,100,fill(x.h,n=>HN[n]||(/^Computer/.test(n)?'कंप्यूटर':n),' ते '),fill(x.e,n=>n,' and '))};
-const troll=async i=>{const k=kotOf();if(!k||mine()<0||isOff('troll')||!TROLL[k.g?0:1][i]||Date.now()-jT<3500)return;const d={f:me,tr:i,g:S.gid,id:rid(8)};done.add(d.id);jeer(i);if(conn)send(top('e'),await enc(d),{qos:0})};
+ const e=el('p','top lng',fill(lang==='en'?x.e:x.u,n=>n,lang==='en'?' and ':' تے '));e.className+=' raw';e.dir='auto';e.style.whiteSpace='normal';aloud(x,0,fill(x.h,n=>HN[n]||(/^Computer/.test(n)?'कंप्यूटर':n),' ते '),fill(x.e,n=>n,' and '))};
+const troll=async i=>{const k=kotOf();if(!k||mine()<0||isOff('troll')||!TROLL[k.g?0:1][i]||Date.now()-jT<6000)return;const d={f:me,tr:i,g:S.gid,id:rid(8)};done.add(d.id);jeer(i);if(conn)send(top('e'),await enc(d),{qos:0})};
 // phones let a page speak only after a touch, so the voice is unlocked quietly with the first one
 addEventListener('pointerup',()=>{try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch{}},{once:true,capture:true});
 const show=d=>{if(d&&d.w!=null)return wished(d);if(d&&d.tr!=null){if(!done.has(d.id)&&S&&d.g===S.gid&&S.seats.some(x=>x&&x.name===d.f)){done.add(d.id);jeer(d.tr)}return}if(!d||done.has(d.id)||!S||isOff('fun')||!(FREE.includes(d.x)||Object.hasOwn(PAY,d.x)))return;done.add(d.id);const a=face0(d.f),b=d.t&&face0(d.t);if(!a)return;

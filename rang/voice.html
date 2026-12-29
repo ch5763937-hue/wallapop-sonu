@@ -9,15 +9,17 @@ const TROLL=[[
  {b:'🥶 Cold?',p:1.7,r:1.05,h:'{n}! ठंड लग रही सी? ऐ लो, सादा कोट पा लो!',e:'{n}! Thand lag rahi si? Ai lo, saada kot paa lo!',u:'{n}! ٹھنڈ لگ رہی سی؟ ایہہ لوو، سادہ کوٹ پا لوو!'},
  {b:'🧥 Nice coat!',p:.5,r:.9,h:'वाह जी वाह! {n}! नवा कोट बड़ा सोहणा लग रहा है!',e:'Wah ji wah! {n}! Nava kot bada sohna lag raha ai!',u:'واہ جی واہ! {n}! نواں کوٹ بڑا سوہنا لگ رہیا اے!'}]];
 const DEAL=[[
- {p:.6,r:.85,h:'ओफ़! मैं ते पीह पीह के थक गया!',e:'Uff! Main te peeh peeh ke thak gaya!',u:'😮‍💨 اوف! میں تے پیہ پیہ کے تھک گیا!'},
- {p:.5,r:.85,h:'हाय मेरे हत्थ! होर किन्ने पत्ते पीहणे ने?',e:'Haaye mere hath! Hor kinne patte peehne ne?',u:'😩 ہائے میرے ہتھ! ہور کِنے پتے پیہنے نیں؟'},
- {p:.7,r:.9,h:'यार! एह पीहणा कदों मुक्केगा?',e:'Yaar! Eh peehna kadon mukkega?',u:'🥵 یار! ایہہ پیہنا کدوں مُکے گا؟'}],[
- {p:1.6,r:1.05,h:'पीह भाई पीह! पीहणा ते पऊगा!',e:'Peeh bhai peeh! Peehna te pauga!',u:'😂 پیہ بھائی پیہ! پیہنا تے پوے گا!'},
- {p:1.8,r:1.05,h:'शाबाश {n}! पत्ते चंगी तरां पीह!',e:'Shabash {n}! Patte changi taran peeh!',u:'👏 شاباش {n}! پتے چنگی طرح پیہ!'},
- {p:1.4,r:1,h:'{n}! {k} वारी हो गया! हाले होर पीह!',e:'{n}! {k} vaari ho gaya! Haale hor peeh!',u:'🤣 {n}! {k} واری ہو گیا! ہالے ہور پیہ!'}]];
+ {p:.6,r:.85,h:'ओफ़! मैं ते पीह पीह के थक गया! हुण कोई होर पीह लओ!',e:'Uff! Main te peeh peeh ke thak gaya! Hun koi hor peeh lao!',u:'😮‍💨 اوف! میں تے پیہ پیہ کے تھک گیا! ہُن کوئی ہور پیہ لوو!'},
+ {p:.5,r:.85,h:'हाय मेरे हत्थ! होर किन्ने पत्ते पीहणे ने? मेरी ते बस हो गई!',e:'Haaye mere hath! Hor kinne patte peehne ne? Meri te bas ho gayi!',u:'😩 ہائے میرے ہتھ! ہور کِنے پتے پیہنے نیں؟ میری تے بس ہو گئی!'},
+ {p:.7,r:.9,h:'यार! एह पीहणा कदों मुक्केगा? मेरियां बाहवां दुख गइयां!',e:'Yaar! Eh peehna kadon mukkega? Meriyan baahvan dukh gayiyan!',u:'🥵 یار! ایہہ پیہنا کدوں مُکے گا؟ میریاں باہواں دُکھ گئیاں!'}],[
+ {p:1.6,r:1.05,h:'पीह भाई पीह! पीहणा ते पऊगा! हार गए हो, हुण पीहो!',e:'Peeh bhai peeh! Peehna te pauga! Haar gaye ho, hun peeho!',u:'😂 پیہ بھائی پیہ! پیہنا تے پوے گا! ہار گئے او، ہُن پیہو!'},
+ {p:1.8,r:1.05,h:'शाबाश {n}! पत्ते चंगी तरां पीह! असी बह के चा पीने आं!',e:'Shabash {n}! Patte changi taran peeh! Asi beh ke cha peene aan!',u:'👏 شاباش {n}! پتے چنگی طرح پیہ! اسی بہہ کے چا پینے آں!'},
+ {p:1.4,r:1,h:'{n}! {k} वारी हो गया! हाले होर पीह! बस नहीं करनी!',e:'{n}! {k} vaari ho gaya! Haale hor peeh! Bas nahin karni!',u:'🤣 {n}! {k} واری ہو گیا! ہالے ہور پیہ! بس نئیں کرنی!'}]];
 let ac=null,mute=false,U=null;const rude=()=>{if(mute||!ac||ac.state!=='running')return;const t=ac.currentTime,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';f.type='lowpass';f.frequency.value=520;f.Q.value=6;
  for(let i=0;i<26;i++)o.frequency.setValueAtTime(118-i*2.4+Math.random()*34,t+i*.035);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.9,t+.04);for(let i=1;i<9;i++)g.gain.linearRampToValueAtTime(i%2?.35:.85,t+i*.1);g.gain.linearRampToValueAtTime(.001,t+.95);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+1)};
 
+const clr=x=>({p:Math.min(1.3,Math.max(.8,x.p)),r:.8});
+const bell=()=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime;[784,1047,784,1047].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.55,t+i*.16);g.gain.exponentialRampToValueAtTime(.001,t+i*.16+.3);o.connect(g).connect(ac.destination);o.start(t+i*.16);o.stop(t+i*.16+.32)})};
 const S=[['#b85a00','😮‍💨 Dealing team hears',DEAL[0],0],['#14833f','😂 Winning team hears',DEAL[1],0],['#8a5a00','💩 Ganda kot',TROLL[0],1],['#2568d8','🧥 Saada kot',TROLL[1],0]];
 const pick=()=>{const l=speechSynthesis.getVoices();return{l,v:l.find(y=>/^hi/i.test(y.lang))}};
 const info=()=>{const{l,v}=pick();document.getElementById('v').textContent=v?'Voice on this phone: '+v.name:l.length?'⚠️ No Hindi voice on this phone: an English voice will read it':''};
@@ -25,7 +27,7 @@ const f=(t,sn,k)=>t.replace('{n}',()=>sn).replace('{k}',k);
 document.getElementById('a').innerHTML=S.map((g,i)=>`<section style="--c:${g[0]}"><h2>${g[1]}</h2>${g[2].map((x,j)=>`<button data-i="${i}" data-j="${j}"><b>▶️</b><span>${f(x.u,'بھائی جی','۳')}</span></button>`).join('')}</section>`).join('');
 document.getElementById('a').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=S[b.dataset.i],x=g[2][b.dataset.j];document.querySelectorAll('.on').forEach(q=>q.classList.remove('on'));b.classList.add('on');
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
- try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(g[3])rude()}catch{}
- if(!window.speechSynthesis)return;const{l,v}=pick(),en=!v&&l.length>0;U=new SpeechSynthesisUtterance(en?f(x.e,'Bhai ji',3):f(x.h,'भाई जी',3));if(v)U.voice=v;U.lang=v?v.lang:en?'en-GB':'hi-IN';U.pitch=x.p;U.rate=x.r;U.onend=()=>b.classList.remove('on');speechSynthesis.cancel();speechSynthesis.speak(U);info()};
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();bell();if(g[3])setTimeout(rude,650)}catch{}
+ if(!window.speechSynthesis)return;const{l,v}=pick(),en=!v&&l.length>0;U=new SpeechSynthesisUtterance(en?f(x.e,'Bhai ji',3):f(x.h,'भाई जी',3));if(v)U.voice=v;U.lang=v?v.lang:en?'en-GB':'hi-IN';U.pitch=clr(x).p;U.rate=clr(x).r;U.onend=()=>b.classList.remove('on');speechSynthesis.cancel();clearTimeout(window.w);window.w=setTimeout(()=>speechSynthesis.speak(U),g[3]?1700:700);info()};
 if(window.speechSynthesis){info();speechSynthesis.onvoiceschanged=info}
 </script></html>
