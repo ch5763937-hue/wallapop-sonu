@@ -22,10 +22,10 @@ const S=[['#b85a00','😮‍💨 Dealing team hears',DEAL[0],0],['#14833f','😂
 const pick=()=>{const l=speechSynthesis.getVoices();return{l,v:l.find(y=>/^hi/i.test(y.lang))}};
 const info=()=>{const{l,v}=pick();document.getElementById('v').textContent=v?'Voice on this phone: '+v.name:l.length?'⚠️ No Hindi voice on this phone: an English voice will read it':''};
 const f=(t,sn,k)=>t.replace('{n}',()=>sn).replace('{k}',k);
-document.getElementById('a').innerHTML=S.map((g,i)=>`<section style="--c:${g[0]}"><h2>${g[1]}</h2>${g[2].map((x,j)=>`<button data-i="${i}" data-j="${j}"><b>▶️</b><span>${f(x.u,'سونو','۳')}</span></button>`).join('')}</section>`).join('');
+document.getElementById('a').innerHTML=S.map((g,i)=>`<section style="--c:${g[0]}"><h2>${g[1]}</h2>${g[2].map((x,j)=>`<button data-i="${i}" data-j="${j}"><b>▶️</b><span>${f(x.u,'بھائی جی','۳')}</span></button>`).join('')}</section>`).join('');
 document.getElementById('a').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=S[b.dataset.i],x=g[2][b.dataset.j];document.querySelectorAll('.on').forEach(q=>q.classList.remove('on'));b.classList.add('on');
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(g[3])rude()}catch{}
- if(!window.speechSynthesis)return;const{l,v}=pick(),en=!v&&l.length>0;U=new SpeechSynthesisUtterance(en?f(x.e,'Sonu',3):f(x.h,'सोनू',3));if(v)U.voice=v;U.lang=v?v.lang:en?'en-GB':'hi-IN';U.pitch=x.p;U.rate=x.r;U.onend=()=>b.classList.remove('on');speechSynthesis.cancel();speechSynthesis.speak(U);info()};
+ if(!window.speechSynthesis)return;const{l,v}=pick(),en=!v&&l.length>0;U=new SpeechSynthesisUtterance(en?f(x.e,'Bhai ji',3):f(x.h,'भाई जी',3));if(v)U.voice=v;U.lang=v?v.lang:en?'en-GB':'hi-IN';U.pitch=x.p;U.rate=x.r;U.onend=()=>b.classList.remove('on');speechSynthesis.cancel();speechSynthesis.speak(U);info()};
 if(window.speechSynthesis){info();speechSynthesis.onvoiceschanged=info}
 </script></html>
