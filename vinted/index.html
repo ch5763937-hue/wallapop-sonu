@@ -203,11 +203,47 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 [data-c="2"] .k3 .kpi{background:#17161a;border-color:#c9992e;color:#ffd566}[data-c="2"] .k3 .kpi small{color:#fff}
 [data-c="2"] .mon #mprev,[data-c="2"] .mon #mnext,[data-c="2"] .chips button[aria-pressed=true],[data-c="2"] th{background:#8a6200;border-color:#8a6200;color:#fff}
 </style>
+<style>
+/* V12: menú lateral, ocultar secciones e importes */
+.smh:not(.peek){display:none!important}
+.hb #sideb,.hb #eye{width:42px;flex:none;padding:0;font-size:19px}.hb #sideb{background:#ffd566;color:#1f1a0e;border-color:#ffd566}
+.tabs{display:flex}.tabs>button{flex:1 1 0}.tabs>#add{flex:0 0 60px}
+#side{margin:0 auto 0 0;width:min(340px,90vw);max-width:none;height:100%;max-height:none;border-radius:0 24px 24px 0;padding:calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 20px)}
+#side[open]{animation:sidein .2s ease-out}@keyframes sidein{from{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){#side[open]{animation:none}}
+#side .top{display:flex;align-items:center;justify-content:space-between}#side .top h2{font-size:21px;margin:0}#side .top button{width:44px;height:44px;font-size:26px}
+#side h3{font:700 14px var(--body);color:var(--mute);margin:16px 4px 6px}
+.srow{display:flex;align-items:center;background:var(--card);border-radius:14px;margin-top:6px}.srow .go{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:9px 0 9px 10px;min-height:52px;font-weight:700}
+.srow .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none;color:#fff}
+.sw{width:66px;min-height:52px;flex:none;display:grid;place-items:center}.sw i{width:48px;height:28px;border-radius:99px;background:#9a958a;position:relative;transition:background .15s}.sw i::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.sw[aria-checked=true] i{background:#067a52}.sw[aria-checked=true] i::after{left:23px}
+#cols{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#cols button{height:50px;border-radius:14px;border:2px solid #8886;font-size:22px;color:#fff}#cols [aria-checked=true]{outline:3px solid var(--accent);outline-offset:2px}
+.bk{position:sticky;top:-20px;z-index:2;background:var(--bg);margin:-20px -18px 12px;padding:12px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.bk h2{margin:0;font-size:16px}.bk button{flex:none;min-height:46px;padding:8px 16px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;font-size:16px}
+.hb #pdfwa{flex:1.4;background:#128c4a!important;color:#fff!important;border-color:#128c4a!important;font-weight:700}
+:root[data-c=g]{--h:linear-gradient(135deg,#064e3b,#047857 60%,#15803d);--ac:#047857;--pg:#ecf7f1;--k1:#a34e14;--k2:#1d4ed8;--k3:#047857;--hi:#064e3b}
+:root[data-c=b]{--h:linear-gradient(135deg,#0c2461,#1d4ed8 60%,#0369a1);--ac:#1d4ed8;--pg:#ecf2fd;--k1:#c2410c;--k2:#1d4ed8;--k3:#0f766e;--hi:#1e3a8a}
+:root[data-c=p]{--h:linear-gradient(135deg,#4c1d95,#7e22ce 55%,#be185d);--ac:#7c3aed;--pg:#f5f0fd;--k1:#b45309;--k2:#6d28d9;--k3:#be185d;--hi:#4c1d95}
+:root[data-c=w]{--h:#fff;--ac:#334155;--pg:#f1f4f7;--k1:#a34e14;--k2:#1d4ed8;--k3:#047857;--hi:#1f2937}
+:root:is([data-c=g],[data-c=b],[data-c=p],[data-c=w]){--accent:var(--ac);--bg:var(--pg)}
+:root:is([data-c=g],[data-c=b],[data-c=p],[data-c=w])[data-theme=dark]{--accent:color-mix(in srgb,var(--ac) 80%,#fff);--bg:#0b0f16;--card:#171d27;--line:#2c3644}
+@media(prefers-color-scheme:dark){:root:is([data-c=g],[data-c=b],[data-c=p],[data-c=w]):not([data-theme=light]){--accent:color-mix(in srgb,var(--ac) 80%,#fff);--bg:#0b0f16;--card:#171d27;--line:#2c3644}}
+:is([data-c=g],[data-c=b],[data-c=p],[data-c=w]) .hd{background:var(--h)}:is([data-c=g],[data-c=b],[data-c=p],[data-c=w]) :is(.hd #pdf,.ver,.hb #sideb){color:var(--hi);background:#fff;border-color:#fff}
+:is([data-c=g],[data-c=b],[data-c=p],[data-c=w]) .k3 .kpi{color:#fff;border-color:transparent}:is([data-c=g],[data-c=b],[data-c=p],[data-c=w]) .k3 .kpi:nth-child(1){background:var(--k1)}:is([data-c=g],[data-c=b],[data-c=p],[data-c=w]) .k3 .kpi:nth-child(2){background:var(--k2)}:is([data-c=g],[data-c=b],[data-c=p],[data-c=w]) .k3 .kpi:nth-child(3){background:var(--k3)}
+:is([data-c=g],[data-c=b],[data-c=p],[data-c=w]) :is(.mon #mprev,.mon #mnext,.chips button[aria-pressed=true],th){background:var(--ac);border-color:var(--ac);color:#fff}
+[data-c=w] .hd{color:#1f2937;border:1.5px solid #cbd5e1}[data-c=w] .hd #langs button{color:#1f2937!important;border-color:#94a3b8!important;background:#fff!important}[data-c=w] .hd #langs [aria-pressed=true]{background:#334155!important;color:#fff!important}
+[data-c=w] .hd .ver{background:#334155;color:#fff}[data-c=w] .hb button,[data-c=w] .hd #theme{background:#e8edf2;color:#1f2937;border-color:#cbd5e1}[data-c=w] .hd .hb :is(#sideb,#pdf){background:#334155;color:#fff;border-color:#334155}
+body.noamt :is(.k3 b,.kst b,.kpi b,#home .price,#stock .price,#credit .price,#wallet .price,#credit .meta,#slist .meta,#cdue,#wbal,#tot,#lg,#lp,#list td.bu,#list td.se,#list td.be,tfoot td:not(:first-child),#months td:not(:first-child)){filter:blur(9px);user-select:none}
+</style>
+<dialog id="side"><div class="top"><h2>Menú</h2><button type="button" id="sidex" aria-label="Cerrar">×</button></div>
+<div class="srow"><button type="button" class="go" id="amtgo"><span class="ic" style="background:#0d1326">🙈</span><span>Ocultar importes</span></button><button type="button" class="sw" id="amtsw" role="switch" aria-label="Ocultar importes"><i></i></button></div>
+<h3>Color</h3><div id="cols"></div>
+<p class="meta" style="margin:12px 4px 0"><span>Toca el nombre para abrir. Usa el botón para mostrar u ocultar.</span> <span>No se borra nada.</span></p>
+<h3 id="soffh">Informes: solo en este menú</h3><div id="soff"></div><h3>En el panel</h3><div id="son"></div>
+<button type="button" class="btn" id="sall">Mostrar todo</button></dialog>
 <main>
 <header class="hd">
-<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V11</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V12</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
-<div class="hb"><button id="theme" type="button"></button><button type="button" id="pdf">🖨️ PDF</button><button id="hist" type="button">Historial</button></div>
+<div class="hb"><button type="button" id="sideb" aria-label="Menú">☰</button><button type="button" id="eye" aria-label="Ocultar importes">👁</button><button id="theme" type="button"></button><button id="hist" type="button">Historial</button></div>
+<div class="hb"><button type="button" id="pdf">🖨️ PDF</button><button type="button" id="pdfwa">📲 PDF WhatsApp</button></div>
 </header>
 <p id="pmsg" role="status" class="meta" style="text-align:center;margin:0 0 8px" hidden></p>
 <section id="home">
@@ -324,7 +360,7 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 <label>Nombre<input id="ln" required></label><label>Dirección<input id="la"></label><label>Teléfono<input id="lp2" type="tel"></label>
 <p id="lerr" role="alert" style="color:var(--bad);margin:0"></p>
 <button class="btn pri">Guardar cliente</button><button type="button" class="btn" id="lx">Cancelar</button><button type="button" class="btn bad" id="ldel">Eliminar cliente</button></form></dialog>
-<dialog id="hd"><h2>Historial de movimientos</h2><p id="herr" role="alert" style="color:var(--bad);margin:0 0 8px"></p><div id="hl"></div><button type="button" class="btn" id="hx">Cerrar</button></dialog>
+<dialog id="hd"><div class="bk"><button type="button" onclick="this.closest('dialog').close()">⬅ Volver</button><h2>Historial de movimientos</h2></div><p id="herr" role="alert" style="color:var(--bad);margin:0 0 8px"></p><div id="hl"></div><button type="button" class="btn" id="hx">Cerrar</button></dialog>
 <style>
 #pd{padding:0}#pd .phead{display:flex;justify-content:space-between;align-items:center;padding:18px;color:#fff;background:linear-gradient(90deg,#2e9e6a,#3248c6)}
 #pd .phead h2{margin:0;font-size:19px;color:#fff}#px{background:none;border:0;color:#fff;font-size:28px;line-height:1;padding:0 4px}
@@ -692,7 +728,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V11',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V12',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -714,7 +750,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V11',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V12',14,y);
   return doc.output('blob');
 }
 const say=t=>{$('pmsg').textContent=t;$('pmsg').hidden=!t};
@@ -760,7 +796,7 @@ function mark(cls,list){for(const e of list)if(e)e.classList.add(cls)}
 const q1=s=>document.querySelector(s),up=(id,s)=>$(id)&&$(id).closest(s||'div');
 async function roleSetup(db){
   const months=[$('months'),$('months').previousElementSibling];
-  mark('adm',[$('hist'),$('pdf'),$('csv'),$('backup'),$('bkmsg'),up('share','.box'),$('del'),$('ret'),$('sdel'),$('cdel'),$('ldel'),q1('[data-v=wallet]'),$('wallet'),$('wkbox')]);
+  mark('adm',[$('hist'),$('pdf'),$('pdfwa'),$('csv'),$('backup'),$('bkmsg'),up('share','.box'),$('del'),$('ret'),$('sdel'),$('cdel'),$('ldel'),q1('[data-v=wallet]'),$('wallet'),$('wkbox')]);
   mark('totx',[up('buy'),up('sell'),up('gain'),up('got'),up('pend'),up('tot','.box'),up('ring','.box'),up('rb','.box'),q1('tfoot'),...months]);
   mark('buyx',[up('buy'),up('gain'),up('rb'),q1('th.or'),q1('th.gn'),$('fb'),$('fg'),up('mg','.cap'),q1('.track.bm'),$('pb').closest('label'),$('sb').closest('label'),q1('#order [value=gain]'),...months]);
   mark('stx',[q1('[data-v=stock]'),$('pick')]);
@@ -950,6 +986,60 @@ $('dlg').addEventListener('close',()=>{box.hidden=true});$('dlg').addEventListen
 });
 </script>
 <script>
+// V12: menú lateral. Se guarda en este teléfono; ocultar no borra datos.
+{const HK='sm359v_hide',AK='sm359v_noamt';
+const box=i=>$(i).closest('.box'),tab=v=>document.querySelector('.tabs [data-v='+v+']');
+// clave, icono, color, nombre, elementos, pestaña, visible para el trabajador
+const S=[['doc','📄','#5b4409','Datos del informe',()=>[document.querySelector('.doc')]],
+['pend','⏳','#b3261e','Pendientes: días',()=>[$('pbox')],0,1],
+['prog','📊','#067a52','Progreso de cobros',()=>[box('tot')]],
+['dist','🍩','#7c3aed','Gráfico de ingresos',()=>[box('ring')]],
+['list','📋','#2a4cd0','Lista de ventas',()=>[box('q'),document.querySelector('.tbox')],0,1],
+['res','🧮','#a34e14','Resumen total',()=>[box('rb')]],
+['mes','📅','#be185d','Resumen por mes',()=>[$('months').previousElementSibling,$('months')]],
+['link','🔗','#0369a1','Enlace para otro teléfono',()=>[box('share')]],
+['back','💾','#0f766e','Copia de seguridad',()=>[$('backup'),$('bkmsg')]],
+['wk','👷','#4b5563','Trabajador',()=>[$('preview'),$('wkhist'),$('wkbox')]],
+['stock','📦','#2a4cd0','Stock',()=>[tab('stock')],'stock',1],
+['credit','🤝','#a34e14','Crédito',()=>[tab('credit')],'credit',1],
+['wallet','👛','#007782','Wallet',()=>[tab('wallet')],'wallet']];
+let hid=new Set(['doc','prog','dist','res','wk']),no=false;
+try{const v=localStorage.getItem(HK);if(v)hid=new Set(JSON.parse(v));no=localStorage.getItem(AK)==='1'}catch(e){}
+const keep=()=>{try{localStorage.setItem(HK,JSON.stringify([...hid]));localStorage.setItem(AK,no?'1':'0')}catch(e){}};
+const apply=()=>{for(const x of S)for(const n of x[4]()){n.classList.toggle('smh',hid.has(x[0]));n.classList.remove('peek')}
+  document.body.classList.toggle('noamt',no);$('amtsw').setAttribute('aria-checked',no);$('eye').textContent=no?'🙈':'👁'};
+const paint=()=>{const mine=S.filter(x=>!isWorker()||(x[6]&&!(x[0]==='stock'&&document.body.classList.contains('nostock'))&&!(x[0]==='credit'&&document.body.classList.contains('nocredit'))));
+  const row=x=>{const d=el('div','srow'),g=el('button','go'),i=el('span','ic',x[1]),w=el('button','sw'),on=!hid.has(x[0]);g.type=w.type='button';i.style.background=x[2];g.append(i,el('span','',x[3]));
+    w.setAttribute('role','switch');w.setAttribute('aria-checked',on);w.setAttribute('aria-label',x[3]);w.append(el('i'));
+    w.onclick=()=>{on?hid.add(x[0]):hid.delete(x[0]);if(on&&x[5]&&view===x[5])tab('home').click();keep();apply();paint()};
+    g.onclick=()=>{$('side').close();tab(x[5]||'home').click();if(x[5])return;const n=x[4]();n.forEach(e=>e.classList.add('peek'));setTimeout(()=>(n.find(e=>e.offsetParent)||n[0]).scrollIntoView({behavior:'smooth',block:'start'}),60)};
+    d.append(g,w);return d};
+  $('son').replaceChildren(...mine.filter(x=>!hid.has(x[0])).map(row));$('soff').replaceChildren(...mine.filter(x=>hid.has(x[0])).map(row));$('soffh').hidden=$('sall').hidden=!mine.some(x=>hid.has(x[0]))};
+const amt=()=>{no=!no;keep();apply()};
+$('sideb').onclick=()=>{apply();paint();$('side').showModal();$('side').scrollTop=0};$('sidex').onclick=()=>$('side').close();
+$('side').onclick=e=>{if(e.target===$('side')&&e.clientX>$('side').getBoundingClientRect().right)$('side').close()};
+$('eye').onclick=$('amtgo').onclick=$('amtsw').onclick=amt;$('sall').onclick=()=>{hid.clear();keep();apply();paint()};
+apply();
+// color
+const CK='sm359v_color',C=[['2','🟡','Oro','linear-gradient(135deg,#0b0b0d,#8a6200)'],['g','🟢','Verde','#047857'],['b','🔵','Azul','#1d4ed8'],['w','⚪','Blanco','#fff'],['p','🟣','Morado','linear-gradient(135deg,#4c1d95,#be185d)']];
+const setc=c=>{document.documentElement.dataset.c=c;$('cols').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===c))};
+$('cols').append(...C.map(([k,i,n,g])=>{const b=el('button','',i);b.type='button';b.dataset.k=k;b.setAttribute('role','radio');b.setAttribute('aria-label',n);b.style.background=g;b.onclick=()=>{setc(k);try{localStorage.setItem(CK,k)}catch(e){}};return b}));
+let c0='2';try{c0=localStorage.getItem(CK)||'2'}catch(e){}setc(C.some(x=>x[0]===c0)?c0:'2');
+// PDF directo: en el móvil abre la hoja de compartir con el PDF ya adjunto
+$('pdfwa').onclick=async()=>{
+  if(!col||!rows.length){say('Las ventas todavía se están cargando. Espera un momento.');return}
+  if(!window.jspdf){say('No se pudo cargar el creador de PDF. Cierra y vuelve a abrir el panel.');return}
+  say('Preparando PDF para WhatsApp…');
+  try{
+    const name='Sants-Mobil-359-Vinted-'+today()+'.pdf',blob=report(),file=new File([blob],name,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){say('Elige WhatsApp en la lista.');
+      try{await navigator.share({files:[file]});say('')}catch(e){if(e.name!=='AbortError')throw e;say('')}return}
+    const dl=await window.claude.use('downloads');await dl.save({filename:name,data:blob});say('PDF guardado. Adjúntalo en WhatsApp.');
+    window.open('https://wa.me/?text='+encodeURIComponent('SANTS MOBIL 359 · Informe de Vinted '+day(today())),'_blank','noopener')}
+  catch(e){say('No se ha guardado el PDF. Inténtalo otra vez.')}};
+}
+</script>
+<script>
 addEventListener('DOMContentLoaded',()=>{
 const D=`SANTS MOBIL 359|SANTS MOBIL 359|SANTS MOBIL 359
 Cargando…|Loading…|لوڈ ہو رہا ہے…
@@ -1020,6 +1110,27 @@ El enlace no lleva la contraseña.|The link has no password.|لنک میں پا�
 🔐 Activar Face ID|🔐 Turn on Face ID|🔐 Face ID آن کریں
 ❌ Quitar Face ID|❌ Turn off Face ID|❌ Face ID بند کریں
 🏷️ Escribe el modelo o el código|🏷️ Type the model or code|🏷️ ماڈل یا کوڈ لکھیں
+Menú|Menu|مینو
+Ocultar importes|Hide amounts|رقم چھپائیں
+En el panel|On the panel|پینل پر
+Informes: solo en este menú|Reports: only in this menu|رپورٹ: صرف اس مینو میں
+⬅ Volver|⬅ Back|⬅ واپس
+Color|Colour|رنگ
+Preparando PDF para WhatsApp…|Preparing PDF for WhatsApp…|واٹس ایپ کے لیے PDF بن رہی ہے…
+Elige WhatsApp en la lista.|Choose WhatsApp in the list.|لسٹ میں سے واٹس ایپ چنیں۔
+PDF guardado. Adjúntalo en WhatsApp.|PDF saved. Attach it in WhatsApp.|PDF محفوظ ہو گئی، واٹس ایپ میں لگا دیں۔
+Toca el nombre para abrir. Usa el botón para mostrar u ocultar.|Tap a name to open it. Use the switch to show or hide it.|کھولنے کے لیے نام دبائیں۔ چھپانے یا دکھانے کے لیے بٹن دبائیں۔
+No se borra nada.|Nothing is deleted.|کچھ ڈیلیٹ نہیں ہوتا۔
+Mostrar todo|Show everything|سب دکھائیں
+Datos del informe|Report details|رپورٹ کی تفصیل
+Pendientes: días|Pending: days|باقی: کتنے دن
+Progreso de cobros|Payments progress|وصولی کی پٹی
+Gráfico de ingresos|Income chart|آمدنی کا چارٹ
+Lista de ventas|Sales list|فروخت کی لسٹ
+Resumen por mes|Monthly summary|ماہانہ خلاصہ
+Enlace para otro teléfono|Link for another phone|دوسرے فون کا لنک
+Copia de seguridad|Backup|بیک اپ
+Trabajador|Worker|ورکر
 Actualizar Estado de Pago|Update payment status|ادائیگی کا سٹیٹس
 Importe de venta:|Sale amount:|فروخت رقم:
 Estado del ingreso|Payment status|سٹیٹس
