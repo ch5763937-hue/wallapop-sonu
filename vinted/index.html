@@ -302,6 +302,17 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 .dw{display:block;font-size:14px;color:var(--mute)}.dw.hot{color:#c2410c}#tklist .row.old{border:2px solid #b3261e;border-radius:16px;padding:12px 10px}#tklist .price{white-space:nowrap}
 .tkb .back,.tkb .pay{grid-column:auto;min-height:46px;font-size:14px}.tkb .full{grid-column:1/-1}.tkb .pay{background:none;border:2px solid #067a52;color:#067a52}:root[data-theme=dark] .tkb .pay{color:#5fd3a4;border-color:#5fd3a4}
 </style>
+<style>
+/* V19: estados del envío */
+.stg{grid-template-columns:repeat(6,1fr)}.stg span i{font-size:22px}.stg .cur i{transform:scale(1.25)}
+.stg .now{grid-column:1/-1;background:#0369a1;color:#fff;border-radius:12px;padding:10px 12px;font-size:15px;text-align:center;margin-top:4px;line-height:1.35}.stg .now.wait{background:#c2410c}.stg .now.bad{background:#b3261e}
+.al.wt{background:#c2410c}.al.wt .lr .d{color:#c2410c}
+#stl{margin:12px 0 4px;position:relative}.sti{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;text-align:left;padding:6px 10px;border-radius:14px;position:relative;border:2px solid transparent}.sti .cir{width:32px;height:32px;border-radius:50%;border:2.5px solid #9aa5ad;display:grid;place-items:center;font-weight:700;flex:none;background:var(--bg);color:#067a52;z-index:1}.sti:not(.bad)+.sti:not(.bad)::before{content:'';position:absolute;left:24px;top:-24px;height:44px;width:3px;background:var(--line)}
+.sti.done .cir{border-color:#067a52}.sti.sel{border-color:#067a52;background:var(--card)}.sti.sel .cir{background:#067a52;border-color:#067a52;color:#fff}.sti.sel:not(.bad)::before,.sti.done::before{background:#067a52!important}.sti .tx b{display:block;font-size:16.5px}.sti .tx small{color:var(--mute);font-size:13px}
+.sti.bad{margin-top:10px;border-color:#b3261e55}.sti.bad .tx b{color:#b3261e}:root[data-theme=dark] .sti.bad .tx b{color:#ff9a90}.sti.bad.sel{border-color:#b3261e}.sti.bad.sel .cir{background:#b3261e;border-color:#b3261e;color:#fff}
+#ste:not(:empty){background:#b3261e;color:#fff;border-radius:12px;padding:11px 12px;margin:8px 0;font-weight:700}
+</style>
+<dialog id="stdlg"><form id="stf"><h2>🔄 Cambiar estado</h2><div class="who"><span id="stp"></span><b class="raw" id="stn"></b></div><div id="stl"></div><label id="stdl">Fecha<input id="std" type="date" required></label><div id="ste" role="alert"></div><button class="btn pri">Guardar estado</button><button type="button" class="btn" id="stx">Cancelar</button></form></dialog>
 <dialog id="tkd"><form id="tkf"><h2>📦 Código de seguimiento</h2><div class="who"><span id="tkp"></span><b class="raw" id="tkn"></b></div><p class="meta">Pega aquí el código o el enlace que te da Vinted.</p>
 <span class="tkin"><input id="tki" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="300" aria-label="Código"><button type="button" class="paste" data-for="tki">📋 Pegar</button></span>
 <div class="two" style="margin-top:10px"><label>Fecha de envío<input id="tks" type="date" required></label><label id="tkal">Fecha de llegada<input id="tka" type="date"></label></div><div id="tke" role="alert"></div>
@@ -309,7 +320,7 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 <button class="btn pri" id="tksave">Guardar código</button><button type="button" class="btn bad" id="tkdel">Quitar código</button><button type="button" class="btn" id="tkx">Cancelar</button></form></dialog>
 <main>
 <header class="hd">
-<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V18</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V19</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button type="button" id="sideb" aria-label="Menú">☰</button><button type="button" id="eye" aria-label="Ocultar importes">👁</button><button id="theme" type="button"></button><button type="button" id="helpb" aria-label="Ayuda">❓</button><button id="hist" type="button">Historial</button></div>
 <div class="hb"><button type="button" id="pdf">🖨️ PDF</button><button type="button" id="pdfwa">📲 PDF WhatsApp</button></div>
@@ -803,7 +814,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V18',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V19',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -825,7 +836,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V18',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V19',14,y);
   return doc.output('blob');
 }
 const say=t=>{for(const i of ['pmsg','repmsg']){$(i).textContent=t;$(i).hidden=!t}};
@@ -1205,47 +1216,57 @@ const hb=$('helpb').onclick;$('helpb').onclick=()=>{open();hb()};$('help').addEv
 $('askf').onsubmit=e=>{e.preventDefault();const v=$('askq').value;$('askq').value='';go(v)};window.smAsk=reply}
 </script>
 <script>
-// V16: seguimiento. trk = código o enlace, sent = enviado, arr = entregado, vin = dinero visto en Vinted
+// Seguimiento. trk = código o enlace; fechas: sent = enviado, trn = en camino, pick = listo para recoger, arr = recibido por el cliente, vin = dinero en Vinted, prob = problema o devolución
 const tkLang=()=>{try{return localStorage.getItem('sm359v_lang')||'es'}catch(e){return 'es'}},tkL=(es,en,ur)=>({es,en,ur})[tkLang()];
 const tkDays=d=>Math.max(0,Math.round((Date.parse(today())-Date.parse(d))/864e5)),WAIT=4;
 const tkClean=v=>{v=String(v||'').trim();const u=v.match(/https:\/\/\S+/i);if(u){try{return new URL(u[0]).href}catch(e){return ''}}return v.toUpperCase().replace(/[^A-Z0-9-]/g,'')};
 const tkUrl=t=>/^https:\/\//i.test(t)?t:'https://t.17track.net/en#nums='+encodeURIComponent(t);
 const tkShow=t=>{if(!/^https:/i.test(t))return t;try{return '🔗 '+new URL(t).hostname}catch(e){return '🔗'}};
 const tkOpen=()=>rows.filter(x=>x.trk&&!x.paid).sort((a,b)=>(a.sent||a.date).localeCompare(b.sent||b.date));
-const tkStage=x=>x.vin?tkL('dinero en Vinted','money in Vinted','پیسے Vinted میں'):x.arr?tkL('entregado','delivered','پہنچ گیا'):tkL('en camino','on the way','راستے میں')+' '+tkDays(x.sent||x.date)+tkL(' días',' days',' دن');
+const TKS=[['sent','📦','Enviado','Sent','بھیج دیا'],['trn','🚚','En camino','In transit','راستے میں'],['pick','🏪','Listo para recoger','Ready for pickup','کلائنٹ نے لینا ہے'],['arr','✅','Recibido por el cliente','Client has it','کلائنٹ نے لے لیا'],['vin','💰','Dinero en Vinted','Money in Vinted','پیسے Vinted میں'],['bank','🏦','Dinero en el banco','Money in bank','پیسے بینک میں']];
+const tkAt=x=>{for(let i=4;i>0;i--)if(x[TKS[i][0]])return i;return 0};
+const tkName=i=>tkL(TKS[i][2],TKS[i][3],TKS[i][4]),tkProb=()=>tkL('Problema o devolución','Problem or return','مسئلہ یا واپسی');
+const tkKeep=x=>Object.fromEntries(['trn','pick','arr','vin','prob'].filter(k=>x[k]).map(k=>[k,x[k]]));
+const tkStage=x=>{const i=tkAt(x),d=x.prob||x[TKS[i][0]]||x.date,n=tkDays(d);return (x.prob?'⚠️ '+tkProb():TKS[i][1]+' '+tkName(i))+' · '+day(d).slice(0,5)+(n?' · '+n+tkL(n===1?' día':' días',n===1?' day':' days',' دن'):'')};
 // al guardar la venta se conservan los datos del envío
 const tkDup=(t,id)=>{const k=v=>/^https:/i.test(v)?v:v.replace(/-/g,'');return rows.find(x=>x.trk&&x.id!==id&&k(x.trk)===k(t))};
 const tkDupMsg=x=>'⛔ '+tkL('Este código ya está en ','This code is already on ','یہ کوڈ پہلے سے اس پر لگا ہے: ')+x.code+' · '+x.name;
-function tkForm(old){const t=tkClean($('trk').value),o=old||{};if(!t)return{};return t===o.trk?{trk:t,sent:o.sent||today(),...(o.arr?{arr:o.arr}:{}),...(o.vin?{vin:o.vin}:{})}:{trk:t,sent:today()}}
-{const raw=(t,c)=>el('b','raw'+(c?' '+c:''),t),strip=x=>{const {trk,sent,arr,vin,...o}=data(x);return o};
+function tkForm(old){const t=tkClean($('trk').value),o=old||{};if(!t)return{};return t===o.trk?{trk:t,sent:o.sent||today(),...tkKeep(o)}:{trk:t,sent:today()}}
+{const raw=(t,c)=>el('b','raw'+(c?' '+c:''),t),strip=x=>{const {trk,sent,trn,pick,arr,vin,prob,...o}=data(x);return o};
 const put=async(x,d,m)=>{try{await col.doc(x.id).set(d);$('tkmsg').textContent=m;return true}catch(e){$('tkmsg').textContent=tkL('No se pudo guardar. Inténtalo otra vez.','Could not save. Try again.','محفوظ نہیں ہوا، دوبارہ کوشش کریں۔');return false}};
 let cur=null,sure=false;const fail=(t,rw)=>{$('tke').replaceChildren(rw?raw(t):el('span','',t))};
 const ask=on=>{$('tkc').hidden=!on;$('tksave').hidden=on;$('tkdel').hidden=on||!cur.trk};
-const edit=x=>{cur=x;sure=false;$('tkn').textContent=x.code+' · '+x.name;$('tkp').replaceChildren(pic(x.name));$('tki').value=x.trk||'';$('tks').value=x.sent||today();$('tks').max=$('tka').max=today();$('tka').value=x.arr||'';$('tkal').hidden=!x.arr;$('tke').replaceChildren();ask(false);$('tkd').showModal()};
+const edit=x=>{cur=x;sure=false;$('tkn').textContent=x.code+' · '+x.name;$('tkp').replaceChildren(pic(x.name));$('tki').value=x.trk||'';$('tks').value=x.sent||today();$('tks').max=$('tka').max=today();$('tka').value=x.arr||'';$('tkal').hidden=true;$('tke').replaceChildren();ask(false);$('tkd').showModal()};
 $('tkx').onclick=()=>$('tkd').close();$('tkno').onclick=()=>{ask(false);$('tki').focus()};$('tkyes').onclick=()=>{sure=true;$('tkf').requestSubmit()};$('tki').oninput=()=>{$('tke').replaceChildren();sure=false};
 $('tkf').onsubmit=async e=>{e.preventDefault();const t=tkClean($('tki').value);if(!t){fail('Escribe el código.');return}
   const u=tkDup(t,cur.id);if(u){sure=false;ask(false);fail(tkDupMsg(u),1);return}
   const sent=$('tks').value||today(),arr=cur.arr?$('tka').value:'';if(arr&&arr<sent){sure=false;ask(false);fail('La llegada no puede ser antes del envío.');return}
   if(t!==cur.trk&&!sure){$('tkcc').textContent=tkShow(t);$('tkcn').textContent=cur.code+' · '+cur.name;ask(true);$('tkc').scrollIntoView({block:'center'});return}
-  sure=false;const same=t===cur.trk;if(await put(cur,{...strip(cur),trk:t,sent,...(same&&arr?{arr}:{}),...(same&&arr&&cur.vin?{vin:cur.vin}:{})},'✅ '+cur.code))$('tkd').close();else{ask(false);fail('No se pudo guardar. Inténtalo otra vez.')}};
+  sure=false;const same=t===cur.trk;if(await put(cur,{...strip(cur),trk:t,sent,...(same?tkKeep(cur):{})},'✅ '+cur.code))$('tkd').close();else{ask(false);fail('No se pudo guardar. Inténtalo otra vez.')}};
 $('dlg').addEventListener('submit',e=>{if(e.target!==$('form'))return;const t=tkClean($('trk').value),u=t&&tkDup(t,editing&&editing.id);if(u){e.preventDefault();e.stopImmediatePropagation();$('err').textContent=tkDupMsg(u);$('trk').focus()}},true);
 $('tkdel').onclick=async()=>{if(await put(cur,strip(cur),''))$('tkd').close()};
 document.querySelectorAll('.paste').forEach(b=>b.onclick=async()=>{const i=$(b.dataset.for);try{const t=await navigator.clipboard.readText();if(!t)throw 0;i.value=tkClean(t)}catch(e){i.focus();(b.dataset.for==='tki'?$('tke'):$('err')).textContent='Mantén pulsado el cuadro y elige Pegar.'}});
-const btns=x=>{const d=el('div','tkb'),a=el('a','w');a.href=tkUrl(x.trk);a.target='_blank';a.rel='noopener noreferrer';a.append(raw(tkL('📍 ¿Dónde está?','📍 Where is it?','📍 کہاں ہے؟')));d.append(a);
-  const b=el('button',x.arr&&!x.vin?'y':'g');b.type='button';
-  const twice=(label,f)=>{let ok=false,tm;b.append(raw(label));b.onclick=()=>{if(!ok){ok=true;b.replaceChildren(raw(tkL('¿Seguro? Toca otra vez','Sure? Tap again','پکا؟ دوبارہ دبائیں')));b.classList.add('ask');tm=setTimeout(()=>{ok=false;b.classList.remove('ask');b.replaceChildren(raw(label))},4000);return}clearTimeout(tm);b.disabled=true;f()}};
-  if(!x.arr){twice(tkL('✅ Ha llegado','✅ It arrived','✅ پہنچ گیا'),()=>{put(x,{...data(x),arr:today()},'✅ '+x.code).then(k=>{if(!k)paint()})})}
-  else if(!x.vin){twice(tkL('💰 Ya está en Vinted','💰 It is in Vinted','💰 Vinted میں آ گئے'),()=>{put(x,{...data(x),vin:today()},'💰 '+x.code).then(k=>{if(!k)paint()})})}
-  else{b.append(raw(tkL('🏦 Cobrado en banco','🏦 Paid in bank','🏦 بینک میں آ گئے')));b.onclick=()=>pay_(x)}
-  d.append(b);
-  if(!x.vin){const p=el('button','pay'+(x.arr?'':' full'));p.type='button';p.append(raw(tkL('🏦 Ya cobrado','🏦 Already paid','🏦 پیسے مل گئے')));p.onclick=()=>pay_(x);d.append(p)}
-  if(x.arr){const u=el('button','back'+(x.vin?' full':''));u.type='button';u.append(raw('↩ '+(x.vin?tkL('Quitar 💰 (error)','Remove 💰 (mistake)','غلطی: 💰 ہٹائیں'):tkL('Quitar ✅ (error)','Remove ✅ (mistake)','غلطی: ✅ ہٹائیں'))));
-    u.onclick=()=>{u.disabled=true;const c=data(x);if(c.vin)delete c.vin;else delete c.arr;put(x,c,'↩ '+x.code).then(k=>{if(!k)u.disabled=false})};d.append(u)}
-  return d};
+// cambiar estado: lista como la de Vinted, hacia delante o hacia atrás
+let sx=null,sk='';
+const stPaint=()=>{const at=TKS.findIndex(t=>t[0]===sk);
+  $('stl').replaceChildren(...TKS.map((t,i)=>{const b=el('button','sti'+(sk===t[0]?' sel':'')+(at>=0&&i<at?' done':''));b.type='button';b.setAttribute('aria-pressed',sk===t[0]);const c=el('span','cir',at>=0&&i<=at?'✓':''),w=el('span','tx');w.append(raw(t[1]+' '+tkName(i)));const dt=t[0]==='sent'?(sx.sent||sx.date):sx[t[0]];if(dt)w.append(el('small','',day(dt)));b.append(c,w);b.onclick=()=>{sk=t[0];stDate();stPaint()};return b}));
+  const p=el('button','sti bad'+(sk==='prob'?' sel':''));p.type='button';p.setAttribute('aria-pressed',sk==='prob');const w=el('span','tx');w.append(raw('⚠️ '+tkProb()));if(sx.prob)w.append(el('small','',day(sx.prob)));p.append(el('span','cir',sk==='prob'?'!':''),w);p.onclick=()=>{sk='prob';stDate();stPaint()};$('stl').append(p);
+  $('stdl').hidden=sk==='bank';$('ste').textContent=''};
+const stDate=()=>{$('std').value=(sk==='sent'?sx.sent:sx[sk])||today()};
+const status=x=>{sx=x;sk=x.prob?'prob':TKS[tkAt(x)][0];$('stn').textContent=x.code+' · '+x.name;$('stp').replaceChildren(pic(x.name));$('std').max=today();stDate();stPaint();$('stdlg').showModal();$('stdlg').scrollTop=0};
+$('stx').onclick=()=>$('stdlg').close();
+$('stf').onsubmit=async e=>{e.preventDefault();const x=sx;if(sk==='bank'){$('stdlg').close();pay_(x);return}
+  const v=$('std').value||today(),d=data(x);if(!d.sent)d.sent=x.date;
+  if(sk==='prob')d.prob=v;else{const i=TKS.findIndex(t=>t[0]===sk);if(i>0&&v<d.sent){$('ste').textContent='La fecha no puede ser antes del envío.';return}
+    delete d.prob;for(const t of TKS.slice(i+1))delete d[t[0]];d[sk]=v}
+  if(await put(x,d,'✅ '+x.code))$('stdlg').close();else $('ste').textContent='No se pudo guardar. Inténtalo otra vez.'};
+const btns=x=>{const d=el('div','tkb'),a=el('a','w');a.href=tkUrl(x.trk);a.target='_blank';a.rel='noopener noreferrer';a.append(raw(tkL('📍 ¿Dónde está?','📍 Where is it?','📍 کہاں ہے؟')));
+  const b=el('button','g');b.type='button';b.append(raw(tkL('🔄 Cambiar estado','🔄 Change status','🔄 اسٹیٹس بدلیں')));b.onclick=()=>status(x);
+  const p=el('button','pay full');p.type='button';p.append(raw(tkL('🏦 Ya cobrado','🏦 Already paid','🏦 پیسے مل گئے')));p.onclick=()=>pay_(x);d.append(a,b,p);return d};
 const paint=()=>{const a=tkOpen();$('trkbox').hidden=!a.length;
   $('tklist').replaceChildren(...a.map(x=>{const d=el('div','row'),h=el('div','line'),l=el('div'),g=el('div','stg');l.style.flex='1';l.append(el('div','name',x.code+'  '+x.name));
     const c=el('button','tkc',tkShow(x.trk)+'  ✏️');c.type='button';c.onclick=()=>edit(x);l.append(c);const w=tkDays(x.date),dw=raw(w+tkL(w===1?' día esperando':' días esperando',w===1?' day waiting':' days waiting',' دن سے انتظار'),'dw'+(w>=10?' hot':''));l.append(dw);h.append(pic(x.name),l,el('div','price',eur(x.sell)));if(w>=10)d.classList.add('old');
-    for(const [i,t,on] of [['📦',tkL('Enviado','Sent','بھیجا')+' '+day(x.sent||x.date).slice(0,5),1],['✅',tkL('Llegó','Arrived','پہنچا')+(x.arr?' '+day(x.arr).slice(0,5):''),x.arr],['💰','Vinted'+(x.vin?' '+day(x.vin).slice(0,5):''),x.vin],['🏦',tkL('Banco','Bank','بینک'),0]]){const s=el('span',on?'on':'');s.append(el('i','',i),raw(t));g.append(s)}
+    const at=tkAt(x);TKS.forEach((t,i)=>{const s=el('span',i<=at?'on'+(i===at?' cur':''):'');s.append(el('i','',t[1]));g.append(s)});const now=el('div','now'+(x.prob?' bad':at===2?' wait':''));now.append(raw(tkStage(x)));g.append(now);
     d.append(h,g,btns(x));return d}));
   // en Pendientes: añadir código a las ventas que no lo tienen
   const pend=rows.filter(x=>!x.paid).sort((a,b)=>a.date.localeCompare(b.date));
@@ -1255,13 +1276,15 @@ const op=open_;open_=x=>{op(x);$('trk').value=x&&x.trk||''};
 document.addEventListener('click',e=>{if(e.target.closest('#langs'))setTimeout(render)});
 // avisos arriba: dinero que ya debería estar en Vinted y activar Face ID
 let can=false;bioCan().then(v=>{can=v&&!window.smPreview;if(can&&rows.length)smAlerts()});
-window.smTop=()=>{const out=[],due=tkOpen().filter(x=>x.arr&&!x.vin&&tkDays(x.arr)>=WAIT);
+window.smTop=()=>{const out=[],due=tkOpen().filter(x=>x.arr&&!x.vin&&!x.prob&&tkDays(x.arr)>=WAIT),wait=tkOpen().filter(x=>!x.prob&&tkAt(x)===2&&tkDays(x.pick)>=3);
   let skip=false;try{skip=localStorage.getItem('sm359v_bioskip')==='1'}catch(e){}
   if(can&&!bioGet()&&!skip){const a=el('div','al fid'),b=el('button',''),c=el('button','x','×');b.type=c.type='button';c.setAttribute('aria-label','Cerrar');b.append(raw(tkL('Activar','Turn on','آن کریں')));
     b.onclick=async()=>{await $('biob').onclick();smAlerts();if(bioGet())say('✅ Face ID')};c.onclick=()=>{try{localStorage.setItem('sm359v_bioskip','1')}catch(e){}a.remove()};a.append(raw('🙂 '+tkL('Entra con Face ID','Enter with Face ID','Face ID سے کھولیں')),b,c);out.push(a)}
   if(due.length){const a=el('div','al vin'),h=raw('💰 '+tkL('Mira en Vinted: el dinero ya debería estar','Check Vinted: the money should be there','Vinted میں دیکھیں: پیسے آ جانے چاہئیں'),'hd1');a.append(h);
     for(const x of due.slice(0,5)){const b=el('button','lr');b.type='button';b.append(raw(x.code+' '+x.name,'n'),raw(tkL('llegó hace ','arrived ','پہنچے ')+tkDays(x.arr)+tkL(' días',' days ago',' دن ہوئے'),'d'),raw(eur(x.sell),'e'));b.onclick=()=>{$('trkbox').classList.add('peek');$('trkbox').scrollIntoView({behavior:'smooth',block:'start'})};a.append(b)}
     out.push(a)}
+  if(wait.length){const a=el('div','al wt'),h=raw('🏪 '+tkL('El cliente aún no lo ha recogido','The client has not collected it yet','کلائنٹ نے ابھی تک نہیں لیا'),'hd1');a.append(h);
+    for(const x of wait.slice(0,5)){const b=el('button','lr');b.type='button';b.append(raw(x.code+' '+x.name,'n'),raw(tkDays(x.pick)+tkL(' días',' days',' دن'),'d'),raw(eur(x.sell),'e'));b.onclick=()=>status(x);a.append(b)}out.push(a)}
   return out}}
 </script>
 <script>
@@ -1389,6 +1412,10 @@ Fecha de llegada|Arrival date|پہنچنے کی تاریخ
 ✅ Sí, guardar|✅ Yes, save|✅ جی، محفوظ کریں
 ✏️ No, corregir|✏️ No, fix it|✏️ نہیں، ٹھیک کریں
 La llegada no puede ser antes del envío.|Arrival cannot be before sending.|پہنچنے کی تاریخ بھیجنے سے پہلے نہیں ہو سکتی۔
+🔄 Cambiar estado|🔄 Change status|🔄 اسٹیٹس بدلیں
+Fecha|Date|تاریخ
+Guardar estado|Save status|اسٹیٹس محفوظ کریں
+La fecha no puede ser antes del envío.|The date cannot be before it was sent.|تاریخ بھیجنے سے پہلے کی نہیں ہو سکتی۔
 Quitar código|Remove code|کوڈ ہٹائیں
 Escribe el código.|Type the code.|کوڈ لکھیں۔
 Mantén pulsado el cuadro y elige Pegar.|Press and hold the box, then choose Paste.|خانے کو دبا کر رکھیں اور پیسٹ چنیں۔
