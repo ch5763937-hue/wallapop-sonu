@@ -296,6 +296,12 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 #tke:not(:empty){background:#b3261e;color:#fff;border-radius:12px;padding:11px 12px;margin:8px 0;font-weight:700}
 #tkc{background:#0369a1;color:#fff;border-radius:16px;padding:14px;text-align:center;margin:10px 0}#tkc>b{display:block;font-size:16px}.ccode{font:700 23px ui-monospace,Menlo,monospace;margin:8px 0;overflow-wrap:anywhere}#tkc button{width:100%;min-height:50px;border-radius:12px;margin-top:9px;font-weight:700;font-size:16px;background:#fff;color:#1f2937}#tkc #tkno{background:none;border:2px solid #fff;color:#fff}
 </style>
+<style>
+/* V18: cada venta una sola vez */
+#trkbox:not(.smh)~#pbox .hastk{display:none}#trkbox:not(.smh):not([hidden])~#pbox:not(:has(#plist>.row:not(.hastk))){display:none}
+.dw{display:block;font-size:14px;color:var(--mute)}.dw.hot{color:#c2410c}#tklist .row.old{border:2px solid #b3261e;border-radius:16px;padding:12px 10px}#tklist .price{white-space:nowrap}
+.tkb .back,.tkb .pay{grid-column:auto;min-height:46px;font-size:14px}.tkb .full{grid-column:1/-1}.tkb .pay{background:none;border:2px solid #067a52;color:#067a52}:root[data-theme=dark] .tkb .pay{color:#5fd3a4;border-color:#5fd3a4}
+</style>
 <dialog id="tkd"><form id="tkf"><h2>📦 Código de seguimiento</h2><div class="who"><span id="tkp"></span><b class="raw" id="tkn"></b></div><p class="meta">Pega aquí el código o el enlace que te da Vinted.</p>
 <span class="tkin"><input id="tki" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="300" aria-label="Código"><button type="button" class="paste" data-for="tki">📋 Pegar</button></span>
 <div class="two" style="margin-top:10px"><label>Fecha de envío<input id="tks" type="date" required></label><label id="tkal">Fecha de llegada<input id="tka" type="date"></label></div><div id="tke" role="alert"></div>
@@ -303,7 +309,7 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 <button class="btn pri" id="tksave">Guardar código</button><button type="button" class="btn bad" id="tkdel">Quitar código</button><button type="button" class="btn" id="tkx">Cancelar</button></form></dialog>
 <main>
 <header class="hd">
-<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V17</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V18</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button type="button" id="sideb" aria-label="Menú">☰</button><button type="button" id="eye" aria-label="Ocultar importes">👁</button><button id="theme" type="button"></button><button type="button" id="helpb" aria-label="Ayuda">❓</button><button id="hist" type="button">Historial</button></div>
 <div class="hb"><button type="button" id="pdf">🖨️ PDF</button><button type="button" id="pdfwa">📲 PDF WhatsApp</button></div>
@@ -315,7 +321,7 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 <div class="k3"><div class="kpi o"><small>Compra</small><b id="buy">–</b></div><div class="kpi bl"><small>Venta</small><b id="sell">–</b></div><div class="kpi gr"><small id="margin">Beneficio</small><b id="gain">–</b></div></div>
 <div class="kst"><div class="yes" role="button" tabindex="0" id="goPaid"><small id="gn">Recibidos</small><b id="got">–</b></div><div class="non" role="button" tabindex="0" id="goPend"><small id="pn">Pendientes</small><b id="pend">–</b></div></div>
 <div class="box" id="trkbox" hidden><h2 style="margin-top:0">🚚 Paquetes en camino</h2><p class="meta" id="tkmsg" role="status"></p><div id="tklist"></div></div>
-<div class="box" id="pbox" style="border:2px solid var(--bad)" hidden><h2 style="margin-top:0">⏳ Pendientes: días esperando</h2><p class="meta" id="pmsg2" role="status"></p><div id="plist"></div></div>
+<div class="box" id="pbox" style="border:2px solid var(--bad)" hidden><h2 style="margin-top:0">⏳ Pendientes sin código</h2><p class="meta" id="pmsg2" role="status"></p><div id="plist"></div></div>
 <div class="box"><div class="cap"><span>Progreso de cobros en cuenta (*4434)</span><b id="tot">–</b></div><div class="track"><i id="fill"></i></div>
 <p class="leg"><i></i>Recibido: <b id="lg">–</b></p><p class="leg p"><i></i>Pendiente: <b id="lp">–</b></p>
 <div class="cap" style="margin-top:16px"><span>Margen de beneficio sobre ventas</span><b id="mg">–</b></div><div class="track bm"><i id="mfill"></i></div></div>
@@ -797,7 +803,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V17',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V18',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -819,7 +825,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V17',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V18',14,y);
   return doc.output('blob');
 }
 const say=t=>{for(const i of ['pmsg','repmsg']){$(i).textContent=t;$(i).hidden=!t}};
@@ -1232,17 +1238,18 @@ const btns=x=>{const d=el('div','tkb'),a=el('a','w');a.href=tkUrl(x.trk);a.targe
   else if(!x.vin){twice(tkL('💰 Ya está en Vinted','💰 It is in Vinted','💰 Vinted میں آ گئے'),()=>{put(x,{...data(x),vin:today()},'💰 '+x.code).then(k=>{if(!k)paint()})})}
   else{b.append(raw(tkL('🏦 Cobrado en banco','🏦 Paid in bank','🏦 بینک میں آ گئے')));b.onclick=()=>pay_(x)}
   d.append(b);
-  if(x.arr){const u=el('button','back');u.type='button';u.append(raw('↩ '+(x.vin?tkL('Quitar 💰 Vinted (error)','Remove 💰 Vinted (mistake)','غلطی: 💰 Vinted ہٹائیں'):tkL('Quitar ✅ Llegó (error)','Remove ✅ Arrived (mistake)','غلطی: ✅ پہنچا ہٹائیں'))));
+  if(!x.vin){const p=el('button','pay'+(x.arr?'':' full'));p.type='button';p.append(raw(tkL('🏦 Ya cobrado','🏦 Already paid','🏦 پیسے مل گئے')));p.onclick=()=>pay_(x);d.append(p)}
+  if(x.arr){const u=el('button','back'+(x.vin?' full':''));u.type='button';u.append(raw('↩ '+(x.vin?tkL('Quitar 💰 (error)','Remove 💰 (mistake)','غلطی: 💰 ہٹائیں'):tkL('Quitar ✅ (error)','Remove ✅ (mistake)','غلطی: ✅ ہٹائیں'))));
     u.onclick=()=>{u.disabled=true;const c=data(x);if(c.vin)delete c.vin;else delete c.arr;put(x,c,'↩ '+x.code).then(k=>{if(!k)u.disabled=false})};d.append(u)}
   return d};
 const paint=()=>{const a=tkOpen();$('trkbox').hidden=!a.length;
   $('tklist').replaceChildren(...a.map(x=>{const d=el('div','row'),h=el('div','line'),l=el('div'),g=el('div','stg');l.style.flex='1';l.append(el('div','name',x.code+'  '+x.name));
-    const c=el('button','tkc',tkShow(x.trk)+'  ✏️');c.type='button';c.onclick=()=>edit(x);l.append(c);h.append(pic(x.name),l);
+    const c=el('button','tkc',tkShow(x.trk)+'  ✏️');c.type='button';c.onclick=()=>edit(x);l.append(c);const w=tkDays(x.date),dw=raw(w+tkL(w===1?' día esperando':' días esperando',w===1?' day waiting':' days waiting',' دن سے انتظار'),'dw'+(w>=10?' hot':''));l.append(dw);h.append(pic(x.name),l,el('div','price',eur(x.sell)));if(w>=10)d.classList.add('old');
     for(const [i,t,on] of [['📦',tkL('Enviado','Sent','بھیجا')+' '+day(x.sent||x.date).slice(0,5),1],['✅',tkL('Llegó','Arrived','پہنچا')+(x.arr?' '+day(x.arr).slice(0,5):''),x.arr],['💰','Vinted'+(x.vin?' '+day(x.vin).slice(0,5):''),x.vin],['🏦',tkL('Banco','Bank','بینک'),0]]){const s=el('span',on?'on':'');s.append(el('i','',i),raw(t));g.append(s)}
     d.append(h,g,btns(x));return d}));
   // en Pendientes: añadir código a las ventas que no lo tienen
   const pend=rows.filter(x=>!x.paid).sort((a,b)=>a.date.localeCompare(b.date));
-  [...$('plist').children].forEach((d,i)=>{const x=pend[i];if(!x||x.trk||x.method==='credito'||x.method==='efectivo')return;const b=el('button','addtk');b.type='button';b.append(raw(tkL('📦 Añadir seguimiento','📦 Add tracking','📦 ٹریکنگ ڈالیں')));b.onclick=()=>edit(x);d.append(b)})};
+  [...$('plist').children].forEach((d,i)=>{const x=pend[i];d.classList.toggle('hastk',!!(x&&x.trk));if(!x||x.trk||x.method==='credito'||x.method==='efectivo')return;const b=el('button','addtk');b.type='button';b.append(raw(tkL('📦 Añadir seguimiento','📦 Add tracking','📦 ٹریکنگ ڈالیں')));b.onclick=()=>edit(x);d.append(b)})};
 const o=render;render=()=>{o();paint()};
 const op=open_;open_=x=>{op(x);$('trk').value=x&&x.trk||''};
 document.addEventListener('click',e=>{if(e.target.closest('#langs'))setTimeout(render)});
@@ -1371,6 +1378,7 @@ Pulsa el ojo para ocultar importes, o ☰ para quitar partes del panel.|Tap the 
 Pulsa ☰, luego Copia de seguridad. Guarda el archivo en iCloud o Drive.|Tap ☰, then Backup. Keep the file in iCloud or Drive.|☰ دبائیں، پھر بیک اپ۔ فائل iCloud یا Drive میں رکھیں۔
 📦 Código de seguimiento|📦 Tracking code|📦 ٹریکنگ کوڈ
 📋 Pegar|📋 Paste|📋 پیسٹ
+⏳ Pendientes sin código|⏳ Pending without a code|⏳ باقی، بغیر کوڈ کے
 🚚 Paquetes en camino|🚚 Parcels on the way|🚚 راستے والے پارسل
 Paquetes en camino|Parcels on the way|راستے والے پارسل
 Pega aquí el código o el enlace que te da Vinted.|Paste the code or link that Vinted gives you.|وِنٹڈ والا کوڈ یا لنک یہاں ڈالیں۔
