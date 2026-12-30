@@ -269,10 +269,20 @@ body.noamt :is(#rept .amt,.rs .am){filter:blur(9px)}
 #askc{display:block;text-align:center;text-decoration:none;background:#b4532a;color:#fff;border-radius:16px;padding:16px;font-weight:700;font-size:18px;margin-top:18px}
 body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 </style>
-<dialog id="help"><div class="bk"><button type="button" onclick="this.closest('dialog').close()">⬅ Volver</button><h2>❓ <span>Ayuda</span></h2></div><details><summary><i>➕</i><span>¿Cómo añado una venta?</span></summary><p>Pulsa + abajo. Escribe el nombre, la compra y la venta. Pulsa Guardar cambios.</p></details><details><summary><i>✅</i><span>Ha llegado el dinero. ¿Qué hago?</span></summary><p>En Pendientes, pulsa COBRADO HOY dos veces.</p></details><details><summary><i>📅</i><span>¿Cómo veo un solo mes?</span></summary><p>Toca el nombre del mes arriba y elige el mes.</p></details><details><summary><i>📲</i><span>¿Cómo envío el informe?</span></summary><p>Elige el mes, pulsa PDF WhatsApp y elige WhatsApp en la lista.</p></details><details><summary><i>↩️</i><span>Me he equivocado. ¿Cómo lo deshago?</span></summary><p>Pulsa Historial, busca el movimiento y pulsa Deshacer.</p></details><details><summary><i>👁</i><span>¿Cómo oculto cosas?</span></summary><p>Pulsa el ojo para ocultar importes, o ☰ para quitar partes del panel.</p></details><details><summary><i>💾</i><span>¿Cómo guardo una copia?</span></summary><p>Pulsa ☰, luego Copia de seguridad. Guarda el archivo en iCloud o Drive.</p></details><a id="askc" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">🤖 Preguntar a Claude</a><p class="meta" style="text-align:center">Se abre Claude aparte. El panel no le envía tus datos.</p></dialog>
+<dialog id="help"><div class="bk"><button type="button" onclick="this.closest('dialog').close()">⬅ Volver</button><h2>❓ <span>Ayuda</span></h2></div>
+<div id="chat" role="log" aria-live="polite"></div><div id="chips"></div>
+<form id="askf"><input id="askq" autocomplete="off" enterkeyhint="send" maxlength="200" aria-label="Pregunta"><button aria-label="Enviar">➤</button></form>
+<h3 class="hh">Preguntas frecuentes</h3><details><summary><i>➕</i><span>¿Cómo añado una venta?</span></summary><p>Pulsa + abajo. Escribe el nombre, la compra y la venta. Pulsa Guardar cambios.</p></details><details><summary><i>✅</i><span>Ha llegado el dinero. ¿Qué hago?</span></summary><p>En Pendientes, pulsa COBRADO HOY dos veces.</p></details><details><summary><i>📅</i><span>¿Cómo veo un solo mes?</span></summary><p>Toca el nombre del mes arriba y elige el mes.</p></details><details><summary><i>📲</i><span>¿Cómo envío el informe?</span></summary><p>Elige el mes, pulsa PDF WhatsApp y elige WhatsApp en la lista.</p></details><details><summary><i>↩️</i><span>Me he equivocado. ¿Cómo lo deshago?</span></summary><p>Pulsa Historial, busca el movimiento y pulsa Deshacer.</p></details><details><summary><i>👁</i><span>¿Cómo oculto cosas?</span></summary><p>Pulsa el ojo para ocultar importes, o ☰ para quitar partes del panel.</p></details><details><summary><i>💾</i><span>¿Cómo guardo una copia?</span></summary><p>Pulsa ☰, luego Copia de seguridad. Guarda el archivo en iCloud o Drive.</p></details><a id="askc" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">🤖 Preguntar a Claude</a><p class="meta" style="text-align:center">Se abre Claude aparte. El panel no le envía tus datos.</p></dialog>
+<style>
+/* V15: preguntas dentro del panel */
+#chat{display:flex;flex-direction:column;gap:8px;margin-top:4px}#chat>div{max-width:92%;border-radius:16px;padding:11px 13px;font-size:15.5px;line-height:1.5;white-space:pre-line;unicode-bidi:plaintext;overflow-wrap:anywhere}#chat .me{align-self:flex-end;background:var(--accent);color:#fff}#chat .an{align-self:flex-start;background:var(--card);border:1.5px solid var(--line)}
+#chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}#chips button{border-radius:99px;min-height:42px;padding:8px 14px;background:var(--card);border:1.5px solid var(--accent);font-weight:700;font-size:14px}
+#askf{display:flex;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:8px 0}#askf input{flex:1;border:2px solid var(--accent)}#askf button{width:54px;border-radius:14px;background:var(--accent);color:#fff;font-size:22px;flex:none}
+#help .hh{font:700 14px var(--body);color:var(--mute);margin:16px 2px 4px}body.noamt #chat .an{filter:blur(7px)}
+</style>
 <main>
 <header class="hd">
-<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V14</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V15</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button type="button" id="sideb" aria-label="Menú">☰</button><button type="button" id="eye" aria-label="Ocultar importes">👁</button><button id="theme" type="button"></button><button type="button" id="helpb" aria-label="Ayuda">❓</button><button id="hist" type="button">Historial</button></div>
 <div class="hb"><button type="button" id="pdf">🖨️ PDF</button><button type="button" id="pdfwa">📲 PDF WhatsApp</button></div>
@@ -763,7 +773,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V14',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V15',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -785,7 +795,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V14',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V15',14,y);
   return doc.output('blob');
 }
 const say=t=>{for(const i of ['pmsg','repmsg']){$(i).textContent=t;$(i).hidden=!t}};
@@ -1117,6 +1127,48 @@ $('dlg').addEventListener('close',()=>{ok=false;$('loss').hidden=true});
 $('helpb').onclick=()=>{$('help').showModal();$('help').scrollTop=0}}
 </script>
 <script>
+// V15: responde con los datos del panel, sin internet ni coste. No es una IA: reconoce palabras.
+{const lg=()=>{try{return localStorage.getItem('sm359v_lang')||'es'}catch(e){return 'es'}},L=(es,en,ur)=>({es,en,ur})[lg()];
+const nz=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[?¿!¡.,؟،۔]/g,' ').replace(/\s+/g,' ').trim();
+const MN=[['enero','january','januari','جنوری','ਜਨਵਰੀ'],['febrero','february','farvari','فروری','ਫਰਵਰੀ'],['marzo','march','مارچ','ਮਾਰਚ'],['abril','april','aprel','اپریل','ਅਪ੍ਰੈਲ'],['mayo','may ','مئی','ਮਈ'],['junio','june','جون','ਜੂਨ'],['julio','july','julai','جولائی','ਜੁਲਾਈ'],['agosto','august','agast','اگست','ਅਗਸਤ'],['septiembre','september','ستمبر','ਸਤੰਬਰ'],['octubre','october','اکتوبر','ਅਕਤੂਬਰ'],['noviembre','november','navambar','نومبر','ਨਵੰਬਰ'],['diciembre','december','dicember','disambar','دسمبر','ਦਸੰਬਰ']];
+const W={profit:/benefici|gananc|gane|profit|earn|income|nafa|munafa|bachat|kamai|kamaya|بچت|منافع|نفع|کمائی|کمایا|انکم|ਮੁਨਾਫ|ਨਫ|ਬਚਤ|ਕਮਾ|ਇਨਕਮ/,loss:/perdida|perdi|loss|nuksan|nuqsan|نقصان|ਨੁਕਸਾਨ/,late:/retras|tarde|late|overdue|10 d|دیر|10 دن|لیٹ|ਲੇਟ|ਦੇਰ|10 ਦਿਨ/,pend:/pendient|falta|deben|pending|owe|baki|baqi|rehnde|rehte|باقی|رہندے|رہتے|پینڈنگ|ਬਾਕੀ|ਰਹਿੰਦੇ|ਪੈਂਡਿੰਗ|ਬਕਾਇਆ/,got:/recibid|cobrad|llegado|received|arrived|aa gaye|aaye|mil gaye|وصول|آ گئے|آگئے|آئے|مل گئے|ਆ ਗਏ|ਆਏ|ਮਿਲ/,buy:/compra|gastad|invert|bought|buy|purchas|khareed|kharid|خرید|ਖਰੀਦ/,sell:/vent|vend|sale|sold|sell|becha|bech|bika|سیل|بیچ|فروخت|ویچ|بکا|ਸੇਲ|ਵੇਚ|ਵਿਕ/,best:/mejor|mas caro|best|top|highest|sab se|سب سے|سب توں|ਸਭ ਤੋਂ/,back:/copia|backup|back up|بیک اپ|ਬੈਕਅੱਪ|ਬੈਕ ਅਪ/,how:/como |how |kaise|kive|kiven|کیسے|کیویں|کس طرح|ਕਿਵੇਂ|ਕਿੱਦਾਂ/};
+const HOW=[[/vent|sale|sell|add|nuev|سیل|فروخت|ਸੇਲ|ਵੇਚ/,0],[/diner|money|arriv|llega|cobr|پیس|ਪੈਸੇ/,1],[/mes|month|مہین|ਮਹੀਨ/,2],[/inform|report|pdf|whats|envi|send|رپورٹ|بھیج|واٹس|ਰਿਪੋਰਟ|ਭੇਜ/,3],[/equivo|deshac|undo|mistake|غلط|واپس|ਗਲਤ|ਵਾਪਸ/,4],[/ocult|hide|چھپ|لکا|ਲੁਕ|ਹਾਈਡ/,5],[/copia|backup|بیک|ਬੈਕ/,6]];
+const ago=d=>Math.max(0,Math.round((Date.parse(today())-Date.parse(d))/864e5)),dd=n=>n+L(' días',' days',' دن');
+const line=x=>'• '+x.code+' '+x.name+' · '+eur(x.sell);
+function period(q){const now=today(),y=+now.slice(0,4),m=+now.slice(5,7),nm=k=>{const t=new Date(k+'-15').toLocaleDateString({es:'es-ES',en:'en-GB',ur:'ur-PK'}[lg()],{month:'long',year:'numeric'});return t[0].toUpperCase()+t.slice(1)};
+  if(/\bhoy\b|today|\baaj\b|\bajj\b|آج|اج |ਅੱਜ/.test(q))return{f:x=>x.date===now,p:x=>x.paid===now,n:L('Hoy','Today','آج')};
+  let k='';const yr=(q.match(/20\d\d/)||[])[0],i=MN.findIndex(a=>a.some(w=>(q+' ').includes(w)));
+  if(i>=0){k=(yr||(i+1>m?y-1:y))+'-'+String(i+1).padStart(2,'0')}
+  else if(/mes pasado|last month|pichl|pichhl|پچھل|پچھلے|ਪਿਛਲ/.test(q)){const d=new Date(y,m-2,15);k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+  else if(/este mes|this month|is mahin|es mahin|اس مہین|ایس مہین|ਇਸ ਮਹੀਨ/.test(q))k=now.slice(0,7);
+  return k?{f:x=>x.date.startsWith(k),n:nm(k)}:{f:()=>true,n:L('Todos los meses','All months','سارے مہینے')}}
+function reply(t){const q=nz(t),faq=n=>$('help').querySelectorAll('details p')[n].textContent;
+  const code=q.match(/\bs[ -]?(\d{1,4})\b/),find=()=>{if(code){const n=+code[1];return rows.filter(x=>+x.code.replace(/\D/g,'')===n)}
+    const ws=q.split(' ').filter(w=>w.length>3&&/^[a-z0-9]+$/.test(w)&&!Object.values(W).some(z=>z.test(w+' '))&&!MN.some(a=>a.some(k=>k.trim()===w)));return ws.length?rows.filter(x=>ws.some(w=>nz(x.name).split(/[^a-z0-9]+/).includes(w))):[]};
+  if(W.how.test(q+' ')){const h=HOW.find(x=>x[0].test(q));if(h)return faq(h[1])}
+  const it=find();if(it.length&&(code||!W.best.test(q)))return it.slice(0,6).map(x=>x.code+' · '+x.name+'\n'+L('Vendido','Sold','فروخت')+': '+day(x.date)+' · '+eur(x.sell)+(isWorker()?'':'\n'+(profit(x)<0?L('Pérdida','Loss','نقصان'):L('Beneficio','Profit','منافع'))+': '+signed(profit(x)))+'\n'+(x.paid?'✅ '+L('Cobrado','Paid','پیسے آ گئے')+': '+day(x.paid):'⏳ '+L('Pendiente','Pending','پیسے باقی')+': '+dd(ago(x.date)))).join('\n\n');
+  if(isWorker())return L('Solo puedo buscar artículos o explicar cómo se usa el panel.','I can only find items or explain how to use the panel.','میں صرف چیز ڈھونڈ سکتا ہوں یا پینل چلانا بتا سکتا ہوں۔');
+  if(W.back.test(q))return faq(6);
+  const P=period(q),R=rows.filter(P.f),h='📅 '+P.n+'\n',none=h+L('No hay ventas.','No sales.','کوئی فروخت نہیں۔'),pd=R.filter(x=>x.paid),pn=R.filter(x=>!x.paid);
+  if(W.late.test(q)){const a=rows.filter(x=>!x.paid&&ago(x.date)>=10);return a.length?'🚨 '+a.length+' · '+eur(sum(a,x=>x.sell))+'\n'+a.map(x=>line(x)+' · '+dd(ago(x.date))).join('\n'):'✅ '+L('Nada lleva más de 10 días.','Nothing is over 10 days.','10 دن سے اوپر کچھ نہیں۔')}
+  if(W.loss.test(q)){const a=R.filter(x=>profit(x)<0);return h+(a.length?'⚠️ '+eur(sum(a,profit))+'\n'+a.map(x=>'• '+x.code+' '+x.name+' · '+signed(profit(x))).join('\n'):'✅ '+L('Ninguna venta con pérdida.','No sale at a loss.','نقصان والی کوئی فروخت نہیں۔'))}
+  if(W.best.test(q)){if(!R.length)return none;const a=[...R].sort((x,y)=>profit(y)-profit(x)).slice(0,3);return h+'🏆 '+L('Más beneficio','Most profit','سب سے زیادہ منافع')+'\n'+a.map(x=>'• '+x.code+' '+x.name+' · '+signed(profit(x))).join('\n')}
+  if(W.profit.test(q))return R.length?h+'📈 '+L('Beneficio','Profit','منافع')+': '+signed(sum(R,profit))+'\n'+L('Compra','Bought','خرید')+' '+eur(sum(R,x=>x.buy))+' · '+L('Venta','Sold','فروخت')+' '+eur(sum(R,x=>x.sell)):none;
+  if(W.pend.test(q))return h+'⏳ '+L('Pendiente','Pending','باقی')+': '+eur(sum(pn,x=>x.sell))+' ('+pn.length+')'+(pn.length?'\n'+pn.slice(0,8).map(x=>line(x)+' · '+dd(ago(x.date))).join('\n')+(pn.length>8?'\n+ '+(pn.length-8):''):'');
+  if(W.got.test(q)){const a=P.p?rows.filter(P.p):pd;return h+'✅ '+L('Recibido','Received','وصول')+': '+eur(sum(a,x=>x.sell))+' ('+a.length+')'}
+  if(W.buy.test(q))return R.length?h+'🛒 '+L('Compra','Bought','خرید')+': '+eur(sum(R,x=>x.buy))+' ('+R.length+')':none;
+  if(W.sell.test(q)||P.n!==L('Todos los meses','All months','سارے مہینے'))return R.length?h+'💶 '+L('Venta','Sold','فروخت')+': '+eur(sum(R,x=>x.sell))+' · '+R.length+L(' ventas',' sales',' چیزیں')+'\n📈 '+L('Beneficio','Profit','منافع')+': '+signed(sum(R,profit))+'\n✅ '+eur(sum(pd,x=>x.sell))+' · ⏳ '+eur(sum(pn,x=>x.sell)):none;
+  return null}
+const put=(c,t)=>{const d=el('div',c+' name',t);$('chat').append(d);return d};
+const go=t=>{t=t.trim();if(!t)return;put('me',t);let a=null;try{a=rows.length?reply(t):L('Las ventas todavía se están cargando.','The sales are still loading.','سیلیں ابھی لوڈ ہو رہی ہیں۔')}catch(e){}
+  put('an',a||L('No lo he entendido. Prueba con: beneficio de diciembre, pendientes, S-08, o el nombre de un artículo.','I did not understand. Try: December profit, pending, S-08, or an item name.','سمجھ نہیں آئی۔ ایسے پوچھیں: دسمبر کا منافع، باقی پیسے، S-08، یا چیز کا نام۔')).scrollIntoView({block:'nearest'})};
+const Q=()=>isWorker()?[]:[L('Beneficio de este mes','Profit this month','اس مہینے کا منافع'),L('¿Cuánto falta por cobrar?','How much is pending?','کتنے پیسے باقی ہیں؟'),L('¿Cuánto vendí el mes pasado?','Sales last month','پچھلے مہینے کی سیل'),L('Ventas con pérdida','Sales at a loss','نقصان والی سیلیں'),L('Mejor venta','Best sale','سب سے زیادہ منافع')];
+const open=()=>{$('askq').placeholder=L('Escribe tu pregunta…','Type your question…','اپنا سوال لکھیں…');$('chips').replaceChildren(...Q().map(t=>{const b=el('button','');b.type='button';b.append(el('b','raw',t));b.onclick=()=>go(t);return b}));
+  if(!$('chat').childElementCount)put('an',L('👋 Pregúntame por tus ventas.','👋 Ask me about your sales.','👋 اپنی سیل کے بارے میں پوچھیں۔'))};
+const hb=$('helpb').onclick;$('helpb').onclick=()=>{open();hb()};$('help').addEventListener('close',()=>$('chat').replaceChildren());
+$('askf').onsubmit=e=>{e.preventDefault();const v=$('askq').value;$('askq').value='';go(v)};window.smAsk=reply}
+</script>
+<script>
 addEventListener('DOMContentLoaded',()=>{
 const D=`SANTS MOBIL 359|SANTS MOBIL 359|SANTS MOBIL 359
 Cargando…|Loading…|لوڈ ہو رہا ہے…
@@ -1228,6 +1280,7 @@ Pulsa Historial, busca el movimiento y pulsa Deshacer.|Tap History, find the cha
 Pulsa el ojo para ocultar importes, o ☰ para quitar partes del panel.|Tap the eye to hide amounts, or ☰ to remove parts of the panel.|رقم چھپانے کے لیے آنکھ دبائیں، چیزیں ہٹانے کے لیے ☰ دبائیں۔
 ¿Cómo guardo una copia?|How do I make a backup?|بیک اپ کیسے لوں؟
 Pulsa ☰, luego Copia de seguridad. Guarda el archivo en iCloud o Drive.|Tap ☰, then Backup. Keep the file in iCloud or Drive.|☰ دبائیں، پھر بیک اپ۔ فائل iCloud یا Drive میں رکھیں۔
+Preguntas frecuentes|Common questions|عام سوال
 Informe por mes|Monthly report|ماہانہ رپورٹ
 Elige el mes|Choose the month|مہینہ چنیں
 Totales: encender = se ve en la pantalla|Totals: on = shown on the screen|ٹوٹل: آن = اسکرین پر نظر آئے
