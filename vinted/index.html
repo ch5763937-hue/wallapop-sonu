@@ -233,14 +233,32 @@ if(key()){g('gk').hidden=true;if(window.supabase){sb=window.supabase.createClien
 body.noamt :is(.k3 b,.kst b,.kpi b,#home .price,#stock .price,#credit .price,#wallet .price,#credit .meta,#slist .meta,#cdue,#wbal,#tot,#lg,#lp,#list td.bu,#list td.se,#list td.be,tfoot td:not(:first-child),#months td:not(:first-child)){filter:blur(9px);user-select:none}
 </style>
 <dialog id="side"><div class="top"><h2>Menú</h2><button type="button" id="sidex" aria-label="Cerrar">×</button></div>
+<div class="srow adm" id="repgo"><button type="button" class="go" id="repb"><span class="ic" style="background:#fff3">📑</span><span>Informe por mes</span></button></div>
 <div class="srow"><button type="button" class="go" id="amtgo"><span class="ic" style="background:#0d1326">🙈</span><span>Ocultar importes</span></button><button type="button" class="sw" id="amtsw" role="switch" aria-label="Ocultar importes"><i></i></button></div>
 <h3>Color</h3><div id="cols"></div>
 <p class="meta" style="margin:12px 4px 0"><span>Toca el nombre para abrir. Usa el botón para mostrar u ocultar.</span> <span>No se borra nada.</span></p>
 <h3 id="soffh">Informes: solo en este menú</h3><div id="soff"></div><h3>En el panel</h3><div id="son"></div>
 <button type="button" class="btn" id="sall">Mostrar todo</button></dialog>
+<style>
+/* V13: informe por mes */
+.k3:not(:has(.kpi:not(.smh))),.kst:not(:has(>div:not(.smh))){display:none}
+#repgo{background:var(--accent);color:#fff}#repgo .go{padding:12px 10px;font-size:17px}
+#rep{height:100%;max-height:100%;border-radius:0;padding-top:0}#rep .bk{top:0;margin-top:0;padding-top:calc(env(safe-area-inset-top) + 12px)}#rep .bk h2{font-size:18px}
+#rep h3{font:700 14px var(--body);color:var(--mute);margin:16px 2px 8px}
+#repm{display:flex;flex-wrap:wrap;gap:8px}#repm button{flex:1 1 30%;min-height:50px;border-radius:14px;background:var(--card);font-weight:700;font-size:15px;border:2px solid var(--line)}#repm [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+#rept .srow .go{cursor:default}#rept .srow b.amt{margin-left:auto;font:700 17px var(--disp);white-space:nowrap}
+.rsend{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}.rsend button{min-height:50px;border-radius:14px;color:#fff;font-weight:700;background:#334155}.rsend #repwa{background:#128c4a}
+.rs{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px;margin-top:6px;border-left:7px solid var(--c)}.rs .cd{font:700 14px var(--disp);color:var(--c);flex:none;width:44px}.rs .tx{flex:1;min-width:0}.rs .tx b{display:block;font-size:14px;line-height:1.3}.rs .tx small{color:var(--mute);font-size:12.5px}.rs .am{text-align:right;white-space:nowrap;font-weight:700;font-size:14px}.rs .am small{display:block;color:var(--ok)}.rs .am small.bad{color:var(--bad)}
+body.noamt :is(#rept .amt,.rs .am){filter:blur(9px)}
+</style>
+<dialog id="rep"><div class="bk"><button type="button" id="repx">⬅ Volver</button><h2>📑 <span>Informe por mes</span></h2></div>
+<h3>Elige el mes</h3><div id="repm"></div>
+<h3>Totales: encender = se ve en la pantalla</h3><div id="rept"></div>
+<div class="rsend"><button type="button" id="reppdf">🖨️ PDF</button><button type="button" id="repwa">📲 PDF WhatsApp</button></div><p class="meta" id="repmsg" role="status" style="text-align:center" hidden></p>
+<h3><span>Ventas del mes</span> <span id="repn"></span></h3><div id="repl"></div></dialog>
 <main>
 <header class="hd">
-<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V12</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V13</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button type="button" id="sideb" aria-label="Menú">☰</button><button type="button" id="eye" aria-label="Ocultar importes">👁</button><button id="theme" type="button"></button><button id="hist" type="button">Historial</button></div>
 <div class="hb"><button type="button" id="pdf">🖨️ PDF</button><button type="button" id="pdfwa">📲 PDF WhatsApp</button></div>
@@ -413,7 +431,7 @@ const monRows=()=>mon?rows.filter(r=>r.date.startsWith(mon)):rows;
 function monPaint(){
   let l='es';try{l=localStorage.getItem('sm359v_lang')||'es'}catch(e){}
   const a=monList(),i=a.indexOf(mon),t=mon?new Date(mon+'-15').toLocaleDateString({es:'es-ES',en:'en-GB',ur:'ur-PK'}[l],{month:'long',year:'numeric'}):{es:'Todos los meses',en:'All months',ur:'سب مہینے'}[l];
-  $('mlab').textContent='📅 '+t[0].toUpperCase()+t.slice(1);$('mprev').disabled=i<=0;$('mnext').disabled=i===a.length-1}
+  $('mlab').textContent='📅 '+t[0].toUpperCase()+t.slice(1)+' ▾';$('mprev').disabled=i<=0;$('mnext').disabled=i===a.length-1}
 const monGo=d=>{const a=monList(),i=a.indexOf(mon)+d;if(i<0||i>=a.length)return;mon=a[i];render()};
 function render(){
   monPaint();const R=monRows();
@@ -722,13 +740,13 @@ async function lock(db){
 // standard PDF fonts only cover Latin-1 and the euro sign
 const latin=t=>Array.from(String(t),c=>c<='\u00ff'||c==='€'?c:c.normalize('NFD').replace(/[^\x20-\x7e]/g,'')).join('');
 function report(){
-  const list=rows.filter(r=>filter==='all'||(filter==='paid')===!!r.paid);
+  const list=monRows().filter(r=>filter==='all'||(filter==='paid')===!!r.paid);
   const doc=new window.jspdf.jsPDF();
-  const title={all:'Todas las ventas',pend:'Ventas pendientes',paid:'Ventas cobradas'}[filter];
+  const title={all:'Todas las ventas',pend:'Ventas pendientes',paid:'Ventas cobradas'}[filter]+(mon?' - '+mon.slice(5)+'/'+mon.slice(0,4):'');
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V12',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V13',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -750,18 +768,19 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V12',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V13',14,y);
   return doc.output('blob');
 }
-const say=t=>{$('pmsg').textContent=t;$('pmsg').hidden=!t};
+const say=t=>{for(const i of ['pmsg','repmsg']){$(i).textContent=t;$(i).hidden=!t}};
 $('pdf').onclick=async()=>{
   say('Preparando PDF…');
   try{
     if(!col||!rows.length){say('Las ventas todavía se están cargando. Espera un momento.');return}
+    if(!monRows().length){say('No hay ventas en este mes.');return}
     if(!window.jspdf){say('No se pudo cargar el creador de PDF. Cierra y vuelve a abrir el panel.');return}
     const dl=window.claude?await window.claude.use('downloads'):null;
     if(!dl){say('Aquí no se pueden guardar archivos. Abre el panel desde la app de Claude o claude.ai con tu cuenta.');return}
-    await dl.save({filename:'Sants-Mobil-359-Vinted-'+today()+'.pdf',data:report()});say('PDF guardado.')}
+    await dl.save({filename:'Sants-Mobil-359-Vinted-'+(mon||today())+'.pdf',data:report()});say('PDF guardado.')}
   catch(e){say('No se ha guardado el PDF. Inténtalo otra vez.')}};
 (async()=>{
   const db=window.claude?await window.claude.use('db'):null;
@@ -918,7 +937,7 @@ addEventListener('DOMContentLoaded',async()=>{
     paint();b.hidden=false}
 });
 // meses y accesos rápidos
-$('mprev').onclick=()=>monGo(-1);$('mnext').onclick=()=>monGo(1);$('mnow').onclick=()=>{mon='';render()};
+$('mprev').onclick=()=>monGo(-1);$('mnext').onclick=()=>monGo(1);$('mnow').onclick=()=>repOpen();
 document.addEventListener('click',e=>{if(e.target.closest('#langs'))setTimeout(monPaint)});
 for(const [i,f] of [['goPaid','paid'],['goPend','pend']]){const go=()=>{document.querySelector('[data-f='+f+']').click();document.querySelector('.tbox').scrollIntoView({behavior:'smooth'})};$(i).onclick=go;$(i).onkeydown=e=>{if(e.key==='Enter')go()}}
 // venta nueva: solo lo necesario; el resto en "Más opciones"
@@ -1003,10 +1022,11 @@ const S=[['doc','📄','#5b4409','Datos del informe',()=>[document.querySelector
 ['stock','📦','#2a4cd0','Stock',()=>[tab('stock')],'stock',1],
 ['credit','🤝','#a34e14','Crédito',()=>[tab('credit')],'credit',1],
 ['wallet','👛','#007782','Wallet',()=>[tab('wallet')],'wallet']];
+const T=[['t_buy','🛒','#a34e14','Total compra','buy'],['t_sell','💶','#1d4ed8','Total venta','sell'],['t_gain','📈','#7c3aed','Beneficio','gain'],['t_got','✅','#067a52','Dinero recibido','got'],['t_pend','⏳','#b3261e','Dinero pendiente','pend']].map(x=>[...x.slice(0,4),()=>[$(x[4]).parentElement],x[4]]);
 let hid=new Set(['doc','prog','dist','res','wk']),no=false;
 try{const v=localStorage.getItem(HK);if(v)hid=new Set(JSON.parse(v));no=localStorage.getItem(AK)==='1'}catch(e){}
 const keep=()=>{try{localStorage.setItem(HK,JSON.stringify([...hid]));localStorage.setItem(AK,no?'1':'0')}catch(e){}};
-const apply=()=>{for(const x of S)for(const n of x[4]()){n.classList.toggle('smh',hid.has(x[0]));n.classList.remove('peek')}
+const apply=()=>{for(const x of [...S,...T])for(const n of x[4]()){n.classList.toggle('smh',hid.has(x[0]));n.classList.remove('peek')}
   document.body.classList.toggle('noamt',no);$('amtsw').setAttribute('aria-checked',no);$('eye').textContent=no?'🙈':'👁'};
 const paint=()=>{const mine=S.filter(x=>!isWorker()||(x[6]&&!(x[0]==='stock'&&document.body.classList.contains('nostock'))&&!(x[0]==='credit'&&document.body.classList.contains('nocredit'))));
   const row=x=>{const d=el('div','srow'),g=el('button','go'),i=el('span','ic',x[1]),w=el('button','sw'),on=!hid.has(x[0]);g.type=w.type='button';i.style.background=x[2];g.append(i,el('span','',x[3]));
@@ -1015,6 +1035,16 @@ const paint=()=>{const mine=S.filter(x=>!isWorker()||(x[6]&&!(x[0]==='stock'&&do
     g.onclick=()=>{$('side').close();tab(x[5]||'home').click();if(x[5])return;const n=x[4]();n.forEach(e=>e.classList.add('peek'));setTimeout(()=>(n.find(e=>e.offsetParent)||n[0]).scrollIntoView({behavior:'smooth',block:'start'}),60)};
     d.append(g,w);return d};
   $('son').replaceChildren(...mine.filter(x=>!hid.has(x[0])).map(row));$('soff').replaceChildren(...mine.filter(x=>hid.has(x[0])).map(row));$('soffh').hidden=$('sall').hidden=!mine.some(x=>hid.has(x[0]))};
+// informe: mes, totales con interruptor y ventas de ese mes
+const repPaint=()=>{const a=monList(),lg=(()=>{try{return localStorage.getItem('sm359v_lang')||'es'}catch(e){return 'es'}})(),nm=m=>{if(!m)return{es:'Todos',en:'All',ur:'سب'}[lg];const t=new Date(m+'-15').toLocaleDateString({es:'es-ES',en:'en-GB',ur:'ur-PK'}[lg],{month:'long',year:'numeric'}).replace(' de ',' ');return t[0].toUpperCase()+t.slice(1)};
+  $('repm').replaceChildren(...a.slice().reverse().map(m=>{const b=el('button','raw');b.type='button';const t=el('b','raw',(m?'📅 ':'📚 ')+nm(m));b.append(t);b.setAttribute('aria-pressed',m===mon);b.onclick=()=>{mon=m;render()};return b}));
+  $('rept').replaceChildren(...T.map(x=>{const d=el('div','srow'),g=el('div','go'),i=el('span','ic',x[1]),w=el('button','sw'),on=!hid.has(x[0]);i.style.background=x[2];g.append(i,el('span','',x[3]),el('b','amt',$(x[5]).textContent));w.type='button';w.setAttribute('role','switch');w.setAttribute('aria-checked',on);w.setAttribute('aria-label',x[3]);w.append(el('i'));
+    w.onclick=()=>{on?hid.add(x[0]):hid.delete(x[0]);keep();apply();repPaint()};d.append(g,w);return d}));
+  const L=monRows();$('repn').textContent='('+L.length+')';
+  $('repl').replaceChildren(...(L.length?L.map(r=>{const d=el('div','rs'),t=el('div','tx'),m=el('div','am',eur(r.sell)),p=profit(r);d.style.setProperty('--c','var(--'+(r.paid?'ok':'bad')+')');t.append(el('b','name',r.name),el('small','',day(r.date)+(r.paid?' · ✅ '+day(r.paid):' · ⏳')));m.append(el('small',p<0?'bad':'',signed(p)));d.append(el('span','cd',r.code),t,m);return d}):[el('p','meta','No hay ventas en este mes.')]))};
+window.repOpen=()=>{if(isWorker())return;say('');repPaint();$('side').open&&$('side').close();$('rep').showModal();$('rep').scrollTop=0};
+$('repb').onclick=repOpen;$('repx').onclick=()=>$('rep').close();$('reppdf').onclick=()=>$('pdf').click();$('repwa').onclick=()=>$('pdfwa').onclick();
+{const o=render;render=()=>{o();if($('rep').open)repPaint()}}
 const amt=()=>{no=!no;keep();apply()};
 $('sideb').onclick=()=>{apply();paint();$('side').showModal();$('side').scrollTop=0};$('sidex').onclick=()=>$('side').close();
 $('side').onclick=e=>{if(e.target===$('side')&&e.clientX>$('side').getBoundingClientRect().right)$('side').close()};
@@ -1028,10 +1058,11 @@ let c0='2';try{c0=localStorage.getItem(CK)||'2'}catch(e){}setc(C.some(x=>x[0]===
 // PDF directo: en el móvil abre la hoja de compartir con el PDF ya adjunto
 $('pdfwa').onclick=async()=>{
   if(!col||!rows.length){say('Las ventas todavía se están cargando. Espera un momento.');return}
+  if(!monRows().length){say('No hay ventas en este mes.');return}
   if(!window.jspdf){say('No se pudo cargar el creador de PDF. Cierra y vuelve a abrir el panel.');return}
   say('Preparando PDF para WhatsApp…');
   try{
-    const name='Sants-Mobil-359-Vinted-'+today()+'.pdf',blob=report(),file=new File([blob],name,{type:'application/pdf'});
+    const name='Sants-Mobil-359-Vinted-'+(mon||today())+'.pdf',blob=report(),file=new File([blob],name,{type:'application/pdf'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){say('Elige WhatsApp en la lista.');
       try{await navigator.share({files:[file]});say('')}catch(e){if(e.name!=='AbortError')throw e;say('')}return}
     const dl=await window.claude.use('downloads');await dl.save({filename:name,data:blob});say('PDF guardado. Adjúntalo en WhatsApp.');
@@ -1131,6 +1162,15 @@ Resumen por mes|Monthly summary|ماہانہ خلاصہ
 Enlace para otro teléfono|Link for another phone|دوسرے فون کا لنک
 Copia de seguridad|Backup|بیک اپ
 Trabajador|Worker|ورکر
+Informe por mes|Monthly report|ماہانہ رپورٹ
+Elige el mes|Choose the month|مہینہ چنیں
+Totales: encender = se ve en la pantalla|Totals: on = shown on the screen|ٹوٹل: آن = اسکرین پر نظر آئے
+Total compra|Total bought|کل خرید
+Total venta|Total sold|کل فروخت
+Dinero recibido|Money received|آئے ہوئے پیسے
+Dinero pendiente|Money pending|باقی پیسے
+Ventas del mes|Sales of the month|مہینے کی فروخت
+No hay ventas en este mes.|No sales in this month.|اس مہینے کوئی فروخت نہیں۔
 Actualizar Estado de Pago|Update payment status|ادائیگی کا سٹیٹس
 Importe de venta:|Sale amount:|فروخت رقم:
 Estado del ingreso|Payment status|سٹیٹس
