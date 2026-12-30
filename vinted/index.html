@@ -289,12 +289,21 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 .addtk{width:100%;min-height:46px;border-radius:13px;margin-top:8px;border:2px dashed #0369a1;color:#0369a1;font-weight:700;background:none}:root[data-theme=dark] .addtk{color:#7cc4f0;border-color:#7cc4f0}
 .al.vin{background:#067a52}.al.vin .lr .d{color:#067a52}.al.fid{background:#1f8f4d;display:flex;align-items:center;gap:8px;padding:10px 12px}.al.fid b{flex:1;font-size:15px}.al.fid button{background:#fff;color:#14532d;border-radius:11px;min-height:46px;padding:8px 14px;font-weight:700}.al.fid .x{background:none;color:#fff;font-size:20px;padding:4px 8px}
 </style>
-<dialog id="tkd"><form id="tkf"><h2>📦 Código de seguimiento</h2><p class="name" id="tkn"></p><p class="meta">Pega aquí el código o el enlace que te da Vinted.</p>
-<span class="tkin"><input id="tki" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="300" aria-label="Código"><button type="button" class="paste" data-for="tki">📋 Pegar</button></span><p id="tke" role="alert" style="color:var(--bad);margin:6px 0"></p>
-<button class="btn pri">Guardar código</button><button type="button" class="btn bad" id="tkdel">Quitar código</button><button type="button" class="btn" id="tkx">Cancelar</button></form></dialog>
+<style>
+/* V17: corregir marcas y códigos */
+.tkb .ask{background:#c2410c!important}.tkb .back{grid-column:1/-1;background:none;color:#b3261e;border:2px solid #b3261e;min-height:44px}:root[data-theme=dark] .tkb .back{color:#ff9a90;border-color:#ff9a90}
+.who{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:10px 12px;margin:8px 0}.who b{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+#tke:not(:empty){background:#b3261e;color:#fff;border-radius:12px;padding:11px 12px;margin:8px 0;font-weight:700}
+#tkc{background:#0369a1;color:#fff;border-radius:16px;padding:14px;text-align:center;margin:10px 0}#tkc>b{display:block;font-size:16px}.ccode{font:700 23px ui-monospace,Menlo,monospace;margin:8px 0;overflow-wrap:anywhere}#tkc button{width:100%;min-height:50px;border-radius:12px;margin-top:9px;font-weight:700;font-size:16px;background:#fff;color:#1f2937}#tkc #tkno{background:none;border:2px solid #fff;color:#fff}
+</style>
+<dialog id="tkd"><form id="tkf"><h2>📦 Código de seguimiento</h2><div class="who"><span id="tkp"></span><b class="raw" id="tkn"></b></div><p class="meta">Pega aquí el código o el enlace que te da Vinted.</p>
+<span class="tkin"><input id="tki" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="300" aria-label="Código"><button type="button" class="paste" data-for="tki">📋 Pegar</button></span>
+<div class="two" style="margin-top:10px"><label>Fecha de envío<input id="tks" type="date" required></label><label id="tkal">Fecha de llegada<input id="tka" type="date"></label></div><div id="tke" role="alert"></div>
+<div id="tkc" hidden><b>¿Es el código de este artículo?</b><div class="ccode raw" id="tkcc"></div><b class="raw" id="tkcn"></b><button type="button" id="tkyes">✅ Sí, guardar</button><button type="button" id="tkno">✏️ No, corregir</button></div>
+<button class="btn pri" id="tksave">Guardar código</button><button type="button" class="btn bad" id="tkdel">Quitar código</button><button type="button" class="btn" id="tkx">Cancelar</button></form></dialog>
 <main>
 <header class="hd">
-<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V16</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V17</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button type="button" id="sideb" aria-label="Menú">☰</button><button type="button" id="eye" aria-label="Ocultar importes">👁</button><button id="theme" type="button"></button><button type="button" id="helpb" aria-label="Ayuda">❓</button><button id="hist" type="button">Historial</button></div>
 <div class="hb"><button type="button" id="pdf">🖨️ PDF</button><button type="button" id="pdfwa">📲 PDF WhatsApp</button></div>
@@ -727,7 +736,8 @@ async function revert(h,b){
   const changes=h.changes.filter(x=>x.c!=='stock');
   if(!changes.length){$('herr').textContent='Este movimiento es del stock antiguo y no se puede deshacer.';return}
   const cur=x=>{const r=(x.c==='ventas'?rows:items).find(y=>y.id===x.id);return r?data(r):null};
-  if(changes.some(x=>norm(cur(x))!==norm(x.after))){$('herr').textContent='Hay cambios posteriores en este artículo. Deshaz primero los más recientes.';b.disabled=false;return}
+  const lastOf=new Map(changes.map(x=>[x.c+x.id,x]));
+  if([...lastOf.values()].some(x=>norm(cur(x))!==norm(x.after))){$('herr').textContent='Hay cambios posteriores en este artículo. Deshaz primero los más recientes.';b.disabled=false;return}
   try{for(const x of [...changes].reverse()){const d=raw[x.c].doc(x.id);if(x.before)await d.set(x.before);else await d.delete()}
     last=null;await lcol.doc(h.id).set({changes:h.changes,by:h.by||null,undone:true})}catch(e){$('herr').textContent='No se pudo deshacer del todo. Revisa la venta y el stock.';b.disabled=false}
 }
@@ -787,7 +797,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V16',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V17',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -809,7 +819,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V16',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V17',14,y);
   return doc.output('blob');
 }
 const say=t=>{for(const i of ['pmsg','repmsg']){$(i).textContent=t;$(i).hidden=!t}};
@@ -1198,21 +1208,33 @@ const tkShow=t=>{if(!/^https:/i.test(t))return t;try{return '🔗 '+new URL(t).h
 const tkOpen=()=>rows.filter(x=>x.trk&&!x.paid).sort((a,b)=>(a.sent||a.date).localeCompare(b.sent||b.date));
 const tkStage=x=>x.vin?tkL('dinero en Vinted','money in Vinted','پیسے Vinted میں'):x.arr?tkL('entregado','delivered','پہنچ گیا'):tkL('en camino','on the way','راستے میں')+' '+tkDays(x.sent||x.date)+tkL(' días',' days',' دن');
 // al guardar la venta se conservan los datos del envío
+const tkDup=(t,id)=>{const k=v=>/^https:/i.test(v)?v:v.replace(/-/g,'');return rows.find(x=>x.trk&&x.id!==id&&k(x.trk)===k(t))};
+const tkDupMsg=x=>'⛔ '+tkL('Este código ya está en ','This code is already on ','یہ کوڈ پہلے سے اس پر لگا ہے: ')+x.code+' · '+x.name;
 function tkForm(old){const t=tkClean($('trk').value),o=old||{};if(!t)return{};return t===o.trk?{trk:t,sent:o.sent||today(),...(o.arr?{arr:o.arr}:{}),...(o.vin?{vin:o.vin}:{})}:{trk:t,sent:today()}}
 {const raw=(t,c)=>el('b','raw'+(c?' '+c:''),t),strip=x=>{const {trk,sent,arr,vin,...o}=data(x);return o};
 const put=async(x,d,m)=>{try{await col.doc(x.id).set(d);$('tkmsg').textContent=m;return true}catch(e){$('tkmsg').textContent=tkL('No se pudo guardar. Inténtalo otra vez.','Could not save. Try again.','محفوظ نہیں ہوا، دوبارہ کوشش کریں۔');return false}};
-let cur=null;const edit=x=>{cur=x;$('tkn').textContent=x.code+' · '+x.name;$('tki').value=x.trk||'';$('tke').textContent='';$('tkdel').hidden=!x.trk;$('tkd').showModal()};
-$('tkx').onclick=()=>$('tkd').close();
-$('tkf').onsubmit=async e=>{e.preventDefault();const t=tkClean($('tki').value);if(!t){$('tke').textContent='Escribe el código.';return}
-  const same=t===cur.trk;if(same||await put(cur,{...strip(cur),trk:t,sent:today()},'✅ '+cur.code))$('tkd').close()};
+let cur=null,sure=false;const fail=(t,rw)=>{$('tke').replaceChildren(rw?raw(t):el('span','',t))};
+const ask=on=>{$('tkc').hidden=!on;$('tksave').hidden=on;$('tkdel').hidden=on||!cur.trk};
+const edit=x=>{cur=x;sure=false;$('tkn').textContent=x.code+' · '+x.name;$('tkp').replaceChildren(pic(x.name));$('tki').value=x.trk||'';$('tks').value=x.sent||today();$('tks').max=$('tka').max=today();$('tka').value=x.arr||'';$('tkal').hidden=!x.arr;$('tke').replaceChildren();ask(false);$('tkd').showModal()};
+$('tkx').onclick=()=>$('tkd').close();$('tkno').onclick=()=>{ask(false);$('tki').focus()};$('tkyes').onclick=()=>{sure=true;$('tkf').requestSubmit()};$('tki').oninput=()=>{$('tke').replaceChildren();sure=false};
+$('tkf').onsubmit=async e=>{e.preventDefault();const t=tkClean($('tki').value);if(!t){fail('Escribe el código.');return}
+  const u=tkDup(t,cur.id);if(u){sure=false;ask(false);fail(tkDupMsg(u),1);return}
+  const sent=$('tks').value||today(),arr=cur.arr?$('tka').value:'';if(arr&&arr<sent){sure=false;ask(false);fail('La llegada no puede ser antes del envío.');return}
+  if(t!==cur.trk&&!sure){$('tkcc').textContent=tkShow(t);$('tkcn').textContent=cur.code+' · '+cur.name;ask(true);$('tkc').scrollIntoView({block:'center'});return}
+  sure=false;const same=t===cur.trk;if(await put(cur,{...strip(cur),trk:t,sent,...(same&&arr?{arr}:{}),...(same&&arr&&cur.vin?{vin:cur.vin}:{})},'✅ '+cur.code))$('tkd').close();else{ask(false);fail('No se pudo guardar. Inténtalo otra vez.')}};
+$('dlg').addEventListener('submit',e=>{if(e.target!==$('form'))return;const t=tkClean($('trk').value),u=t&&tkDup(t,editing&&editing.id);if(u){e.preventDefault();e.stopImmediatePropagation();$('err').textContent=tkDupMsg(u);$('trk').focus()}},true);
 $('tkdel').onclick=async()=>{if(await put(cur,strip(cur),''))$('tkd').close()};
 document.querySelectorAll('.paste').forEach(b=>b.onclick=async()=>{const i=$(b.dataset.for);try{const t=await navigator.clipboard.readText();if(!t)throw 0;i.value=tkClean(t)}catch(e){i.focus();(b.dataset.for==='tki'?$('tke'):$('err')).textContent='Mantén pulsado el cuadro y elige Pegar.'}});
 const btns=x=>{const d=el('div','tkb'),a=el('a','w');a.href=tkUrl(x.trk);a.target='_blank';a.rel='noopener noreferrer';a.append(raw(tkL('📍 ¿Dónde está?','📍 Where is it?','📍 کہاں ہے؟')));d.append(a);
   const b=el('button',x.arr&&!x.vin?'y':'g');b.type='button';
-  if(!x.arr){b.append(raw(tkL('✅ Ha llegado','✅ It arrived','✅ پہنچ گیا')));b.onclick=()=>{b.disabled=true;put(x,{...data(x),arr:today()},'✅ '+x.code).then(k=>{if(!k)b.disabled=false})}}
-  else if(!x.vin){b.append(raw(tkL('💰 Ya está en Vinted','💰 It is in Vinted','💰 Vinted میں آ گئے')));b.onclick=()=>{b.disabled=true;put(x,{...data(x),vin:today()},'💰 '+x.code).then(k=>{if(!k)b.disabled=false})}}
+  const twice=(label,f)=>{let ok=false,tm;b.append(raw(label));b.onclick=()=>{if(!ok){ok=true;b.replaceChildren(raw(tkL('¿Seguro? Toca otra vez','Sure? Tap again','پکا؟ دوبارہ دبائیں')));b.classList.add('ask');tm=setTimeout(()=>{ok=false;b.classList.remove('ask');b.replaceChildren(raw(label))},4000);return}clearTimeout(tm);b.disabled=true;f()}};
+  if(!x.arr){twice(tkL('✅ Ha llegado','✅ It arrived','✅ پہنچ گیا'),()=>{put(x,{...data(x),arr:today()},'✅ '+x.code).then(k=>{if(!k)paint()})})}
+  else if(!x.vin){twice(tkL('💰 Ya está en Vinted','💰 It is in Vinted','💰 Vinted میں آ گئے'),()=>{put(x,{...data(x),vin:today()},'💰 '+x.code).then(k=>{if(!k)paint()})})}
   else{b.append(raw(tkL('🏦 Cobrado en banco','🏦 Paid in bank','🏦 بینک میں آ گئے')));b.onclick=()=>pay_(x)}
-  d.append(b);return d};
+  d.append(b);
+  if(x.arr){const u=el('button','back');u.type='button';u.append(raw('↩ '+(x.vin?tkL('Quitar 💰 Vinted (error)','Remove 💰 Vinted (mistake)','غلطی: 💰 Vinted ہٹائیں'):tkL('Quitar ✅ Llegó (error)','Remove ✅ Arrived (mistake)','غلطی: ✅ پہنچا ہٹائیں'))));
+    u.onclick=()=>{u.disabled=true;const c=data(x);if(c.vin)delete c.vin;else delete c.arr;put(x,c,'↩ '+x.code).then(k=>{if(!k)u.disabled=false})};d.append(u)}
+  return d};
 const paint=()=>{const a=tkOpen();$('trkbox').hidden=!a.length;
   $('tklist').replaceChildren(...a.map(x=>{const d=el('div','row'),h=el('div','line'),l=el('div'),g=el('div','stg');l.style.flex='1';l.append(el('div','name',x.code+'  '+x.name));
     const c=el('button','tkc',tkShow(x.trk)+'  ✏️');c.type='button';c.onclick=()=>edit(x);l.append(c);h.append(pic(x.name),l);
@@ -1353,6 +1375,12 @@ Pulsa ☰, luego Copia de seguridad. Guarda el archivo en iCloud o Drive.|Tap �
 Paquetes en camino|Parcels on the way|راستے والے پارسل
 Pega aquí el código o el enlace que te da Vinted.|Paste the code or link that Vinted gives you.|وِنٹڈ والا کوڈ یا لنک یہاں ڈالیں۔
 Guardar código|Save code|کوڈ محفوظ کریں
+Fecha de envío|Sent date|بھیجنے کی تاریخ
+Fecha de llegada|Arrival date|پہنچنے کی تاریخ
+¿Es el código de este artículo?|Is this the code for this item?|کیا یہ کوڈ اسی چیز کا ہے؟
+✅ Sí, guardar|✅ Yes, save|✅ جی، محفوظ کریں
+✏️ No, corregir|✏️ No, fix it|✏️ نہیں، ٹھیک کریں
+La llegada no puede ser antes del envío.|Arrival cannot be before sending.|پہنچنے کی تاریخ بھیجنے سے پہلے نہیں ہو سکتی۔
 Quitar código|Remove code|کوڈ ہٹائیں
 Escribe el código.|Type the code.|کوڈ لکھیں۔
 Mantén pulsado el cuadro y elige Pegar.|Press and hold the box, then choose Paste.|خانے کو دبا کر رکھیں اور پیسٹ چنیں۔
