@@ -320,7 +320,7 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 <button class="btn pri" id="tksave">Guardar código</button><button type="button" class="btn bad" id="tkdel">Quitar código</button><button type="button" class="btn" id="tkx">Cancelar</button></form></dialog>
 <main>
 <header class="hd">
-<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V23</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V24</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button type="button" id="sideb" aria-label="Menú">☰</button><button type="button" id="eye" aria-label="Ocultar importes">👁</button><button id="theme" type="button"></button><button type="button" id="helpb" aria-label="Ayuda">❓</button><button id="hist" type="button">Historial</button></div>
 <div class="hb"><button type="button" id="pdf">🖨️ PDF</button><button type="button" id="pdfwa">📲 PDF WhatsApp</button></div>
@@ -347,6 +347,7 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 <div class="scroll"><table><thead><tr><th>Código</th><th>Artículo y fecha venta</th><th class="or">Precio de compra</th><th>Precio de venta</th><th class="gn">Beneficio</th><th>Recibido en cuenta (*4434)</th></tr></thead>
 <tbody id="list"></tbody><tfoot><tr><td colspan="2">TOTAL</td><td id="fb"></td><td id="fs"></td><td id="fg"></td><td id="fr" style="text-align:left"></td></tr></tfoot></table></div></div>
 <div class="box adm" id="prevb" hidden></div>
+<div class="box adm" id="backb" hidden></div>
 <div class="box"><h2>Resumen total</h2><div class="kpi o"><small>1. Compra</small><b id="rb">–</b><em>Coste Total</em></div><div class="kpi bl"><small>2. Venta</small><b id="rs">–</b><em id="rn"></em></div>
 <div class="sign"><p>Firma / Sello — SANTS MOBIL 359</p><p>Verificado: La Caixa (*4434)</p></div></div>
 <div class="box"><div class="chips" style="margin:0"><button type="button" id="share">🔗 Copiar enlace para otro teléfono</button></div><p class="meta" id="shmsg" role="status" style="word-break:break-all;margin:8px 0 0">El enlace no lleva la contraseña.</p></div>
@@ -405,6 +406,7 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 <div class="two"><label>Fecha de venta<input id="date" type="date" required></label><label>Fecha de cobro<input id="paid" type="date"></label></div>
 <label>Hora de cobro<input id="ptm" type="time"></label>
 <label>Código<input id="code" required></label>
+<label id="refl">🏷️ Código del sistema principal<input id="ref" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
 <label>📦 Código de seguimiento<span class="tkin"><input id="trk" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="300"><button type="button" class="paste" data-for="trk">📋 Pegar</button></span></label>
 <label>¿Cómo paga?<select id="how"><option value="">Pendiente / sin indicar</option><option value="banco">🏦 Banco</option><option value="efectivo">💵 Efectivo</option><option value="credito">🤝 Crédito (fiado)</option></select></label>
 <div id="scbox" hidden><label>Cliente<select id="sccl"></select></label>
@@ -418,7 +420,7 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 <button class="btn pri">Guardar cambios</button>
 <button type="button" class="btn" id="cancel">Cancelar</button>
 <button type="button" class="btn" id="rcpt">🧾 Recibo PDF</button>
-<button type="button" class="btn" id="ret">↩ Devolución (vuelve al stock)</button>
+<button type="button" class="btn" id="ret">↩ Devuelta (fuera de las cuentas, vuelve al stock)</button>
 <button type="button" class="btn bad" id="del">Eliminar venta</button>
 </form>
 </dialog>
@@ -456,6 +458,8 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.foot .btn{width:auto;margin:0;padding:12px 22px}
 </style>
 <style>
+/* V24 */
+.refc{display:inline-block;background:#7c3aed;color:#fff;border-radius:8px;padding:2px 8px;font-size:12.5px;margin-top:4px}.tkb .got{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}#backb{border:2px solid #b3261e}#backb .pm{margin-top:0;border:0}#backb summary{padding:4px 2px}#backb summary small{color:var(--mute);display:block;margin-top:4px}#backb .ml{padding:10px 0 0}.ub{min-height:44px;width:100%;border-radius:12px;border:2px solid #b3261e;color:#b3261e;background:var(--card);font-weight:700;margin:0 0 12px}:root[data-theme=dark] .ub{color:#ff9a90}
 /* V22: meses */
 #mxtra{display:grid;gap:8px;margin:10px 0 12px}#mxtra button,#mxtra .in{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:50px;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;text-align:left;border:2px solid var(--line);background:var(--card)}#mxtra .old{border-color:#c2410c;color:#c2410c}#mxtra .in{border-color:#067a52;color:#067a52}#mxtra .back{justify-content:center;background:#1d4ed8;border-color:#1d4ed8;color:#fff}#mxtra .new{justify-content:center;background:#7c3aed;border-color:#7c3aed;color:#fff}#mxtra b:last-child{white-space:nowrap}
 :root[data-theme=dark] #mxtra .old{color:#ffb088}:root[data-theme=dark] #mxtra .in{color:#6fdcae}
@@ -503,7 +507,7 @@ pdfLoad();
 </script>
 <script>
 const $=i=>document.getElementById(i);
-let col=null,rows=[],filter='all',editing=null,armed=false,scol=null,items=[],sedit=null,sarmed=false,fromStock=null,view='home';
+let col=null,rows=[],gone=[],filter='all',editing=null,armed=false,scol=null,items=[],sedit=null,sarmed=false,fromStock=null,view='home';
 const eur=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'});
 const cents=n=>Math.round(n*100);
 const sum=(a,f)=>a.reduce((t,r)=>t+cents(f(r)),0)/100;
@@ -547,12 +551,12 @@ function render(){
   const names={all:['Todas',R.length],paid:['Recibidos',p.length],pend:['Pendientes',np]};
   document.querySelectorAll('[data-f]').forEach(x=>x.textContent=names[x.dataset.f][0]+' ('+names[x.dataset.f][1]+')');
   const q=$('q').value.trim().toLowerCase();
-  const show=(q?rows:R).filter(r=>(filter==='all'||(filter==='paid')===!!r.paid)&&(r.code+' '+r.name+' '+day(r.date)+' '+day(r.paid)).toLowerCase().includes(q));
+  const show=(q?rows:R).filter(r=>(filter==='all'||(filter==='paid')===!!r.paid)&&(r.code+' '+(r.ref||'')+' '+r.name+' '+day(r.date)+' '+day(r.paid)).toLowerCase().includes(q));
   const by={date:(x,y)=>x.date.localeCompare(y.date),gain:(x,y)=>profit(y)-profit(x),sell:(x,y)=>y.sell-x.sell}[order];
   if(by)show.sort(by);
   $('list').replaceChildren(...show.map(r=>{
     const tr=el('tr'),d=profit(r),ar=el('td','ar'),st=el('td','st '+(r.paid?'ok':'no'));
-    const a=el('button');a.type='button';const ic=pic(r.name);ic.style.display='flex';a.append(ic,el('b','',r.name),el('small','','Vendido: '+day(r.date)));a.onclick=()=>open_(r);ar.append(a);
+    const a=el('button');a.type='button';const ic=pic(r.name);ic.style.display='flex';a.append(ic,el('b','',r.name),el('small','','Vendido: '+day(r.date)),...(r.ref?[el('b','raw refc','🏷️ '+r.ref)]:[]));a.onclick=()=>open_(r);ar.append(a);
     const sb_=el('button','',r.paid?(r.method==='efectivo'?'Recibido en efectivo:':r.method==='credito'?'Recibido (crédito):':'Recibido en cuenta:')+'\n'+day(r.paid)+(r.paidTime?' ('+r.paidTime+'h)':'')+' ✅'+(r.method==='efectivo'||r.method==='credito'?'':' La Caixa: *4434')+'  ✏️':'Pendiente de ingreso\n(*4434) ⏳  ✏️');sb_.type='button';sb_.style.whiteSpace='pre-line';sb_.onclick=()=>r.paid&&r.method==='credito'?open_(r):pay_(r);sb_.style.minWidth='190px';sb_.style.textAlign='left';st.append(sb_);
     const be=el('td','be',signed(d));be.style.color='var(--'+(d<0?'bad':d>0?'ok':'mute')+')';
     tr.append(el('td','cd',r.code),ar,el('td','bu',eur(r.buy)),el('td','se',eur(r.sell)),be,st);return tr}));
@@ -573,9 +577,9 @@ $('yes').onclick=()=>seg(true);$('no').onclick=()=>seg(false);
 // V20: aviso al grupo de WhatsApp. Nunca lleva compra ni beneficio
 let gk='bank',gx=null,gl='es';try{gl=localStorage.getItem('sm359v_grp')||'es'}catch(e){}
 const GT={es:['DINERO RECIBIDO','En la cuenta de la empresa','En efectivo','Importe','Vendido','Recibido','Hora'],en:['PAYMENT RECEIVED','In the company account','In cash','Amount','Sold','Received','Time'],ur:['پیسے آ گئے','کمپنی کے اکاؤنٹ میں','نقد','رقم','بِکنے کی تاریخ','پیسے آنے کی تاریخ','وقت']};
-const GS={es:['EL CLIENTE YA LO TIENE','Le ha gustado, está contento','EL PRODUCTO VUELVE A LA TIENDA','PROBLEMA CON UN CLIENTE','Motivo','Nota','Fecha'],en:['THE CLIENT HAS IT','The client likes it and is happy','ITEM COMING BACK','PROBLEM WITH A CLIENT','Why','Note','Date'],ur:['چیز کلائنٹ کو مل گئی','کلائنٹ کو پسند آئی، خوش ہے','چیز واپس آ رہی ہے','کلائنٹ کو مسئلہ ہے','وجہ','نوٹ','تاریخ']};
-const grpText=x=>{if(gk!=='bank'){const g=GS[gl]||GS.es,t=GT[gl]||GT.es,pr=gk==='prob';return [pr?(x.ret?'↩️ *'+g[2]+'*':'⚠️ *'+g[3]+'*'):'✅ *'+g[0]+'*',...(!pr&&x.like?['😊 '+g[1]]:[]),'','📦 '+(x.code?'*'+x.code+'* · ':'')+x.name,'💶 '+t[3]+': *'+eur(x.sell)+'*',...(pr&&x.why?['❓ '+g[4]+': *'+whyName(x.why,gl)+'*']:[]),...(pr&&x.note?['📝 '+g[5]+': '+x.note]:[]),'📅 '+g[6]+': '+day(pr?x.prob:x.arr)].join('\n')}
-  const t=GT[gl]||GT.es,c=x.method==='efectivo';return ['✅ *'+t[0]+'*',(c?'💵 '+t[2]:'🏦 '+t[1]),'','📦 '+(x.code?'*'+x.code+'* · ':'')+x.name,'💶 '+t[3]+': *'+eur(x.sell)+'*','🛒 '+t[4]+': '+day(x.date),'📅 '+t[5]+': '+day(x.paid),...(x.paidTime?['🕗 '+t[6]+': '+x.paidTime]:[])].join('\n')};
+const GS={es:['EL CLIENTE YA LO TIENE','Le ha gustado, está contento','EL PRODUCTO VUELVE A LA TIENDA','PROBLEMA CON UN CLIENTE','Motivo','Nota','Fecha','EL PRODUCTO YA ESTÁ EN LA TIENDA','Código del sistema'],en:['THE CLIENT HAS IT','The client likes it and is happy','ITEM COMING BACK','PROBLEM WITH A CLIENT','Why','Note','Date','THE ITEM IS BACK IN THE SHOP','System code'],ur:['چیز کلائنٹ کو مل گئی','کلائنٹ کو پسند آئی، خوش ہے','چیز واپس آ رہی ہے','کلائنٹ کو مسئلہ ہے','وجہ','نوٹ','تاریخ','چیز دکان پر واپس آ گئی','سسٹم کا کوڈ']};
+const grpText=x=>{if(gk!=='bank'){const g=GS[gl]||GS.es,t=GT[gl]||GT.es,pr=gk==='prob';return [pr?(x.back?'📥 *'+g[7]+'*':x.ret?'↩️ *'+g[2]+'*':'⚠️ *'+g[3]+'*'):'✅ *'+g[0]+'*',...(!pr&&x.like?['😊 '+g[1]]:[]),'','📦 '+(x.code?'*'+x.code+'* · ':'')+x.name,...(x.ref?['🏷️ '+g[8]+': '+x.ref]:[]),'💶 '+t[3]+': *'+eur(x.sell)+'*',...(pr&&x.why?['❓ '+g[4]+': *'+whyName(x.why,gl)+'*']:[]),...(pr&&x.note?['📝 '+g[5]+': '+x.note]:[]),'📅 '+g[6]+': '+day(x.back||(pr?x.prob:x.arr))].join('\n')}
+  const t=GT[gl]||GT.es,c=x.method==='efectivo';return ['✅ *'+t[0]+'*',(c?'💵 '+t[2]:'🏦 '+t[1]),'','📦 '+(x.code?'*'+x.code+'* · ':'')+x.name,...(x.ref?['🏷️ '+(GS[gl]||GS.es)[8]+': '+x.ref]:[]),'💶 '+t[3]+': *'+eur(x.sell)+'*','🛒 '+t[4]+': '+day(x.date),'📅 '+t[5]+': '+day(x.paid),...(x.paidTime?['🕗 '+t[6]+': '+x.paidTime]:[])].join('\n')};
 const grpPaint=()=>{const m=grpText(gx);$('gmsg').textContent=m.replace(/\*/g,'');$('gmsg').dir=gl==='ur'?'rtl':'ltr';$('ggo').href='https://wa.me/?text='+encodeURIComponent(m);for(const b of document.querySelectorAll('#glang button'))b.setAttribute('aria-pressed',b.dataset.g===gl)};
 const grpOpen=(x,k='bank')=>{gk=k;gx=x;grpPaint();$('gdlg').showModal();$('gdlg').scrollTop=0};
 for(const b of document.querySelectorAll('#glang button'))b.onclick=()=>{gl=b.dataset.g;try{localStorage.setItem('sm359v_grp',gl)}catch(e){}grpPaint()};
@@ -592,14 +596,14 @@ try{const t=localStorage.getItem('tema');if(t)root.dataset.theme=t}catch(e){}
 icon();
 $('theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('tema',root.dataset.theme)}catch(e){}icon()};
 function open_(r){
-  editing=r;armed=false;fromStock=null;$('err').textContent='';$('del').textContent='Eliminar venta';$('rcpt').hidden=$('del').hidden=$('pay').hidden=$('ret').hidden=!r;$('ret').dataset.armed='';$('ret').textContent='↩ Devolución (vuelve al stock)';
+  editing=r;armed=false;fromStock=null;$('err').textContent='';$('del').textContent='Eliminar venta';$('rcpt').hidden=$('del').hidden=$('pay').hidden=$('ret').hidden=!r;$('ret').dataset.armed='';$('ret').textContent='↩ Devuelta (fuera de las cuentas, vuelve al stock)';
   $('ft').textContent=r?'Editar venta':'Nueva venta';
   $('pick').hidden=!!r;$('pq').value='';$('pres').replaceChildren();
   if(r)$('pay').textContent=r.paid?'Marcar como pendiente':'Marcar como cobrada hoy';
-  const next='S-'+String(Math.max(0,...rows.map(x=>parseInt(x.code.replace(/\D/g,''))||0))+1).padStart(2,'0');
+  const next='S-'+String(Math.max(0,...[...rows,...gone].map(x=>parseInt(x.code.replace(/\D/g,''))||0))+1).padStart(2,'0');
   const v=r||{code:next,name:'',date:today(),buy:'',sell:'',paid:''};
   for(const [i,k] of [['code','code'],['name','name'],['date','date'],['pb','buy'],['ps','sell'],['paid','paid']])$(i).value=v[k];
-  $('ptm').value=v.paidTime||'';
+  $('ptm').value=v.paidTime||'';$('ref').value=v.ref||'';
   saleExtra(r);
   $('dlg').showModal();
 }
@@ -690,7 +694,7 @@ function pendRender(){
 }
 $('backup').onclick=async()=>{
   if(!col||!klcol){$('bkmsg').textContent='Los datos todavía se están cargando.';return}
-  const all={fecha:new Date().toISOString(),ventas:rows,stock:items,credit:credits,client:clients,wallet:moves};
+  const all={fecha:new Date().toISOString(),ventas:[...rows,...gone],stock:items,credit:credits,client:clients,wallet:moves};
   const dl=await window.claude.use('downloads');await dl.save({filename:'Copia Sants Mobil '+today()+'.json',data:new Blob([JSON.stringify(all,null,1)],{type:'application/json'})});
   $('bkmsg').textContent='Copia creada: '+rows.length+' ventas, '+clients.length+' clientes. Guárdala en Archivos y no la compartas.';
   smBacked();
@@ -730,7 +734,7 @@ $('form').onsubmit=async e=>{
     const done=how==='credito'&&had>=sell;
     const paid=how==='credito'?(done?(old&&old.paid||today()):''):$('paid').value;
     if(old&&old.paid&&!paid&&!await askPin('Quitar el cobro: '+old.name))return;
-    const d={...tkForm(old),...((from||old?.sid)?{sid:from?from.id:old.sid}:{}),...(how?{method:how}:{}),code:$('code').value.trim(),name:$('name').value.trim(),date:$('date').value,buy:+$('pb').value,sell,paid,
+    const d={...tkForm(old),...((from||old?.sid)?{sid:from?from.id:old.sid}:{}),...(how?{method:how}:{}),...($('ref').value.trim()?{ref:$('ref').value.trim()}:{}),code:$('code').value.trim(),name:$('name').value.trim(),date:$('date').value,buy:+$('pb').value,sell,paid,
       paidTime:paid?(how==='credito'?(old&&old.paidTime||now()):$('ptm').value):''};
     let who=null;
     if(how==='credito')who=await saveClient('sc');
@@ -751,7 +755,7 @@ $('share').onclick=async()=>{let u='';try{u=await window.smLink();await navigato
 $('new').onclick=()=>{if(col)open_(null)};
 $('order').onchange=()=>{order=$('order').value;render()};
 $('reset').onclick=()=>{$('q').value='';order=$('order').value='code';document.querySelector('[data-f=all]').click()};
-$('ret').onclick=async()=>{const r=editing;await giveBack(r,$('ret'));if(!rows.some(x=>x.id===r.id))$('dlg').close()};
+$('ret').onclick=async()=>{const r=editing;if(await giveBack(r,$('ret')))$('dlg').close()};
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;$('stock').hidden=view!=='stock';$('msg').hidden=view!=='home';$('credit').hidden=view!=='credit';$('wallet').hidden=view!=='wallet';document.querySelectorAll('[data-v]').forEach(x=>x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));$('home').hidden=b.dataset.v!=='home';document.querySelector('.hd').hidden=view!=='home';scrollTo(0,0);if(col)render()});
 $('csv').onclick=async()=>{const t=['Código;Artículo;Fecha venta;Compra;Venta;Beneficio;Cobrado;Hora',...rows.map(r=>[r.code,'"'+r.name.replace(/"/g,'""')+'"',day(r.date),...[r.buy,r.sell,profit(r)].map(n=>n.toFixed(2).replace('.',',')),day(r.paid),r.paidTime||''].join(';'))].join('\n');
@@ -782,7 +786,7 @@ function logged(db,name,arr){const c=raw[name]=db.collection(name);
     try{await lcol.doc(last.id).set({changes:last.changes,by:window.smWho||null})}catch(e){$('herr').textContent='Un movimiento no se pudo anotar.'}};
   return{onSnapshot:(...a)=>c.onSnapshot(...a),doc:id=>({set:d=>write(id,d),delete:()=>write(id,null)})}}
 function title(h){const v=h.changes.find(x=>x.c==='ventas'),x=v||h.changes[0],o=x.after||x.before||{};
-  const what=v?(!x.before?'Venta nueva':!x.after?'Venta eliminada o devuelta':x.before.paid!==x.after.paid?(x.after.paid?'Marcada cobrada':'Vuelta a pendiente'):'Venta editada'):(!x.before||!x.after?'Cambio de stock':'Stock: '+x.before.qty+' → '+x.after.qty);
+  const what=v?(!x.before?'Venta nueva':!x.after?'Venta eliminada':!x.before.back&&x.after.back?'Devuelta':x.before.back&&!x.after.back?'Devolución anulada':x.before.paid!==x.after.paid?(x.after.paid?'Marcada cobrada':'Vuelta a pendiente'):'Venta editada'):(!x.before||!x.after?'Cambio de stock':'Stock: '+x.before.qty+' → '+x.after.qty);
   return what+' · '+(o.name||'')}
 function histRender(){
   $('hl').replaceChildren(...logs.filter(h=>!histWorker||h.by?.role==='worker').slice(0,60).map(h=>{const c=el('div','row');
@@ -795,7 +799,7 @@ async function revert(h,b){
   b.disabled=true;$('herr').textContent='';
   const changes=h.changes.filter(x=>x.c!=='stock');
   if(!changes.length){$('herr').textContent='Este movimiento es del stock antiguo y no se puede deshacer.';return}
-  const cur=x=>{const r=(x.c==='ventas'?rows:items).find(y=>y.id===x.id);return r?data(r):null};
+  const cur=x=>{const r=(x.c==='ventas'?[...rows,...gone]:items).find(y=>y.id===x.id);return r?data(r):null};
   const lastOf=new Map(changes.map(x=>[x.c+x.id,x]));
   if([...lastOf.values()].some(x=>norm(cur(x))!==norm(x.after))){$('herr').textContent='Hay cambios posteriores en este artículo. Deshaz primero los más recientes.';b.disabled=false;return}
   try{for(const x of [...changes].reverse()){const d=raw[x.c].doc(x.id);if(x.before)await d.set(x.before);else await d.delete()}
@@ -814,7 +818,14 @@ async function giveBack(r,b){
   const it=list.find(x=>x.id===r.sid)||list.find(x=>x.name===r.name&&x.buy===r.buy);
   const id=it?it.id:'s'+Date.now();
   try{await scol.doc(id).set(it?{...data(it),qty:Math.max(0,it.qty)+1}:{name:r.name,buy:r.buy,sell:r.sell,qty:1})}catch(e){b.disabled=false;b.textContent='No se pudo devolver';return}
-  try{await col.doc(r.id).delete();await dropSaleCredit(r.id)}catch(e){b.textContent='Stock sumado; borra la venta a mano'}
+  const d={...data(r),back:today(),bsid:id};if(d.method==='credito'){d.method='';d.paid='';d.paidTime=''}
+  try{await col.doc(r.id).set(d);if(r.method==='credito')await dropSaleCredit(r.id);b.disabled=false;return {...d,id:r.id}}catch(e){b.disabled=false;b.textContent='Stock sumado; la venta no se pudo marcar. Inténtalo otra vez.'}
+}
+// anular una devolución: la venta vuelve a las cuentas y el stock baja 1
+async function unBack(r,b){
+  if(!await askPin('Anular devolución: '+r.name))return;b.disabled=true;
+  const {back,bsid,...d}=data(r),it=items.find(x=>x.id===bsid);
+  try{await col.doc(r.id).set(d);if(it){if(it.qty>1)await scol.doc(it.id).set({...data(it),qty:it.qty-1});else await drop(it)}}catch(e){b.disabled=false}
 }
 function pick(r){fromStock=r;$('name').value=r.name;$('pb').value=r.buy;$('ps').value=r.sell||'';$('pq').value='';
   $('pres').replaceChildren(el('div','meta','✓ Del stock (quedan '+r.qty+'). Al guardar se descuenta 1.'))}
@@ -857,7 +868,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V23',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V24',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -874,12 +885,12 @@ function report(){
       if(d.section!=='body'||d.column.index!==6||!String(d.cell.raw).startsWith('Recibido'))return;
       const x=d.cell.x+d.cell.width-5,y=d.cell.y+d.cell.height/2-1.8;doc.setFillColor(76,175,60);doc.roundedRect(x,y,3.6,3.6,.6,.6,'F');
       doc.setDrawColor(255);doc.setLineWidth(.45);doc.line(x+.8,y+1.9,x+1.5,y+2.7);doc.line(x+1.5,y+2.7,x+2.9,y+1)},
-    body:list.map(r=>[r.code,latin(r.name),day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?(r.method==='efectivo'?'Recibido en efectivo:':r.method==='credito'?'Recibido (crédito):':'Recibido en cuenta:\n(*4434)')+'\n'+day(r.paid)+(r.paidTime?'\n('+r.paidTime+'h)':''):'Pendiente de ingreso\n(*4434)']),
+    body:list.map(r=>[r.code,latin(r.name)+(r.ref?'\nRef: '+latin(r.ref):''),day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?(r.method==='efectivo'?'Recibido en efectivo:':r.method==='credito'?'Recibido (crédito):':'Recibido en cuenta:\n(*4434)')+'\n'+day(r.paid)+(r.paidTime?'\n('+r.paidTime+'h)':''):'Pendiente de ingreso\n(*4434)']),
     foot:[[{content:'TOTAL ('+list.length+' ventas)',colSpan:3,styles:{halign:'left'}},eur(sum(list,r=>r.buy)),eur(sum(list,r=>r.sell)),signed(sum(list,profit)),{content:'Recibido '+eur(got)+'\nPendiente '+eur(pend),styles:{halign:'left'}}]]});
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V23',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V24',14,y);
   return doc.output('blob');
 }
 let pdfUrl='',pdfFile=null;
@@ -888,7 +899,7 @@ const pdfShow=(blob,name)=>{if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.cre
   let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[pdfFile]}))}catch(e){}$('pfshare').hidden=!can;$('pfwa').hidden=can;$('pfdlg').showModal()};
 const pdfFail=e=>{$('pfok').hidden=true;$('pfbad').hidden=false;$('pferr').textContent=e?String(e.message||e).slice(0,160):'';$('pfdlg').showModal()};
 const printReport=()=>{const a=monRows().filter(r=>filter==='all'||(filter==='paid')===!!r.paid),w=$('prn'),T=(tag,t)=>el(tag,'raw',t),row=(c,h)=>{const q=el('tr');c.forEach(x=>q.append(T(h?'th':'td',x)));return q};
-  const pd=a.filter(r=>r.paid),pn=a.filter(r=>!r.paid),sl=x=>eur(sum(x,r=>r.sell)),t=el('table');t.append(row(['Cód.','Artículo','Fecha venta','Compra','Venta','Beneficio','Cobrado'],true),...a.map(r=>row([r.code,r.name,day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?'✓ '+day(r.paid):'Pendiente'])),row(['','TOTAL ('+a.length+')','',eur(sum(a,r=>r.buy)),sl(a),signed(sum(a,profit)),'']));
+  const pd=a.filter(r=>r.paid),pn=a.filter(r=>!r.paid),sl=x=>eur(sum(x,r=>r.sell)),t=el('table');t.append(row(['Cód.','Artículo','Fecha venta','Compra','Venta','Beneficio','Cobrado'],true),...a.map(r=>row([r.code,r.name+(r.ref?' · Ref: '+r.ref:''),day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?'✓ '+day(r.paid):'Pendiente'])),row(['','TOTAL ('+a.length+')','',eur(sum(a,r=>r.buy)),sl(a),signed(sum(a,profit)),'']));
   w.replaceChildren(T('h1','SANTS MOBIL 359'),T('p','Informe de Vinted'+(mon?' · '+mon.slice(5)+'/'+mon.slice(0,4):'')+' · Generado el '+day(today())+' '+now()),t,T('p','Recibido: '+sl(pd)+' ('+pd.length+') · Pendiente: '+sl(pn)+' ('+pn.length+')'));
   for(const d of document.querySelectorAll('dialog[open]'))d.close();document.body.classList.add('prn');setTimeout(()=>window.print(),60)};
 addEventListener('afterprint',()=>document.body.classList.remove('prn'));
@@ -908,9 +919,9 @@ $('pdf').onclick=async()=>{
   if(!db){$('lt').textContent='Abre este panel con tu cuenta de Claude.';return}
   lock(db);startMoney(db);roleSetup(db);scol=logged(db,'stock2',()=>items);
   scol.onSnapshot(s=>{items=s.docs.map(d=>({...d.data(),id:d.id}));ready=true;stockRender()},()=>{$('smsg').textContent='No se pudo cargar el stock.'});
-  col=logged(db,'ventas',()=>rows);
+  col=logged(db,'ventas',()=>[...rows,...gone]);
   lcol=db.collection('log');lcol.onSnapshot(s=>{logs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>b.id.localeCompare(a.id));histRender()},()=>{$('herr').textContent='No se pudo cargar el historial.'});
-  col.onSnapshot(s=>{rows=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));$('add').disabled=false;render()},
+  col.onSnapshot(s=>{const al=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.code.localeCompare(b.code,undefined,{numeric:true}));rows=al.filter(x=>!x.back);gone=al.filter(x=>x.back);$('add').disabled=false;render()},
     ()=>{$('msg').textContent='No se pudieron cargar las ventas. Cierra y vuelve a abrir el panel.'});
 })();
 </script>
@@ -1140,6 +1151,7 @@ const S=[['doc','📄','#5b4409','Datos del informe',()=>[document.querySelector
 ['dist','🍩','#7c3aed','Gráfico de ingresos',()=>[box('ring')]],
 ['list','📋','#2a4cd0','Lista de ventas',()=>[box('q'),document.querySelector('.tbox')],0,1],
 ['prev','📁','#1d4ed8','Meses anteriores',()=>[$('prevb')]],
+['backs','↩️','#b3261e','Devueltas',()=>[$('backb')]],
 ['res','🧮','#a34e14','Resumen total',()=>[box('rb')]],
 ['mes','📅','#be185d','Resumen por mes',()=>[$('months').previousElementSibling,$('months')]],
 ['link','🔗','#0369a1','Enlace para otro teléfono',()=>[box('share')]],
@@ -1281,6 +1293,7 @@ const tkAt=x=>{for(let i=4;i>0;i--)if(x[TKS[i][0]])return i;return 0};
 const tkName=i=>tkL(TKS[i][2],TKS[i][3],TKS[i][4]),tkProb=()=>tkL('Problema o devolución','Problem or return','مسئلہ یا واپسی');
 const WHY=[['roto','🔧','No funciona','It does not work','چلتی نہیں'],['golpe','📦','Llegó dañado','Arrived damaged','ٹوٹی ہوئی پہنچی'],['distinto','❌','No es como en el anuncio','Not as described','اشتہار جیسی نہیں'],['nogusta','😕','No le ha gustado','Did not like it','پسند نہیں آئی'],['norecoge','🏪','No lo recogió','Never collected it','لینے نہیں آیا'],['otro','✏️','Otro motivo','Other reason','کوئی اور وجہ']];
 const whyName=(k,l)=>{const w=WHY.find(w=>w[0]===k);return w?w[1]+' '+w[{es:2,en:3,ur:4}[l]]:''},uiL=()=>tkL('es','en','ur');
+window.whyN=whyName;
 const tkKeep=x=>Object.fromEntries(['trn','pick','arr','vin','prob','like','why','ret','note'].filter(k=>x[k]).map(k=>[k,x[k]]));
 const tkStage=x=>{const i=tkAt(x),d=x.prob||x[TKS[i][0]]||x.date,n=tkDays(d);return (x.prob?(x.ret?'↩️ '+tkL('Vuelve a la tienda','Coming back','واپس آ رہی ہے'):'⚠️ '+tkProb()):TKS[i][1]+' '+tkName(i)+(i===3&&x.like?' 😊':''))+' · '+day(d).slice(0,5)+(n?' · '+n+tkL(n===1?' día':' días',n===1?' day':' days',' دن'):'')};
 // al guardar la venta se conservan los datos del envío
@@ -1321,10 +1334,10 @@ $('stf').onsubmit=async e=>{e.preventDefault();const x=sx;if(sk==='bank'){$('std
   if(await put(x,d,'✅ '+x.code)){$('stdlg').close();if(sk==='prob'||sk==='arr')grpOpen({...x,like:0,why:'',ret:0,note:'',...d},sk)}else $('ste').textContent='No se pudo guardar. Inténtalo otra vez.'};
 const btns=x=>{const d=el('div','tkb'),a=el('a','w');a.href=tkUrl(x.trk);a.target='_blank';a.rel='noopener noreferrer';a.append(raw(tkL('📍 ¿Dónde está?','📍 Where is it?','📍 کہاں ہے؟')));
   const b=el('button','g');b.type='button';b.append(raw(tkL('🔄 Cambiar estado','🔄 Change status','🔄 اسٹیٹس بدلیں')));b.onclick=()=>status(x);
-  const p=el('button','pay full');p.type='button';p.append(raw(tkL('🏦 Ya cobrado','🏦 Already paid','🏦 پیسے مل گئے')));p.onclick=()=>pay_(x);d.append(a,b,p);if(x.prob||tkAt(x)===3){const q=el('button','pay full');q.type='button';q.append(raw(tkL('👥 Avisar al grupo','👥 Tell the group','👥 گروپ کو بتائیں')));q.onclick=()=>grpOpen(x,x.prob?'prob':'arr');d.append(q)}return d};
+  const p=el('button','pay full');p.type='button';p.append(raw(tkL('🏦 Ya cobrado','🏦 Already paid','🏦 پیسے مل گئے')));p.onclick=()=>pay_(x);d.append(a,b,p);if(x.prob||tkAt(x)===3){const q=el('button','pay full');q.type='button';q.append(raw(tkL('👥 Avisar al grupo','👥 Tell the group','👥 گروپ کو بتائیں')));q.onclick=()=>grpOpen(x,x.prob?'prob':'arr');d.append(q)}if(x.prob&&x.ret){const q=el('button','pay full adm got');q.type='button';q.append(raw(tkL('📥 Ya volvió a la tienda','📥 It is back in the shop','📥 دکان پر واپس آ گئی')));q.onclick=async()=>{const z=await giveBack(x,q);if(z)grpOpen(z,'prob')};d.append(q)}return d};
 const paint=()=>{const a=tkOpen();$('trkbox').hidden=!a.length;
   $('tklist').replaceChildren(...a.map(x=>{const d=el('div','row'),h=el('div','line'),l=el('div'),g=el('div','stg');l.style.flex='1';l.append(el('div','name',x.code+'  '+x.name));
-    const c=el('button','tkc',tkShow(x.trk)+'  ✏️');c.type='button';c.onclick=()=>edit(x);l.append(c);const w=tkDays(x.date),dw=raw(w+tkL(w===1?' día esperando':' días esperando',w===1?' day waiting':' days waiting',' دن سے انتظار'),'dw'+(w>=10?' hot':''));l.append(dw);h.append(pic(x.name),l,el('div','price',eur(x.sell)));if(w>=10)d.classList.add('old');
+    const c=el('button','tkc',tkShow(x.trk)+'  ✏️');c.type='button';c.onclick=()=>edit(x);if(x.ref)l.append(raw('🏷️ '+x.ref,'refc'));l.append(c);const w=tkDays(x.date),dw=raw(w+tkL(w===1?' día esperando':' días esperando',w===1?' day waiting':' days waiting',' دن سے انتظار'),'dw'+(w>=10?' hot':''));l.append(dw);h.append(pic(x.name),l,el('div','price',eur(x.sell)));if(w>=10)d.classList.add('old');
     const at=tkAt(x);TKS.forEach((t,i)=>{const s=el('span',i<=at?'on'+(i===at?' cur':''):'');s.append(el('i','',t[1]));g.append(s)});const now=el('div','now'+(x.prob?' bad':at===2?' wait':''));now.append(raw(tkStage(x)));if(x.prob&&(x.why||x.note))now.append(raw((x.why?whyName(x.why,uiL()):'')+(x.note?(x.why?' · ':'')+x.note:''),'whyl'));g.append(now);
     d.append(h,g,btns(x));return d}));
   // en Pendientes: añadir código a las ventas que no lo tienen
@@ -1368,12 +1381,16 @@ const prev=()=>{const m={};if(mon)for(const x of rows){const k=x.date.slice(0,7)
     for(const [c,n,v] of [['#1d4ed8','💶 '+L('Venta','Sold','فروخت'),eur(sell(a))],['#7c3aed','📈 '+L('Beneficio','Profit','بچت'),signed(sum(a,profit))],['#067a52','✅ '+L('Recibido','Received','پیسے آئے')+' ('+pd.length+')',eur(sell(pd))],['#b3261e','⏳ '+L('Pendiente','Pending','باقی')+' ('+pn.length+')',eur(sell(pn))]]){const q=el('div');q.style.background=c;const z=el('small');z.append(raw(n));q.append(z,raw(v));g.append(q)}
     s.append(t,g);d.append(s);d.open=opn.has(k);d.ontoggle=()=>d.open?opn.add(k):opn.delete(k);
     const l=el('div','ml'),b=el('button','rp');b.type='button';b.append(raw(L('📄 Informe y PDF de este mes','📄 Report and PDF of this month','📄 اس مہینے کی رپورٹ اور PDF')));b.onclick=()=>{back=mon;mon=k;render();repOpen()};l.append(b);
-    for(const x of a.slice().sort((p,q)=>q.date.localeCompare(p.date))){const r=el('button','rs'),tx=el('div','tx'),am=el('div','am',eur(x.sell)),p=profit(x);r.type='button';r.style.cssText='width:100%;text-align:left;--c:var(--'+(x.paid?'ok':'bad')+')';tx.append(el('b','name',x.name),el('small','',day(x.date)+(x.paid?' · ✅ '+day(x.paid):' · ⏳')));am.append(el('small',p<0?'bad':'',signed(p)));r.append(el('span','cd',x.code),tx,am);r.onclick=()=>open_(x);l.append(r)}
+    for(const x of a.slice().sort((p,q)=>q.date.localeCompare(p.date))){const r=el('button','rs'),tx=el('div','tx'),am=el('div','am',eur(x.sell)),p=profit(x);r.type='button';r.style.cssText='width:100%;text-align:left;--c:var(--'+(x.paid?'ok':'bad')+')';tx.append(el('b','name',x.name),el('small','',day(x.date)+(x.paid?' · ✅ '+day(x.paid):' · ⏳')+(x.ref?' · 🏷️ '+x.ref:'')));am.append(el('small',p<0?'bad':'',signed(p)));r.append(el('span','cd',x.code),tx,am);r.onclick=()=>open_(x);l.append(r)}
     d.append(l);return d}))};
 $('rep').addEventListener('close',()=>{if(back!==null){mon=back;back=null;render()}});
 // si el panel queda abierto al cambiar de mes, pasa solo al mes nuevo
 document.addEventListener('visibilitychange',()=>{const c=cur();if(!document.hidden&&c!==last){if(mon===last)mon=c;last=c;render()}});
-const o=render;render=()=>{o();extra();prev()};
+const backs=()=>{const a=gone.slice().sort((p,q)=>q.back.localeCompare(p.back));$('backb').hidden=!a.length;if(!a.length)return;
+  const d=el('details','pm'),s=el('summary'),t=el('div','mt'),l=el('div','ml');t.append(raw('↩️ '+L('Devueltas','Returned','واپس آئی چیزیں')+' ('+a.length+')'),el('i','','▼'));const i=el('small');i.append(raw(L('No cuentan en ventas ni en beneficio','Not counted in sales or profit','فروخت اور بچت میں نہیں گنی جاتیں')));s.append(t,i);d.append(s);d.open=opn.has('back');d.ontoggle=()=>d.open?opn.add('back'):opn.delete('back');
+  for(const x of a){const r=el('div','rs'),tx=el('div','tx'),b=el('button','ub');r.style.setProperty('--c','var(--bad)');tx.append(el('b','name',x.name));const z=el('small');z.append(raw('📥 '+day(x.back)+(x.why?' · '+whyN(x.why,ln()):'')+(x.note?' · '+x.note:'')+(x.ref?' · 🏷️ '+x.ref:'')));tx.append(z);b.type='button';b.append(raw(L('↩ Anular','↩ Undo','↩ واپس کریں')));b.onclick=()=>unBack(x,b);const am=el('div','am',eur(x.sell));r.append(el('span','cd',x.code),tx,am);l.append(r,b)}
+  d.append(l);$('backb').replaceChildren(d)};
+const o=render;render=()=>{o();extra();prev();backs()};
 document.addEventListener('click',e=>{if(e.target.closest('#langs'))setTimeout(render)})}
 </script>
 <script>
@@ -1526,6 +1543,9 @@ Meses anteriores|Previous months|پچھلے مہینے
 Puedes imprimirlo o guardarlo como PDF desde aquí.|You can print it or save it as PDF from here.|یہاں سے پرنٹ کریں یا PDF محفوظ کریں۔
 🖨️ Imprimir o guardar como PDF|🖨️ Print or save as PDF|🖨️ پرنٹ یا PDF محفوظ کریں
 🔁 Intentar otra vez|🔁 Try again|🔁 دوبارہ کوشش کریں
+🏷️ Código del sistema principal|🏷️ Main system code|🏷️ مین سسٹم کا کوڈ
+Devueltas|Returned|واپس آئی چیزیں
+↩ Devuelta (fuera de las cuentas, vuelve al stock)|↩ Returned (out of the totals, back to stock)|↩ واپس آ گئی (حساب سے باہر، اسٹاک میں)
 Guardar estado|Save status|اسٹیٹس محفوظ کریں
 La fecha no puede ser antes del envío.|The date cannot be before it was sent.|تاریخ بھیجنے سے پہلے کی نہیں ہو سکتی۔
 Quitar código|Remove code|کوڈ ہٹائیں
@@ -1566,7 +1586,7 @@ Pendiente / sin indicar|Pending / not set|باقی
 💵 Efectivo|💵 Cash|💵 نقد
 🤝 Crédito (fiado)|🤝 Credit|🤝 ادھار
 🧾 Recibo PDF|🧾 Receipt PDF|🧾 رسید PDF
-↩ Devolución (vuelve al stock)|↩ Return (back to stock)|↩ واپسی (اسٹاک میں)
+↩ Devuelta (fuera de las cuentas, vuelve al stock)|↩ Return (back to stock)|↩ واپسی (اسٹاک میں)
 Eliminar venta|Delete sale|فروخت ڈیلیٹ
 Panel|Panel|پینل
 Stock|Stock|اسٹاک
