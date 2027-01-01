@@ -27,7 +27,7 @@ dialog{border:6px solid var(--gold);border-radius:28px;width:min(93vw,440px);pad
 const BROKERS=[['wss://broker.emqx.io:8084/mqtt'],['wss://broker.hivemq.com:8884/mqtt'],['wss://mqtt.eclipseprojects.io:443/mqtt'],['wss://public.cloud.shiftr.io:443',{username:'public',password:'public'}]];
 const LS={get(k){try{return localStorage.getItem('rang_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('rang_'+k,v)}catch{}}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>(x%36).toString(36)).join('');
-const SU=['♠','♥','♣','♦'],VER='v3',$=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
+const SU=['♠','♥','♣','♦'],VER='v4',$=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
 const PL=[['Nadeem','😎','#c4203b'],['Sonu','🤠','#2568d8'],['Shakeel','🧔','#14833f'],['Tanveer','👳','#8a37c9'],['Waseem','🕶️','#b85a00'],['Jameel','🧢','#0a7d8c']];
 const dev=rid(8);let S=null,me=LS.get('name')||'',room=null,cl=[],conn=false,key=null,seen={},waitT=false,note='',G=J('opts',{v:0})||{v:0},rec=null;const ph=Object.assign(Object.create(null),J('photos',{}));const isOff=k=>!!((room&&S?.off)||G)[k],say=t=>t;
 const purl=Object.create(null),pu=n=>{const i=ph[n].img,o=purl[n];if(o&&o.i===i)return o.u;try{const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(i.slice(i.indexOf(',')+1)),c=>c.charCodeAt(0))],{type:'image/jpeg'}));if(o)setTimeout(()=>URL.revokeObjectURL(o.u),5000);purl[n]={i,u};return u}catch{return i}};
@@ -123,7 +123,7 @@ const COIN=20,MAXP=6,TURN=15,COMP=n=>/^Computer \d$/.test(n);
 const mine=()=>S?S.seats.findIndex(s=>s&&s.name===me&&!s.left):-1,online=s=>s.bot||s.name===me||Date.now()-(seen[s.name]||0)<25000,playing=()=>!!S&&['play','show'].includes(S.ph),busyNow=()=>!!(room&&S&&!S.solo&&playing()&&mine()>=0);
 const owner=()=>!!S&&S.ownName===me,ownOn=()=>S.seats.some(s=>s&&s.name===S.ownName&&!s.left&&online(s)),canGo=()=>mine()>=0&&(owner()||!ownOn());
 const myCoin=()=>+(LS.get('coin_'+me)??1000);
-const av=s=>s&&!s.bot&&ph[s.name]?.img?`<img alt="" src="${pu(s.name)}">`:s?.bot||COMP(s?.name)?'🤖':(PL.find(p=>p[0]===s?.name)||[0,'🙂'])[1];
+const av=s=>s&&!s.bot&&ph[s.name]?.img?`<img alt="" src="${pu(s.name)}">`:s?.bot||COMP(s?.name)?'🤖':(PLN().find(p=>p[0]===s?.name)||[0,'🙂'])[1];
 const el=(c,x,a,b)=>{const e=document.createElement(c==='emo'?'b':'p');if(c==='top')e.className='top';e.textContent=x;if(a!=null){e.style.left=a+'px';e.style.top=b+'px'}$('fx').append(e);setTimeout(()=>e.remove(),c==='top'?4200:2400)},toast=x=>el('',x),news=x=>{document.querySelectorAll('#fx .top').forEach(e=>e.remove());el('top',x);tone([600,450],.14,.4,'sine')};
 const save=()=>S.ph!=='gone'&&!S.solo&&LS.set('bt_'+room.id,JSON.stringify(S)),newer=m=>!S||m.v>S.v||(m.v===S.v&&m.by<S.by);
 const act=f=>{if(!conn||!S||S.ph==='gone')return;const s=structuredClone(S);if(f(s)===false)return;s.v++;s.by=dev;got(s);save();if(!s.solo)pub()};
@@ -189,7 +189,7 @@ const invite=async d=>{const p=peers[d];if(!p||!room||asked[d]>Date.now()-20000)
 // ---- Drawing ----
 const tabs=()=>`<div class="tabs"><button data-a="rang" style="background:#12808d">🎴 ${t('rang')}</button><button class="sel" style="background:#a3348f">👵 ${t('bh')}</button></div>`;
 const online1=()=>{const at=S?S.seats.filter(x=>!x.left).map(x=>x.name):[],by={};for(const d in peers)if(!by[peers[d].n]||peers[d].at>peers[by[peers[d].n]].at)by[peers[d].n]=d;
- const g=(J('regs',[])||[]).map(x=>x.n),all=[...new Set([...(g.length?g:PL.map(p=>p[0])),...Object.keys(by)])].filter(n=>n!==me&&!at.includes(n)).sort((a,b)=>(by[b]?1:0)-(by[a]?1:0));
+ const g=(J('regs',[])||[]).map(x=>x.n),all=[...new Set([...(g.length?g:PLN().map(p=>p[0])),...Object.keys(by)])].filter(n=>n!==me&&!at.includes(n)).sort((a,b)=>(by[b]?1:0)-(by[a]?1:0));
  return`<h3>${t('on')}</h3>${all.map(n=>{const d=by[n],p=d&&peers[d];return`<div class="row"><span class="f">${av({name:n})}</span><b>${esc(n)}<br><small>${d?'🟢 '+t('onl'):'⚪ '+t('ofl')}</small></b>${p?.b?t('busy'):d?asked[d]>Date.now()-20000?t('sent'):`<button data-a="inv" data-v="${esc(d)}" style="background:#1faa53">${t('call1')}</button>`:room?`<button data-a="wa" style="background:#14833f" aria-label="WhatsApp ${esc(n)}">📲</button>`:''}</div>`}).join('')}<p class="note" style="font-size:14px">${t('hint')}</p>`};
 const big=(a,c,x,d)=>`<button class="big" data-a="${a}" style="background:${c}" ${d?'disabled':''}>${x}</button>`;
 function draw(){document.body.classList.toggle('rtl',lang!=='en');const g=!!(room&&S&&!['lobby'].includes(S.ph));$('scr').hidden=g;$('game').hidden=!g;$('net').hidden=!room||conn;$('net').textContent=t('net');
@@ -207,6 +207,14 @@ function draw(){document.body.classList.toggle('rtl',lang!=='en');const g=!!(roo
  put('bar',s.solo?'':`${eOn().length&&m>=0?'<button data-a="emo" aria-label="Emoji">😂</button>':''}${!isOff('mic')&&m>=0?`<button data-a="call" aria-label="Call everybody">📞</button><button data-a="mic" class="${lvMic?'live':''}" aria-label="Microphone">${lvMic?'🎙️':'🎤'}</button>`:''}`);
  if(s.ph==='end'&&!fly){const l=s.seats[s.lose],w=canGo(),h=`<div class="bh">👵</div><h2 style="font-size:28px">${l.name===me?t('youb'):esc(t('isb',l.name))}</h2>${s.out.map((p,i)=>`<div class="rk"><span>${['🥇','🥈','🥉'][i]||'✅'}</span><b>${esc(s.seats[p].name)}</b>${s.solo||s.off?.coins||COMP(l.name)||s.seats[p].bot?'':'<span class="ltr">🪙 '+s.coins[s.seats[p].name]+'</span>'}</div>`).join('')}<div class="rk l"><span>👵</span><b>${esc(l.name)}</b><span class="ltr">${s.solo||s.off?.coins||COMP(l.name)?'':'🪙 '+s.coins[l.name]}</span></div>${w?big('next','#1faa53',t('again')):m>=0?`<p style="text-align:center;margin-top:10px">${t('wait',esc(s.ownName))}</p>`:''}${s.solo?'':big('res','#14833f',t('share'))}${big('out','#555',t('out'))}`;put('end',h);if(!$('end').open&&!$('dg').open)$('end').showModal()}else if($('end').open)$('end').close()}
 // a name that has a PIN in Rang can be used here only after signing in there
+let regs=J('regs',[])||[],toks=J('toks',{})||{};const keep=()=>LS.set('photos',JSON.stringify(ph));
+const low1=n=>String(n).trim().toLowerCase(),regOf=n=>regs.find(x=>low1(x.n)===low1(n));
+const API='https://qqhyxsrxdtgrzgublbvo.supabase.co/rest/v1/rpc/',AK='sb_publishable_tVPf_I3t_XncvCNqQziUyQ_YQE13h6n';
+const moveName=(o,n)=>{if(o===n)return;for(const k of['coin_','sy_','st2_','st_','dirty_','cv_','sg_','bg_']){const v=LS.get(k+o);if(v!=null){LS.set(k+n,v);try{localStorage.removeItem('rang_'+k+o)}catch{}}}if(toks[o]){toks[n]=toks[o];delete toks[o];LS.set('toks',JSON.stringify(toks))}if(me===o){me=n;LS.set('name',n)}if(LS.get('name')===o)LS.set('name',n)};
+const setRegs=l=>{regs=l.map(x=>({n:x.n,a:x.a,...(x.o?.length?{o:x.o}:{})}));LS.set('regs',JSON.stringify(regs));let c=false;for(const x of regs)for(const o of x.o||[]){if(regOf(o))continue;if(ph[o]?.img&&!ph[x.n]){ph[x.n]=ph[o];c=true}if(!room&&(me===o||toks[o]))moveName(o,x.n)}if(c)keep()};
+const PLN=()=>PL.map(p=>{const x=!regOf(p[0])&&regs.find(y=>y.o?.includes(p[0]));return x?[x.n,p[1],p[2]]:p});
+// names come from the players' home, so a changed name or the one-time move is known here too
+const names2=async()=>{const c=new AbortController(),z=setTimeout(()=>c.abort(),6000);try{const q=await fetch(API+'rang_names',{method:'POST',headers:{apikey:AK,'Content-Type':'application/json'},body:'{}',signal:c.signal}),l=q.ok?await q.json():null;if(Array.isArray(l)&&l.length){if(LS.get('api2')!=='1'){LS.set('api2','1');LS.set('np','1');toks={};LS.set('toks','{}')}setRegs(l);draw()}}catch{}finally{clearTimeout(z)}};
 const ok1=()=>{const g=J('regs',[])||[],r=g.find(x=>String(x.n).trim().toLowerCase()===me.trim().toLowerCase());return !r||!!(J('toks',{})||{})[r.n]};
 const A={rang(){if(room&&!S?.solo)leave();setTimeout(()=>location.href='../',room?600:0)},who(){LS.set('goto',location.hash||'#');location.href='../'},new(){enter(rid(10),rid(16),true)},solo,last(){const p=parse(LS.get('blast'));if(p)enter(p[1],p[2])},async inv(v){if(!room){await enter(rid(10),rid(16),true);for(let i=0;i<50&&!conn;i++)await new Promise(r=>setTimeout(r,200))}invite(v)},kick:v=>act(s=>{s.seats.splice(+v,1)}),cpu:()=>act(s=>{if(s.seats.length>=MAXP)return false;let i=2;while(s.seats.some(x=>x.name==='Computer '+i))i++;s.seats.push({name:'Computer '+i,bot:true})}),start:()=>act(begin),next:()=>{$('end').close();act(begin)},
  wa(){window.open('https://wa.me/?text='+encodeURIComponent('👵 Bhabhi Thulla! 🔨\n'+link()),'_blank')},res(){const s=S;window.open('https://wa.me/?text='+encodeURIComponent('👵 *'+t('isb',s.seats[s.lose].name)+'*\n\n'+s.out.map((p,i)=>(['🥇','🥈','🥉'][i]||'✅')+' '+s.seats[p].name).join('\n')),'_blank')},
@@ -223,6 +231,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)tell({t:'x'
 let fresh2='';const newest=async()=>{if(!location.protocol.startsWith('http'))return;try{const x=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),n=(x.match(/VER='(v\d+)'/)||[])[1];if(n&&+n.slice(1)>+VER.slice(1)){fresh2=n;$('upd').textContent=t('upd');if(!playing()&&!location.search.includes('v='+n))$('upd').onclick();else $('upd').hidden=false}}catch{}};
 $('upd').onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',fresh2);location.replace(u)};setInterval(newest,150000);
 const parse=h=>(h||'').match(/^#b-([a-z0-9]{10})-([a-z0-9]{16})$/),p0=parse(location.hash);addEventListener('hashchange',()=>{const p=parse(location.hash);if(p&&room?.id!==p[1])enter(p[1],p[2])});
-if(p0&&me&&ok1())enter(p0[1],p0[2]);else draw();if(me&&ok1())lobbyUp();newest();
+setRegs(regs);draw();Promise.race([names2(),new Promise(r=>setTimeout(r,2500))]).then(()=>{if(p0&&me&&ok1()&&!room)enter(p0[1],p0[2]);else draw();if(me&&ok1())lobbyUp()});newest();
 
 }</script></body></html>
