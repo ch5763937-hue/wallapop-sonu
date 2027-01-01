@@ -234,6 +234,7 @@ body.noamt :is(.k3 b,.kst b,.kpi b,#home .price,#stock .price,#credit .price,#wa
 </style>
 <dialog id="side"><div class="top"><h2>Menú</h2><button type="button" id="sidex" aria-label="Cerrar">×</button></div>
 <div class="srow adm" id="repgo"><button type="button" class="go" id="repb"><span class="ic" style="background:#fff3">📑</span><span>Informe por mes</span></button></div>
+<div class="srow adm"><button type="button" class="go" id="prnall"><span class="ic" style="background:#7c3aed">🖨️</span><span>Imprimir todo el panel</span></button></div>
 <div class="srow"><button type="button" class="go" id="amtgo"><span class="ic" style="background:#0d1326">🙈</span><span>Ocultar importes</span></button><button type="button" class="sw" id="amtsw" role="switch" aria-label="Ocultar importes"><i></i></button></div>
 <h3>Color</h3><div id="cols"></div>
 <p class="meta" style="margin:12px 4px 0"><span>Toca el nombre para abrir. Usa el botón para mostrar u ocultar.</span> <span>No se borra nada.</span></p>
@@ -320,7 +321,7 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 <button class="btn pri" id="tksave">Guardar código</button><button type="button" class="btn bad" id="tkdel">Quitar código</button><button type="button" class="btn" id="tkx">Cancelar</button></form></dialog>
 <main>
 <header class="hd">
-<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V24</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
+<div class="ttl"><h1>SANTS MOBIL 359</h1><span class="ver">V25</span></div><p>Informe de Vinted — Nadeem (<span class="per">–</span>) | Vinted → La Caixa (*4434)</p>
 <div class="doc"><div><span>Nº PDF / Doc:</span><b>DOC-VNT-359-005</b></div><div><span>Responsable:</span><b>Nadeem</b></div><div><span>Periodo:</span><b class="per">–</b></div><div><span>Banco:</span><b>La Caixa (*4434)</b></div></div>
 <div class="hb"><button type="button" id="sideb" aria-label="Menú">☰</button><button type="button" id="eye" aria-label="Ocultar importes">👁</button><button id="theme" type="button"></button><button type="button" id="helpb" aria-label="Ayuda">❓</button><button id="hist" type="button">Historial</button></div>
 <div class="hb"><button type="button" id="pdf">🖨️ PDF</button><button type="button" id="pdfwa">📲 PDF WhatsApp</button></div>
@@ -458,6 +459,8 @@ body.noamt :is(.al .e,.al .hd1 i,#pv,#loss .big){filter:blur(9px)}
 .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.foot .btn{width:auto;margin:0;padding:12px 22px}
 </style>
 <style>
+/* V25: ganancia en verde */
+.k3 .kpi.gr{background:#15803d!important;border-color:#15803d!important}.k3 .kpi.gr.neg{background:#b3261e!important;border-color:#b3261e!important}.k3 .kpi.gr :is(small,b){color:#fff!important}
 /* V24 */
 .refc{display:inline-block;background:#7c3aed;color:#fff;border-radius:8px;padding:2px 8px;font-size:12.5px;margin-top:4px}.tkb .got{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}#backb{border:2px solid #b3261e}#backb .pm{margin-top:0;border:0}#backb summary{padding:4px 2px}#backb summary small{color:var(--mute);display:block;margin-top:4px}#backb .ml{padding:10px 0 0}.ub{min-height:44px;width:100%;border-radius:12px;border:2px solid #b3261e;color:#b3261e;background:var(--card);font-weight:700;margin:0 0 12px}:root[data-theme=dark] .ub{color:#ff9a90}
 /* V22: meses */
@@ -477,7 +480,12 @@ input::-webkit-date-and-time-value{text-align:center;min-height:1.3em}
 <style>
 /* V23: PDF listo / imprimir */
 #prn{display:none}#pfdlg .pa{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:17px;border-radius:14px;padding:16px 8px;margin-top:10px;border:0}#pfdlg [hidden]{display:none!important}#pfname{overflow-wrap:anywhere}
-@media print{body.prn{background:#fff!important}body.prn>*:not(#prn){display:none!important}body.prn #prn{display:block;color:#000;font:11px/1.35 Arial,sans-serif;padding:0}#prn h1{font-size:18px;margin:0}#prn p{margin:6px 0}#prn table{width:100%;min-width:0;border-collapse:collapse}#prn :is(td,th){position:static;border:1px solid #999;padding:5px;text-align:left;background:none;color:#000;font-size:11px}#prn th{background:#eee}#prn tr{break-inside:avoid}}
+@page{margin:12mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important}
+body:not(.prnall)>*:not(#prn){display:none!important}body:not(.prnall) #prn{display:block;color:#111;font:11px/1.4 Arial,sans-serif;padding:0;direction:ltr}
+body.prnall :is(nav.tabs,#add,dialog,#langs,#lock){display:none!important}body.prnall .box{break-inside:avoid}
+#prn h1{font:700 20px Arial,sans-serif;margin:0;color:#0b2a3c}#prn p{margin:5px 0;color:#333}#prn .pb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px}#prn .pb div{border:1.5px solid #0b2a3c;border-radius:6px;padding:5px 8px}#prn .pb small{display:block;font-size:10px;color:#444}#prn .pb strong{font-size:14px}
+#prn .pb .gn{background:#15803d;border-color:#15803d}#prn .pb .ls{background:#b3261e;border-color:#b3261e}#prn .pb :is(.gn,.ls) :is(small,strong){color:#fff}#prn table{width:100%;min-width:0;border-collapse:collapse}#prn :is(td,th){position:static;border:1px solid #bbb;padding:5px 6px;text-align:left;background:none;color:#111;font-size:10.5px}#prn th{background:#0b2a3c;color:#fff}#prn .n{text-align:right;white-space:nowrap}#prn .ok{color:#067a52;font-weight:700}#prn .no{color:#b3261e;font-weight:700}#prn .tt td{background:#e2e7f2;font-weight:700}#prn tr{break-inside:avoid}}
 </style>
 <div id="prn"></div>
 <dialog id="pfdlg"><div id="pfok"><h2>✅ PDF listo</h2><p class="meta raw" id="pfname"></p><a class="pa" id="pfopen" target="_blank" rel="noopener" style="background:#1d4ed8">👁 Abrir PDF</a><a class="pa" id="pfsave" style="background:#84621c">⬇️ Guardar PDF</a><button type="button" class="pa" id="pfshare" style="background:#1f8a4c">📲 Enviar PDF</button><a class="pa" id="pfwa" href="https://web.whatsapp.com/" target="_blank" rel="noopener" style="background:#1f8a4c">📲 Abrir WhatsApp y adjuntar</a></div><div id="pfbad"><h2>⚠️ El PDF no se pudo crear</h2><p class="meta">Puedes imprimirlo o guardarlo como PDF desde aquí.</p><p class="meta raw" id="pferr"></p><button type="button" class="pa" id="pfprint" style="background:#7c3aed">🖨️ Imprimir o guardar como PDF</button><button type="button" class="pa" id="pfagain" style="background:#1d4ed8">🔁 Intentar otra vez</button></div><button type="button" class="btn" id="pfx">Cerrar</button></dialog>
@@ -541,7 +549,7 @@ function render(){
   const gp=s?g/s*100:0,mp=s?gain/s*100:0;
   const set=(i,t)=>$(i).textContent=t;
   set('buy',eur(b));set('rb',eur(b));set('sell',eur(s));set('rs',eur(s));set('tot',eur(s));set('rn',R.length+' Ventas');
-  set('gain',signed(gain));set('margin','Beneficio');set('mg',pct(mp));
+  set('gain',signed(gain));$('gain').parentElement.classList.toggle('neg',gain<0);set('margin','Beneficio');set('mg',pct(mp));
   set('gn','Recibidos ('+p.length+')');set('pn','Pendientes ('+np+')');set('got',eur(g));set('pend',eur(n));
   set('lg',eur(g)+' ('+pct(gp)+')');set('lp',eur(n)+' ('+pct(s?n/s*100:0)+')');set('dp',pct(gp));set('dn',p.length+' de '+R.length+' ventas');
   $('fill').style.width=gp+'%';$('mfill').style.width=Math.max(0,mp)+'%';
@@ -868,7 +876,7 @@ function report(){
   doc.setFillColor(11,42,60);doc.rect(0,0,210,30,'F');doc.setTextColor(255);
   doc.setFontSize(17);doc.text('SANTS MOBIL 359',14,13);
   doc.setFontSize(10);doc.text('Informe de Vinted - '+title+' - La Caixa *4434 - Responsable: Nadeem',14,21);
-  doc.text('Generado: '+day(today())+' '+now()+' - V24',14,26);
+  doc.text('Generado: '+day(today())+' '+now()+' - V25',14,26);
   const got=sum(list,r=>r.paid?r.sell:0),pend=sum(list,r=>r.paid?0:r.sell);
   doc.autoTable({startY:36,theme:'grid',styles:{halign:'center',fontSize:10},headStyles:{fillColor:[0,119,130]},
     head:[['Compra','Venta','Beneficio','Cobrado','Pendiente']],
@@ -890,7 +898,7 @@ function report(){
   let y=doc.lastAutoTable.finalY+8;
   if(y>285){doc.addPage();y=16}
   doc.setTextColor(60);doc.setFontSize(10);
-  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V24',14,y);
+  doc.text('Informe generado el '+day(today())+' a las '+now()+' - V25',14,y);
   return doc.output('blob');
 }
 let pdfUrl='',pdfFile=null;
@@ -898,11 +906,44 @@ const pdfShow=(blob,name)=>{if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.cre
   $('pfok').hidden=false;$('pfbad').hidden=true;$('pfname').textContent=name;$('pfopen').href=$('pfsave').href=pdfUrl;$('pfsave').download=name;
   let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[pdfFile]}))}catch(e){}$('pfshare').hidden=!can;$('pfwa').hidden=can;$('pfdlg').showModal()};
 const pdfFail=e=>{$('pfok').hidden=true;$('pfbad').hidden=false;$('pferr').textContent=e?String(e.message||e).slice(0,160):'';$('pfdlg').showModal()};
-const printReport=()=>{const a=monRows().filter(r=>filter==='all'||(filter==='paid')===!!r.paid),w=$('prn'),T=(tag,t)=>el(tag,'raw',t),row=(c,h)=>{const q=el('tr');c.forEach(x=>q.append(T(h?'th':'td',x)));return q};
-  const pd=a.filter(r=>r.paid),pn=a.filter(r=>!r.paid),sl=x=>eur(sum(x,r=>r.sell)),t=el('table');t.append(row(['Cód.','Artículo','Fecha venta','Compra','Venta','Beneficio','Cobrado'],true),...a.map(r=>row([r.code,r.name+(r.ref?' · Ref: '+r.ref:''),day(r.date),eur(r.buy),eur(r.sell),signed(profit(r)),r.paid?'✓ '+day(r.paid):'Pendiente'])),row(['','TOTAL ('+a.length+')','',eur(sum(a,r=>r.buy)),sl(a),signed(sum(a,profit)),'']));
-  w.replaceChildren(T('h1','SANTS MOBIL 359'),T('p','Informe de Vinted'+(mon?' · '+mon.slice(5)+'/'+mon.slice(0,4):'')+' · Generado el '+day(today())+' '+now()),t,T('p','Recibido: '+sl(pd)+' ('+pd.length+') · Pendiente: '+sl(pn)+' ('+pn.length+')'));
-  for(const d of document.querySelectorAll('dialog[open]'))d.close();document.body.classList.add('prn');setTimeout(()=>window.print(),60)};
-addEventListener('afterprint',()=>document.body.classList.remove('prn'));
+const repRows=()=>monRows().filter(r=>filter==='all'||(filter==='paid')===!!r.paid);
+const repCtx=()=>{const a=repRows(),pd=a.filter(r=>r.paid),pn=a.filter(r=>!r.paid),sl=x=>eur(sum(x,r=>r.sell));
+  return {a,gain:sum(a,profit),period:mon?mon.slice(5)+'/'+mon.slice(0,4):'Todos los meses',box:[['Ventas',String(a.length)],['Compra',eur(sum(a,r=>r.buy))],['Venta',sl(a)],['Beneficio',signed(sum(a,profit))],['Recibido ('+pd.length+')',sl(pd)],['Pendiente ('+pn.length+')',sl(pn)]]}};
+// hoja de impresión: siempre lista, así el botón de imprimir del navegador también saca solo las ventas
+const prnFill=()=>{const w=$('prn');if(isWorker()||!$('lock').hidden||!rows.length){w.replaceChildren(el('p','raw','SANTS MOBIL 359'));return}
+  const c=repCtx(),T=(tag,t,k)=>el(tag,'raw'+(k?' '+k:''),t),t=el('table'),hr=el('tr'),h=el('thead'),b=el('tbody');
+  for(const x of ['Cód.','Artículo','Fecha venta','Compra','Venta','Beneficio','Cobrado'])hr.append(T('th',x));h.append(hr);
+  for(const r of c.a){const q=el('tr');q.append(T('td',r.code),T('td',r.name+(r.ref?' · Ref: '+r.ref:'')),T('td',day(r.date)),T('td',eur(r.buy),'n'),T('td',eur(r.sell),'n'),T('td',signed(profit(r)),'n'),T('td',r.paid?'✓ '+day(r.paid):'Pendiente',r.paid?'ok':'no'));b.append(q)}
+  const q=el('tr','tt');q.append(T('td',''),T('td','TOTAL ('+c.a.length+')'),T('td',''),T('td',c.box[1][1],'n'),T('td',c.box[2][1],'n'),T('td',c.box[3][1],'n'),T('td',''));b.append(q);t.append(h,b);
+  const g=el('div','pb');for(const [n,v] of c.box){const d=el('div',n==='Beneficio'?(c.gain<0?'ls':'gn'):'');d.append(T('small',n),T('strong',v));g.append(d)}
+  w.replaceChildren(T('h1','SANTS MOBIL 359'),T('p','Informe de ventas Vinted · '+c.period+' · Responsable: Nadeem · La Caixa *4434'),g,t,T('p','Generado el '+day(today())+' a las '+now()+' - V25'))};
+addEventListener('beforeprint',prnFill);
+const printReport=()=>{document.body.classList.remove('prnall');prnFill();for(const d of document.querySelectorAll('dialog[open]'))d.close();setTimeout(()=>window.print(),60)};
+// en iPhone «afterprint» llega antes de dibujar la hoja: por eso la marca se quita al volver a tocar el panel
+const printAll=()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();document.body.classList.add('prnall');setTimeout(()=>{window.print();setTimeout(()=>document.addEventListener('pointerdown',()=>document.body.classList.remove('prnall'),{once:true}),1500)},60)};
+// PDF propio, sin programas de fuera: se usa si el creador externo no carga o falla
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+function report2(){
+  const c=repCtx(),cl=t=>latin(String(t).replace(/[\u00a0\u202f]/g,' ').replace(/[−–—]/g,'-')),wd=(t,z,b)=>[...t].reduce((a,x)=>a+(HW[x.charCodeAt(0)-32]||556),0)*z/1000*(b?1.07:1),esc=t=>[...t].map(x=>x==='€'?'\x80':x).join('').replace(/[\\()]/g,'\\$&');
+  const pages=[];let o,y;const Y=v=>(842-v).toFixed(1),col=c=>c.map(v=>(v/255).toFixed(3)).join(' ');
+  const box=(x,t,w,h,f)=>o.push(col(f)+' rg '+x+' '+Y(t+h)+' '+w+' '+h+' re f'),txt=(t,x,v,z,f=[20,27,45],b=false,right=false)=>{t=cl(t);o.push('BT '+col(f)+' rg /F'+(b?2:1)+' '+z+' Tf '+(right?x-wd(t,z,b):x).toFixed(1)+' '+Y(v)+' Td ('+esc(t)+') Tj ET')};
+  const wrap=(t,w,z)=>{const out=[];let l='';for(let p of cl(t).split(/\s+/)){while(wd(p,z)>w){let n=p.length;while(n>1&&wd(p.slice(0,n),z)>w)n--;if(l){out.push(l);l=''}out.push(p.slice(0,n));p=p.slice(n)}const k=l?l+' '+p:p;if(wd(k,z)>w){out.push(l);l=p}else l=k}if(l)out.push(l);return out};
+  const X=[36,72,262,316,374,432,490,559],head=()=>{box(36,y,523,20,[11,42,60]);['Cód.','Artículo','Fecha','Compra','Venta','Beneficio','Cobrado'].forEach((h,i)=>i>2&&i<6?txt(h,X[i+1]-5,y+13,8.5,[255,255,255],true,true):txt(h,X[i]+5,y+13,8.5,[255,255,255],true));y+=20};
+  const page=()=>{o=[];pages.push(o);y=36};
+  page();box(0,0,595,62,[11,42,60]);txt('SANTS MOBIL 359',36,28,18,[255,255,255],true);txt('Informe de ventas Vinted - '+c.period+' - La Caixa *4434 - Responsable: Nadeem',36,46,9.5,[255,255,255]);
+  y=76;c.box.forEach(([n,v],i)=>{const x=36+(i%3)*176.5,t=y+Math.floor(i/3)*42;box(x,t,170,36,[[60,72,100],[163,78,20],[29,78,216],c.gain<0?[179,38,30]:[21,128,61],[14,116,144],[194,65,12]][i]);txt(n,x+9,t+14,8.5,[255,255,255]);txt(v,x+9,t+29,13,[255,255,255],true)});y+=94;head();
+  c.a.forEach((r,i)=>{const L=wrap(r.name+(r.ref?' (Ref: '+r.ref+')':''),180,8.5),h=Math.max(20,L.length*11+9);if(y+h>800){page();head()}
+    if(i%2)box(36,y,523,h,[244,246,250]);txt(r.code,X[0]+5,y+13,8.5,[42,76,208],true);L.forEach((l,k)=>txt(l,X[1]+5,y+13+k*11,8.5));txt(day(r.date),X[2]+5,y+13,8.5);txt(eur(r.buy),X[4]-5,y+13,8.5,undefined,false,true);txt(eur(r.sell),X[5]-5,y+13,8.5,undefined,false,true);const p=profit(r);txt(signed(p),X[6]-5,y+13,8.5,p<0?[179,38,30]:[6,122,82],true,true);txt(r.paid?day(r.paid):'Pendiente',X[6]+5,y+13,8.5,r.paid?[6,122,82]:[179,38,30],true);y+=h;box(36,y-.5,523,.5,[205,210,220])});
+  if(y+90>806)page();box(36,y,523,22,[226,231,242]);txt('TOTAL ('+c.a.length+' ventas)',X[1]+5,y+14,9,undefined,true);[1,2,3].forEach(i=>txt(c.box[i][1],X[i+3]-5,y+14,9,undefined,true,true));y+=32;box(36,y,523,28,c.gain<0?[179,38,30]:[21,128,61]);txt('Beneficio de '+(mon?c.period:'todos los meses')+':',46,y+18,12,[255,255,255],true);txt(c.box[3][1],549,y+19,15,[255,255,255],true,true);y+=46;txt('Generado el '+day(today())+' a las '+now()+' - V25',36,y,9,[90,98,115]);
+  pages.forEach((p,i)=>{o=p;txt((i+1)+' / '+pages.length,559,826,8.5,[90,98,115],false,true)});
+  const ob=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+']/Count '+pages.length+'>>',...['Helvetica','Helvetica-Bold'].map(f=>'<</Type/Font/Subtype/Type1/BaseFont/'+f+'/Encoding/WinAnsiEncoding>>')];
+  pages.forEach((p,i)=>{const t=p.join('\n');ob.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+(6+i*2)+' 0 R>>','<</Length '+t.length+'>>\nstream\n'+t+'\nendstream')});
+  let f='%PDF-1.4\n';const at=[];ob.forEach((b,i)=>{at.push(f.length);f+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});const xr=f.length;
+  f+='xref\n0 '+(ob.length+1)+'\n0000000000 65535 f \n'+at.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(ob.length+1)+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF';
+  return new Blob([Uint8Array.from(f,x=>x.charCodeAt(0)&255)],{type:'application/pdf'})}
+// primero el PDF propio; el creador externo queda de reserva
+const makePdf=async()=>{try{return report2()}catch(e){console.warn('PDF',e);if(await pdfLoad())return report();throw e}};
+$('prnall').onclick=()=>printAll();
 $('pfprint').onclick=()=>printReport();$('pfx').onclick=()=>$('pfdlg').close();$('pfagain').onclick=()=>{$('pfdlg').close();$('pdf').click()};
 $('pfshare').onclick=async()=>{try{await navigator.share({files:[pdfFile]})}catch(e){if(e.name!=='AbortError'){$('pfshare').hidden=true;$('pfwa').hidden=false}}};
 const say=t=>{for(const i of ['pmsg','repmsg']){$(i).textContent=t;$(i).hidden=!t}};
@@ -911,8 +952,7 @@ $('pdf').onclick=async()=>{
   try{
     if(!col||!rows.length){say('Las ventas todavía se están cargando. Espera un momento.');return}
     if(!monRows().length){say('No hay ventas en este mes.');return}
-    if(!await pdfLoad()){say('');pdfFail();return}
-    pdfShow(report(),'Sants-Mobil-359-Vinted-'+(mon||today())+'.pdf');say('')}
+    pdfShow(await makePdf(),'Sants-Mobil-359-Vinted-'+(mon||today())+'.pdf');say('')}
   catch(e){say('');pdfFail(e)}};
 (async()=>{
   const db=window.claude?await window.claude.use('db'):null;
@@ -1198,9 +1238,8 @@ $('pdfwa').onclick=async()=>{
   if(!col||!rows.length){say('Las ventas todavía se están cargando. Espera un momento.');return}
   if(!monRows().length){say('No hay ventas en este mes.');return}
   say('Preparando PDF para WhatsApp…');
-  if(!await pdfLoad()){say('');pdfFail();return}
   try{
-    const name='Sants-Mobil-359-Vinted-'+(mon||today())+'.pdf',blob=report(),file=new File([blob],name,{type:'application/pdf'});
+    const name='Sants-Mobil-359-Vinted-'+(mon||today())+'.pdf',blob=await makePdf(),file=new File([blob],name,{type:'application/pdf'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){say('Elige WhatsApp en la lista.');
       try{await navigator.share({files:[file]});say('')}catch(e){say('');if(e.name!=='AbortError')pdfShow(blob,name)}return}
     say('');pdfShow(blob,name)}
@@ -1378,7 +1417,7 @@ const prev=()=>{const m={};if(mon)for(const x of rows){const k=x.date.slice(0,7)
   const h=el('h2');h.style.marginTop='0';h.append(raw('📁 '+L('Meses anteriores','Previous months','پچھلے مہینے')));
   $('prevb').replaceChildren(h,...ks.map(k=>{const a=m[k],d=el('details','pm'),s=el('summary'),t=el('div','mt'),g=el('div','mg'),pd=a.filter(x=>x.paid),pn=a.filter(x=>!x.paid);
     t.append(raw('📅 '+nm(k)+' · '+vs(a.length)),el('i','','▼'));
-    for(const [c,n,v] of [['#1d4ed8','💶 '+L('Venta','Sold','فروخت'),eur(sell(a))],['#7c3aed','📈 '+L('Beneficio','Profit','بچت'),signed(sum(a,profit))],['#067a52','✅ '+L('Recibido','Received','پیسے آئے')+' ('+pd.length+')',eur(sell(pd))],['#b3261e','⏳ '+L('Pendiente','Pending','باقی')+' ('+pn.length+')',eur(sell(pn))]]){const q=el('div');q.style.background=c;const z=el('small');z.append(raw(n));q.append(z,raw(v));g.append(q)}
+    for(const [c,n,v] of [['#1d4ed8','💶 '+L('Venta','Sold','فروخت'),eur(sell(a))],[sum(a,profit)<0?'#b3261e':'#15803d','📈 '+L('Beneficio','Profit','بچت'),signed(sum(a,profit))],['#0e7490','✅ '+L('Recibido','Received','پیسے آئے')+' ('+pd.length+')',eur(sell(pd))],['#b3261e','⏳ '+L('Pendiente','Pending','باقی')+' ('+pn.length+')',eur(sell(pn))]]){const q=el('div');q.style.background=c;const z=el('small');z.append(raw(n));q.append(z,raw(v));g.append(q)}
     s.append(t,g);d.append(s);d.open=opn.has(k);d.ontoggle=()=>d.open?opn.add(k):opn.delete(k);
     const l=el('div','ml'),b=el('button','rp');b.type='button';b.append(raw(L('📄 Informe y PDF de este mes','📄 Report and PDF of this month','📄 اس مہینے کی رپورٹ اور PDF')));b.onclick=()=>{back=mon;mon=k;render();repOpen()};l.append(b);
     for(const x of a.slice().sort((p,q)=>q.date.localeCompare(p.date))){const r=el('button','rs'),tx=el('div','tx'),am=el('div','am',eur(x.sell)),p=profit(x);r.type='button';r.style.cssText='width:100%;text-align:left;--c:var(--'+(x.paid?'ok':'bad')+')';tx.append(el('b','name',x.name),el('small','',day(x.date)+(x.paid?' · ✅ '+day(x.paid):' · ⏳')+(x.ref?' · 🏷️ '+x.ref:'')));am.append(el('small',p<0?'bad':'',signed(p)));r.append(el('span','cd',x.code),tx,am);r.onclick=()=>open_(x);l.append(r)}
@@ -1390,7 +1429,7 @@ const backs=()=>{const a=gone.slice().sort((p,q)=>q.back.localeCompare(p.back));
   const d=el('details','pm'),s=el('summary'),t=el('div','mt'),l=el('div','ml');t.append(raw('↩️ '+L('Devueltas','Returned','واپس آئی چیزیں')+' ('+a.length+')'),el('i','','▼'));const i=el('small');i.append(raw(L('No cuentan en ventas ni en beneficio','Not counted in sales or profit','فروخت اور بچت میں نہیں گنی جاتیں')));s.append(t,i);d.append(s);d.open=opn.has('back');d.ontoggle=()=>d.open?opn.add('back'):opn.delete('back');
   for(const x of a){const r=el('div','rs'),tx=el('div','tx'),b=el('button','ub');r.style.setProperty('--c','var(--bad)');tx.append(el('b','name',x.name));const z=el('small');z.append(raw('📥 '+day(x.back)+(x.why?' · '+whyN(x.why,ln()):'')+(x.note?' · '+x.note:'')+(x.ref?' · 🏷️ '+x.ref:'')));tx.append(z);b.type='button';b.append(raw(L('↩ Anular','↩ Undo','↩ واپس کریں')));b.onclick=()=>unBack(x,b);const am=el('div','am',eur(x.sell));r.append(el('span','cd',x.code),tx,am);l.append(r,b)}
   d.append(l);$('backb').replaceChildren(d)};
-const o=render;render=()=>{o();extra();prev();backs()};
+const o=render;render=()=>{o();extra();prev();backs();prnFill()};new MutationObserver(prnFill).observe($('lock'),{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('click',e=>{if(e.target.closest('#langs'))setTimeout(render)})}
 </script>
 <script>
@@ -1546,6 +1585,7 @@ Puedes imprimirlo o guardarlo como PDF desde aquí.|You can print it or save it 
 🏷️ Código del sistema principal|🏷️ Main system code|🏷️ مین سسٹم کا کوڈ
 Devueltas|Returned|واپس آئی چیزیں
 ↩ Devuelta (fuera de las cuentas, vuelve al stock)|↩ Returned (out of the totals, back to stock)|↩ واپس آ گئی (حساب سے باہر، اسٹاک میں)
+Imprimir todo el panel|Print the whole panel|پورا پینل پرنٹ کریں
 Guardar estado|Save status|اسٹیٹس محفوظ کریں
 La fecha no puede ser antes del envío.|The date cannot be before it was sent.|تاریخ بھیجنے سے پہلے کی نہیں ہو سکتی۔
 Quitar código|Remove code|کوڈ ہٹائیں
