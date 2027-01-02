@@ -27,7 +27,7 @@ dialog{border:6px solid var(--gold);border-radius:28px;width:min(93vw,440px);pad
 const BROKERS=[['wss://broker.emqx.io:8084/mqtt'],['wss://broker.hivemq.com:8884/mqtt'],['wss://mqtt.eclipseprojects.io:443/mqtt'],['wss://public.cloud.shiftr.io:443',{username:'public',password:'public'}]];
 const LS={get(k){try{return localStorage.getItem('rang_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('rang_'+k,v)}catch{}}};
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>(x%36).toString(36)).join('');
-const SU=['♠','♥','♣','♦'],VER='v7',$=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
+const SU=['♠','♥','♣','♦'],VER='v8',$=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
 const PL=[['Nadeem','😎','#c4203b'],['Sonu','🤠','#2568d8'],['Shakeel','🧔','#14833f'],['Tanveer','👳','#8a37c9'],['Waseem','🕶️','#b85a00'],['Jameel','🧢','#0a7d8c']];
 const dev=rid(8);let S=null,me=LS.get('name')||'',room=null,cl=[],conn=false,key=null,seen={},waitT=false,note='',G=J('opts',{v:0})||{v:0},rec=null;const ph=Object.assign(Object.create(null),J('photos',{}));const isOff=k=>!!((room&&S?.off)||G)[k],say=t=>t;
 const purl=Object.create(null),pu=n=>{const i=ph[n].img,o=purl[n];if(o&&o.i===i)return o.u;try{const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(i.slice(i.indexOf(',')+1)),c=>c.charCodeAt(0))],{type:'image/jpeg'}));if(o)setTimeout(()=>URL.revokeObjectURL(o.u),5000);purl[n]={i,u};return u}catch{return i}};
